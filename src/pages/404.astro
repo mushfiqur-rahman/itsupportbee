@@ -1,63 +1,362 @@
 ---
+// 404 page in the same glass style as the home hero and the California page.
+// It stays noindex (BaseLayout) and out of the sitemap (NOINDEX in
+// src/utils/sitemap.ts). The search box filters a build-time list of pages
+// in the browser, so it needs no search service.
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const services = [
+  { title: "Remote IT support", url: "/services/remote-it-support/", text: "Microsoft 365 and Google Workspace problems fixed remotely." },
+  { title: "Email migration", url: "/services/email-migration/", text: "Workspace, Microsoft 365, cPanel and IMAP moves." },
+  { title: "Email deliverability", url: "/services/email-deliverability/", text: "SPF, DKIM and DMARC so mail stops landing in spam." },
+  { title: "Microsoft 365 management", url: "/services/microsoft-365-management/", text: "Users, MFA, Intune and Entra ID admin." },
+  { title: "Google Workspace management", url: "/services/workspace-management/", text: "Joiners, leavers, licences and security." },
+  { title: "Business automation", url: "/services/business-automation/", text: "Workflows that save your team manual work." },
+  { title: "Email marketing", url: "/services/email-marketing/", text: "Automated campaigns that reach the inbox." },
+];
+
+const quickLinks = [
+  { label: "Services", text: "What I fix", url: "/services/remote-it-support/", icon: "◆" },
+  { label: "Blog", text: "Guides and fixes", url: "/blog/", icon: "✎" },
+  { label: "Case studies", text: "Real client work", url: "/case-studies/", icon: "◎" },
+  { label: "Contact", text: "Ask a question", url: "/contact/", icon: "✉" },
+];
+
+const posts = (await getCollection("blog")).sort(
+  (a, b) => new Date(b.data.pubDate).valueOf() - new Date(a.data.pubDate).valueOf(),
+);
+
+const index = [
+  ...services.map((s) => ({ title: s.title, url: s.url, kind: "Service" })),
+  { title: "Remote IT support in California", url: "/remote-it-support-california/", kind: "Service area" },
+  ...posts.map((p) => ({
+    title: p.data.title,
+    url: `/blog/${p.id}/`,
+    kind: p.data.caseStudy ? "Case study" : "Article",
+  })),
+  { title: "About Mushfiqur Rahman", url: "/about/", kind: "Page" },
+  { title: "Contact", url: "/contact/", kind: "Page" },
+  { title: "Sitemap: every page on the site", url: "/sitemap/", kind: "Page" },
+];
+
+const latest = posts.filter((p) => !p.data.caseStudy).slice(0, 3);
 ---
 
 <BaseLayout
   noindex={true}
   includeSchema={false}
-  title="404 - Page Not Found | IT Support Bee"
+  title="Page not found (404) | IT Support Bee"
+  description="This page doesn't exist. Search the site or jump to services, the blog, case studies or contact."
 >
-  <div class="bg-slate-50 dark:bg-[#0f0224] pt-32 pb-32 min-h-[85vh] flex items-center justify-center">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center">
-      <!-- 404 Neo-Brutalist Card -->
-      <div class="bg-white dark:bg-[#150734] border-4 border-[#2D058A] dark:border-white/10 rounded-3xl p-10 md:p-16 shadow-[12px_12px_0px_0px_rgba(45,5,138,1)] dark:shadow-[12px_12px_0px_0px_rgba(144,238,2,0.3)] relative overflow-hidden">
-        <!-- Decorative Glow Effects -->
-        <div class="absolute -top-10 -right-10 w-32 h-32 bg-[#90ee02] rounded-full blur-3xl opacity-20 dark:opacity-10 pointer-events-none"></div>
-        <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-[#2D058A] rounded-full blur-3xl opacity-20 dark:opacity-30 pointer-events-none"></div>
+  <section class="relative isolate overflow-hidden bg-[#071225] pt-32 pb-24 text-white sm:pt-40">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute -left-32 top-10 h-96 w-96 rounded-full bg-cyan-400/20 blur-[110px]"></div>
+      <div class="absolute -right-32 -top-28 h-136 w-136 rounded-full bg-violet-500/25 blur-[120px]"></div>
+      <div class="absolute -bottom-64 left-[30%] h-96 w-96 rounded-full bg-[#a3ff12]/12 blur-[120px]"></div>
+      <div class="absolute inset-0 opacity-[0.16] bg-[linear-gradient(rgba(148,163,184,.18)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,.18)_1px,transparent_1px)] bg-size-[64px_64px]"></div>
+    </div>
 
-        <div class="relative z-10">
-          <!-- Massive 404 Text -->
-          <h1 class="text-[6rem] sm:text-[8rem] md:text-[10rem] font-black text-transparent bg-clip-text bg-gradient-to-br from-[#2D058A] to-[#7b2cbf] dark:from-[#90ee02] dark:to-[#ccff66] leading-none mb-4 drop-shadow-sm">
-            404
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100 backdrop-blur-md">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#ff6b6b] shadow-[0_0_14px_#ff6b6b88]"></span>
+            Error 404 · Page not found
+          </span>
+          <h1 class="mt-6 max-w-4xl text-5xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl md:text-7xl">
+            This page didn't
+            <br />
+            <span class="bg-gradient-to-r from-cyan-200 via-white to-[#a3ff12] bg-clip-text text-transparent">
+              make the migration.
+            </span>
           </h1>
-
-          <!-- Error Badge -->
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 text-sm font-bold tracking-widest uppercase border-2 border-[#2D058A] text-[#2D058A] dark:border-[#90ee02] dark:text-[#90ee02] rounded-full shadow-[2px_2px_0px_0px_rgba(45,5,138,1)] dark:shadow-[2px_2px_0px_0px_rgba(144,238,2,0.4)]">
-            System Error
-          </div>
-
-          <!-- Catchy Heading -->
-          <h2 class="text-3xl md:text-4xl font-black text-slate-900 dark:text-white mb-6">
-            Lost in the Cloud?
-          </h2>
-
-          <!-- Description -->
-          <p class="text-lg font-medium text-slate-600 dark:text-slate-400 mb-10 max-w-xl mx-auto leading-relaxed">
-            The page you are looking for might have been removed, had its name
-            changed, or is temporarily unavailable due to a DNS routing issue.
-            Let's get you back on track.
+          <p class="mt-7 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">
+            The link may be old, mistyped, or the page has moved. Search the
+            site below, or jump straight to services, guides and case studies.
+            If you came here with an IT problem, just tell me about it.
           </p>
 
-          <!-- Action Buttons -->
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <!-- Primary Button (Home) -->
+          <form id="nf-search" class="mt-9 max-w-2xl" role="search" action="/sitemap/" method="get">
+            <label for="nf-q" class="sr-only">Search IT Support Bee</label>
+            <div class="glass-card flex items-center gap-3 p-2 pl-5 focus-within:border-cyan-200/60">
+              <svg class="h-5 w-5 shrink-0 text-cyan-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+              <input
+                id="nf-q"
+                name="q"
+                type="search"
+                autocomplete="off"
+                placeholder="Try “DMARC”, “migration” or “Outlook”"
+                class="min-w-0 grow bg-transparent py-3 text-base text-white placeholder:text-slate-500 focus:outline-none"
+                aria-controls="nf-results"
+              />
+              <button type="submit" class="shrink-0 rounded-xl bg-[#a3ff12] px-5 py-3 text-sm font-bold text-[#071225] transition hover:-translate-y-0.5">
+                Search
+              </button>
+            </div>
+            <ul id="nf-results" class="glass-card mt-3 hidden max-h-80 divide-y divide-white/10 overflow-y-auto" aria-live="polite"></ul>
+          </form>
+          <script type="application/json" id="nf-index" set:html={JSON.stringify(index).replace(/</g, "\\u003c")} />
+
+          <div class="mt-9 flex flex-wrap items-center gap-4">
             <a
               href="/"
-              class="w-full sm:w-auto px-8 py-4 bg-[#2D058A] dark:bg-[#90ee02] text-white dark:text-[#2D058A] font-black text-sm md:text-base uppercase tracking-widest rounded-xl border-4 border-[#2D058A] dark:border-[#90ee02] hover:-translate-y-1 shadow-[4px_4px_0px_0px_rgba(144,238,2,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,0.3)] transition-all text-center"
+              class="group inline-flex items-center gap-3 rounded-xl border border-white/18 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:border-cyan-200/60 hover:bg-white/10"
             >
-              Return Home
+              <span aria-hidden="true" class="transition-transform group-hover:-translate-x-1">←</span>
+              Back to the homepage
             </a>
+            <a href="/sitemap/" class="text-sm font-semibold text-cyan-100 hover:text-white">See every page →</a>
+          </div>
+        </div>
 
-            <!-- Secondary Button (Blog) -->
-            <a
-              href="/blog/"
-              class="w-full sm:w-auto px-8 py-4 bg-white dark:bg-transparent text-[#2D058A] dark:text-white font-black text-sm md:text-base uppercase tracking-widest rounded-xl border-4 border-[#2D058A] dark:border-white/30 hover:bg-slate-50 dark:hover:bg-white/5 hover:border-[#2D058A] dark:hover:border-[#90ee02] hover:-translate-y-1 hover:shadow-[4px_4px_0px_0px_rgba(45,5,138,1)] dark:hover:shadow-[4px_4px_0px_0px_rgba(144,238,2,0.4)] transition-all text-center"
-            >
-              Read Articles
-            </a>
+        <!-- Glass "diagnostic" card, echoing the home hero -->
+        <div class="relative lg:col-span-5">
+          <div class="absolute -inset-5 rounded-4xl bg-linear-to-br from-cyan-300/35 via-transparent to-[#a3ff12]/20 blur-2xl" aria-hidden="true"></div>
+          <div class="relative overflow-hidden rounded-[1.65rem] border border-white/15 bg-white/9 p-3 shadow-2xl shadow-black/30 backdrop-blur-2xl">
+            <div class="absolute inset-x-4 top-0 z-10 h-px bg-gradient-to-r from-transparent via-cyan-100/75 to-transparent" aria-hidden="true"></div>
+            <div class="rounded-[1.2rem] border border-white/10 bg-[#0b1a32]/85">
+              <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+                <p class="text-sm font-semibold text-white">Diagnostic report</p>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-[#ff6b6b]/10 px-2.5 py-1 text-[10px] font-bold tracking-wider text-[#ff9b9b] ring-1 ring-[#ff6b6b]/25">
+                  <span class="h-1.5 w-1.5 rounded-full bg-[#ff6b6b]"></span>
+                  NOT FOUND
+                </span>
+              </div>
+              <p class="px-5 pt-8 pb-2 text-center text-[7rem] font-semibold leading-none tracking-[-0.08em] sm:text-[8.5rem]" aria-hidden="true">
+                <span class="bg-gradient-to-br from-cyan-200 via-white to-[#a3ff12] bg-clip-text text-transparent">404</span>
+              </p>
+              <dl class="divide-y divide-white/10 text-sm">
+                <div class="grid grid-cols-[7rem_1fr] gap-3 px-5 py-3.5">
+                  <dt class="text-slate-400">Requested</dt>
+                  <dd id="nf-path" class="truncate font-mono text-xs leading-5 text-slate-100">this page</dd>
+                </div>
+                <div class="grid grid-cols-[7rem_1fr] gap-3 px-5 py-3.5">
+                  <dt class="text-slate-400">Likely cause</dt>
+                  <dd class="text-slate-100">An old link, a typo, or a page that moved</dd>
+                </div>
+                <div class="grid grid-cols-[7rem_1fr] gap-3 px-5 py-3.5">
+                  <dt class="text-slate-400">Fix</dt>
+                  <dd class="text-slate-100">Search, use the links below, or email me</dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
+
+  <!-- Key pages -->
+  <section class="nf-section relative isolate overflow-hidden py-20 text-white" aria-labelledby="nf-links">
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100">Where to next</p>
+      <h2 id="nf-links" class="mt-3 text-3xl font-semibold tracking-[-0.045em] md:text-4xl">
+        Popular places to <span class="text-[#c4ff69]">pick up from.</span>
+      </h2>
+
+      <ul class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {quickLinks.map((l) => (
+          <li>
+            <a href={l.url} class="glass-card flex h-full items-center gap-4 p-5">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-cyan-300/15 text-lg text-cyan-100 ring-1 ring-cyan-200/20" aria-hidden="true">{l.icon}</span>
+              <span>
+                <span class="block font-semibold text-white">{l.label}</span>
+                <span class="block text-sm text-slate-400">{l.text}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div class="glass-card p-7 lg:col-span-7">
+          <h3 class="text-xl font-semibold tracking-tight">Services</h3>
+          <ul class="mt-5 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+            {services.map((s) => (
+              <li>
+                <a href={s.url} class="group block">
+                  <span class="font-semibold text-[#c4ff69] group-hover:text-white">{s.title} <span aria-hidden="true">→</span></span>
+                  <span class="mt-0.5 block text-sm leading-6 text-slate-400">{s.text}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="glass-card p-7 lg:col-span-5">
+          <h3 class="text-xl font-semibold tracking-tight">Latest guides</h3>
+          <ul class="mt-5 space-y-3">
+            {latest.map((p) => (
+              <li>
+                <a href={`/blog/${p.id}/`} class="flex items-start justify-between gap-3 rounded-xl border border-white/10 bg-white/3 px-4 py-3 text-sm text-slate-200 transition hover:border-cyan-200/40 hover:text-[#c4ff69]">
+                  <span>{p.data.title}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href="/blog/" class="mt-5 inline-flex text-sm font-semibold text-cyan-100 hover:text-white">All articles →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="relative isolate overflow-hidden bg-[#071225] pb-24 pt-4 text-white">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div class="absolute left-1/2 top-0 h-80 w-80 -translate-x-1/2 rounded-full bg-violet-500/25 blur-[110px]"></div>
+      <div class="absolute bottom-0 right-10 h-64 w-64 rounded-full bg-[#a3ff12]/12 blur-[100px]"></div>
+    </div>
+    <div class="relative mx-auto max-w-4xl px-4 sm:px-6">
+      <div class="glass-card px-6 py-14 text-center sm:px-12">
+        <h2 class="text-3xl font-semibold tracking-[-0.05em] md:text-5xl">
+          Came here with an IT problem?
+        </h2>
+        <p class="mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-300">
+          Skip the hunt. Tell me what's happening with your email or Microsoft
+          365 / Google Workspace and I'll reply with the likely cause.
+        </p>
+        <div class="mt-9 flex flex-wrap justify-center gap-4">
+          <a
+            href="/contact/"
+            class="inline-flex items-center gap-3 rounded-xl bg-[#a3ff12] px-7 py-4 text-sm font-bold text-[#071225] shadow-[0_10px_35px_rgba(163,255,18,.24)] transition hover:-translate-y-1"
+          >
+            Describe your issue <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="mailto:hello@itsupportbee.com"
+            class="inline-flex items-center rounded-xl border border-white/18 bg-white/5 px-7 py-4 text-sm font-semibold text-white backdrop-blur-md transition hover:border-cyan-200/60 hover:bg-white/10"
+          >
+            Email hello@itsupportbee.com
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<script>
+  type Entry = { title: string; url: string; kind: string };
+  const raw = document.getElementById("nf-index")?.textContent ?? "[]";
+  const index: Entry[] = JSON.parse(raw);
+  const form = document.getElementById("nf-search") as HTMLFormElement | null;
+  const input = document.getElementById("nf-q") as HTMLInputElement | null;
+  const list = document.getElementById("nf-results");
+  const pathEl = document.getElementById("nf-path");
+
+  const path = decodeURIComponent(location.pathname);
+  if (pathEl && path !== "/404/" && path !== "/404") {
+    pathEl.textContent = path;
+    pathEl.title = path;
+  }
+
+  const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+  function search(q: string) {
+    const words = norm(q).split(" ").filter((w) => w.length > 1);
+    if (!words.length) return [];
+    return index
+      .map((e) => {
+        const hay = norm(`${e.title} ${e.url}`);
+        const score = words.reduce((n, w) => n + (hay.includes(w) ? 1 : 0), 0);
+        return { e, score };
+      })
+      .filter((r) => r.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 8)
+      .map((r) => r.e);
+  }
+
+  function render(q: string) {
+    if (!list) return;
+    const hits = search(q);
+    list.replaceChildren();
+    if (!q.trim()) {
+      list.classList.add("hidden");
+      return;
+    }
+    list.classList.remove("hidden");
+    if (!hits.length) {
+      const li = document.createElement("li");
+      li.className = "px-5 py-4 text-sm text-slate-400";
+      li.textContent = "No match. Try another word, or see every page on the sitemap.";
+      list.append(li);
+      return;
+    }
+    for (const h of hits) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = h.url;
+      a.className = "flex items-center justify-between gap-4 px-5 py-3.5 text-sm text-slate-100 hover:bg-white/5 hover:text-[#c4ff69]";
+      const t = document.createElement("span");
+      t.textContent = h.title;
+      const k = document.createElement("span");
+      k.className = "shrink-0 rounded-full border border-white/12 px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-slate-400";
+      k.textContent = h.kind;
+      a.append(t, k);
+      li.append(a);
+      list.append(li);
+    }
+  }
+
+  input?.addEventListener("input", () => render(input.value));
+  form?.addEventListener("submit", (ev) => {
+    const first = list?.querySelector("a");
+    ev.preventDefault();
+    if (first) location.href = (first as HTMLAnchorElement).href;
+    else if (input) render(input.value);
+  });
+
+  // Suggest results from the words in the broken URL, e.g. /blog/dmarc-setp/.
+  if (input && path !== "/404/" && path !== "/404") {
+    const guess = norm(path.replace(/^\/(blog|services)\//, "/")).split(" ").filter((w) => w.length > 2).join(" ");
+    if (guess && search(guess).length) {
+      input.value = guess;
+      render(guess);
+    }
+  }
+</script>
+
+<style>
+  .nf-section {
+    background:
+      radial-gradient(ellipse at 5% 30%, #12354580, transparent 48%),
+      radial-gradient(ellipse at 95% 20%, #37226560, transparent 45%), #071225;
+    border-top: 1px solid #ffffff0d;
+  }
+  .glass-card {
+    position: relative;
+    border: 1px solid #d4e6ff24;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #ffffff0c, #ffffff03), #0c1b30b3;
+    box-shadow:
+      inset 0 1px 0 #ffffff0a,
+      0 20px 70px #00000020;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition:
+      border-color 0.3s,
+      transform 0.3s;
+  }
+  .glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 24px auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #bef3f16b, transparent);
+    pointer-events: none;
+  }
+  a.glass-card:hover {
+    border-color: #bef3f150;
+    transform: translateY(-3px);
+  }
+  #nf-results {
+    border-radius: 18px;
+  }
+  @media (forced-colors: active) {
+    .glass-card {
+      background: Canvas;
+      border-color: CanvasText;
+    }
+  }
+</style>
