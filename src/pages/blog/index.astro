@@ -10,6 +10,10 @@ const posts = await getPosts("blog");
   description="Field-tested guides on Microsoft 365 and Google Workspace migrations, SPF, DKIM and DMARC, and the email systems that keep your team working."
   eyebrow="Insights & guides"
   heading="Practical IT guidance."
+  items={posts.map((post) => ({
+    url: `/blog/${post.id}/`,
+    name: post.data.title,
+  }))}
   accent="Without the jargon."
 >
   <div class="mb-6 flex items-center justify-between gap-4">

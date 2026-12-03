@@ -1,11 +1,12 @@
 ---
+import { site } from "../../data/site";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ServiceProof from "../../components/ServiceProof.astro";
 
 const title = "Smart Business Automation Services | IT Support Bee";
 const description =
   "Stop wasting time on repetitive manual tasks. I build smart business automations that connect your software and handle your daily workflows on autopilot.";
-const currentUrl = Astro.url.href;
+const currentUrl = new URL(Astro.url.pathname, Astro.site).href;
 
 const faqs = [
   {
@@ -38,7 +39,11 @@ const faqs = [
     is:inline
     set:html={JSON.stringify({
       "@context": "https://schema.org",
+      "@graph": [
+      {
       "@type": "Service",
+      "@id": currentUrl + "#service",
+      areaServed: site.areaServed,
       name: "Business Automation",
       provider: {
         "@type": "Organization",
@@ -47,14 +52,19 @@ const faqs = [
       },
       description: description,
       url: currentUrl,
-      subjectOf: {
+      subjectOf: { "@id": currentUrl + "#faq" },
+      },
+      {
         "@type": "FAQPage",
+        "@id": currentUrl + "#faq",
+        url: currentUrl,
         mainEntity: faqs.map((faq) => ({
           "@type": "Question",
           name: faq.question,
           acceptedAnswer: { "@type": "Answer", text: faq.answer },
         })),
       },
+      ],
     })}
   />
   <!-- 1. HERO SECTION (Business Efficiency Focused) -->

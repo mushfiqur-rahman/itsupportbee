@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import BlogLayout from "../../layouts/BlogLayout.astro";
 import { readingTime } from "../../utils/readingTime";
+import { extractFaqs } from "../../utils/faq";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -42,6 +43,7 @@ const { Content, headings } = await render(post);
 <BlogLayout
   frontmatter={post.data}
   readingMinutes={readingTime(post.body)}
+  faqs={extractFaqs(post.body)}
   headings={headings}
   prevPost={prevPost}
   nextPost={nextPost}

@@ -5,8 +5,14 @@ import "@fontsource/merriweather/latin-400-italic.css";
 import "@fontsource/merriweather/latin-700.css";
 import { site } from "../data/site"; // 👈 site.ts ইম্পোর্ট করা হলো
 
-const { frontmatter, headings, prevPost, nextPost, readingMinutes } =
-  Astro.props;
+const {
+  frontmatter,
+  headings,
+  prevPost,
+  nextPost,
+  readingMinutes,
+  faqs = [],
+} = Astro.props;
 const { title, description, pubDate, updatedDate, author, image, category } =
   frontmatter;
 
@@ -23,33 +29,51 @@ const formatDate = (date: string) =>
 // Astro-এর পার্সিং এরর এড়াতে ফিল্টারিং লজিক
 const filteredHeadings = headings.filter((h: any) => h.depth <= 3);
 
-// Schema Markup (JSON-LD) for SEO & AEO
-const schema = {
-  "@context": "https://schema.org",
+// Schema Markup (JSON-LD) for SEO & AEO. Case studies are flagged in
+// frontmatter and keep their /blog/ URL.
+const isCaseStudy = frontmatter.caseStudy === true;
+const published = new Date(pubDate).toISOString();
+const article = {
   "@type": "BlogPosting",
   "@id": `${canonicalUrl}#article`,
   url: canonicalUrl,
-  mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+  mainEntityOfPage: { "@id": `${canonicalUrl}#webpage` },
+  isPartOf: { "@id": "https://itsupportbee.com/#website" },
   inLanguage: "en",
-  articleSection: category,
+  articleSection: isCaseStudy ? "Case Studies" : category,
+  keywords: category,
   citation: frontmatter.citation,
   headline: title,
   description: description,
-  image: image ? new URL(image, siteUrl) : undefined,
+  image: image ? new URL(image, siteUrl).href : undefined,
   author: {
     "@type": "Person",
-    // 👈 যদি ফ্রন্টম্যাটারে author না থাকে, তবে site.name ব্যবহার করবে
+    "@id": "https://itsupportbee.com/#founder",
     name: author || site.name,
     url: new URL("/about/", siteUrl).href,
   },
-  datePublished: new Date(pubDate).toISOString(),
-  ...(updatedDate && { dateModified: new Date(updatedDate).toISOString() }),
-  publisher: {
-    "@type": "Organization",
-    name: "IT Support Bee",
-    "@id": "https://itsupportbee.com/#organization",
-    url: "https://itsupportbee.com",
-  },
+  datePublished: published,
+  dateModified: updatedDate ? new Date(updatedDate).toISOString() : published,
+  timeRequired: `PT${readingMinutes}M`,
+  publisher: { "@id": "https://itsupportbee.com/#organization" },
+};
+// The post's own "Common questions" section, as FAQPage for answer engines.
+const faqSchema = faqs.length
+  ? {
+      "@type": "FAQPage",
+      "@id": `${canonicalUrl}#faq`,
+      url: canonicalUrl,
+      isPartOf: { "@id": `${canonicalUrl}#webpage` },
+      mainEntity: faqs.map((faq: { question: string; answer: string }) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    }
+  : null;
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": faqSchema ? [article, faqSchema] : [article],
 };
 ---
 
@@ -60,6 +84,7 @@ const schema = {
   type="Article"
   articleDate={pubDate}
   modifiedDate={updatedDate}
+  section={isCaseStudy ? "case-study" : "blog"}
 >
   <Fragment slot="head">
     <script

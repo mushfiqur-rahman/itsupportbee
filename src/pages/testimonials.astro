@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { videoTestimonials, getYoutubeId } from "../data/videoTestimonials";
 ---
 
-<!-- noindex while placeholder cards are on the page; remove it (and the sitemap filter in astro.config.mjs) once real client videos replace them. -->
+<!-- noindex while placeholder cards are on the page; remove it (and its NOINDEX entry in src/pages/sitemap.xml.ts) once real client videos replace them. -->
 <BaseLayout
   noindex={true}
   title="Video Testimonials | IT Support Bee"

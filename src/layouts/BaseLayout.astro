@@ -18,6 +18,8 @@ const {
   noindex = false,
   type = "WebSite",
   includeSchema = true,
+  // Breadcrumb section for /blog/ detail pages: "Blog" or "Case Studies".
+  section,
 } = Astro.props;
 const currentUrl = new URL(Astro.url.pathname, Astro.site || Astro.url.origin)
   .href;
@@ -33,7 +35,7 @@ const usesDefaultImage = !pageImage;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <title>{title}</title>
-    <link rel="canonical" href={currentUrl} />
+    {!noindex && <link rel="canonical" href={currentUrl} />}
     <link
       rel="alternate"
       type="text/plain"
@@ -48,12 +50,6 @@ const usesDefaultImage = !pageImage;
         title="Homepage as Markdown"
       />
     )}
-    <link
-      rel="describedby"
-      type="application/json"
-      href="/.well-known/mcp/server-card.json"
-      title="MCP server card"
-    />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={currentUrl} />
@@ -77,6 +73,7 @@ const usesDefaultImage = !pageImage;
         type={type}
         image={image}
         pubDate={articleDate}
+        section={section}
       />
     )}
     <meta

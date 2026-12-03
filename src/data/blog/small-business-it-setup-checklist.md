@@ -51,7 +51,7 @@ Your domain is the root of everything. Lose control of it and you lose control o
 3. Decide where **DNS** is hosted: the registrar, a provider such as **Cloudflare**, or your web host. Write it down.
 4. Give a second trusted person access, so one departure never locks the business out.
 
-If your domain and **Microsoft 365** came bundled from GoDaddy, read [GoDaddy Microsoft 365 defederation](/services/godaddy-defederation/) before you change anything.
+If your domain and **Microsoft 365** came bundled from GoDaddy, read [GoDaddy Microsoft 365 defederation](/blog/godaddy-microsoft-365-defederation/) before you change anything.
 
 ### 2. Set Up Business Email on Microsoft 365 or Google Workspace
 

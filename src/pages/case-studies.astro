@@ -10,6 +10,10 @@ const studies = await getPosts("case-study");
   description="A closer look at real client projects: email migrations, Workspace consolidation, delivery fixes, and the work behind each solution."
   eyebrow="The work behind the results"
   heading="Real challenges."
+  items={studies.map((post) => ({
+    url: `/blog/${post.id}/`,
+    name: post.data.title,
+  }))}
   accent="Practical solutions."
 >
   <div class="mb-6 flex items-center justify-between gap-4">

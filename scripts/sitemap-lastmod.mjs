@@ -69,11 +69,19 @@ export function sitemapLastmod(url) {
     if (!article) throw new Error(`No source for sitemap URL: ${url}`);
     return frontmatterDate(`src/data/blog/${article}`)?.toISOString();
   }
-  if (route === "blog") {
+  // Listing pages change when their newest post is published or updated.
+  if (route === "blog" || route === "case-studies") {
+    const wantCaseStudy = route === "case-studies";
     const newest = Math.max(
-      ...blogFiles().map(
-        (f) => frontmatterDate(`src/data/blog/${f}`)?.getTime() ?? 0,
-      ),
+      0,
+      ...blogFiles()
+        .filter(
+          (f) =>
+            /^caseStudy:\s*true\s*$/m.test(
+              readFileSync(`src/data/blog/${f}`, "utf8"),
+            ) === wantCaseStudy,
+        )
+        .map((f) => frontmatterDate(`src/data/blog/${f}`)?.getTime() ?? 0),
     );
     return newest ? new Date(newest).toISOString() : undefined;
   }

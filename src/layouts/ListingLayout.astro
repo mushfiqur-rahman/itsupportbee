@@ -9,11 +9,41 @@ interface Props {
   eyebrow: string;
   heading: string;
   accent: string;
+  // Listed posts, published as an ItemList so crawlers see the whole collection.
+  items?: { url: string; name: string }[];
 }
-const { title, description, eyebrow, heading, accent } = Astro.props;
+const { title, description, eyebrow, heading, accent, items = [] } =
+  Astro.props;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const itemList = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${pageUrl}#collection`,
+  url: pageUrl,
+  name: title,
+  description,
+  isPartOf: { "@id": "https://itsupportbee.com/#website" },
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: new URL(item.url, Astro.site).href,
+      name: item.name,
+    })),
+  },
+};
 ---
 
 <BaseLayout title={title} description={description}>
+  {items.length > 0 && (
+    <script
+      type="application/ld+json"
+      slot="head"
+      set:html={JSON.stringify(itemList).replace(/</g, "\\u003c")}
+    />
+  )}
   <div class="proof-page relative isolate overflow-hidden pb-24 pt-32 sm:pt-40">
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <header class="max-w-3xl">

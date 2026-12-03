@@ -1,4 +1,5 @@
 ---
+import { site } from "../../data/site";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ServiceProof from "../../components/ServiceProof.astro";
 import { Icon } from "astro-icon/components";
@@ -6,7 +7,7 @@ import { Icon } from "astro-icon/components";
 const title = "Microsoft 365, Intune & Entra ID Management | IT Support Bee";
 const description =
   "Secure your remote workforce with enterprise-grade Microsoft 365 administration, Intune device management, and Entra ID identity protection.";
-const currentUrl = Astro.url.href;
+const currentUrl = new URL(Astro.url.pathname, Astro.site).href;
 
 const faqs = [
   {
@@ -40,7 +41,11 @@ const faqs = [
     is:inline
     set:html={JSON.stringify({
       "@context": "https://schema.org",
+      "@graph": [
+      {
       "@type": "Service",
+      "@id": currentUrl + "#service",
+      areaServed: site.areaServed,
       name: "Microsoft 365, Intune & Entra ID Management",
       provider: {
         "@type": "Organization",
@@ -49,14 +54,19 @@ const faqs = [
       },
       description: description,
       url: currentUrl,
-      subjectOf: {
+      subjectOf: { "@id": currentUrl + "#faq" },
+      },
+      {
         "@type": "FAQPage",
+        "@id": currentUrl + "#faq",
+        url: currentUrl,
         mainEntity: faqs.map((faq) => ({
           "@type": "Question",
           name: faq.question,
           acceptedAnswer: { "@type": "Answer", text: faq.answer },
         })),
       },
+      ],
     })}
   />
   <!-- 1. HERO SECTION -->

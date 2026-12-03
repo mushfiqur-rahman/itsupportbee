@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getSitemapSections } from "../utils/sitemap";
+import { formatPostDate } from "../utils/posts";
+
+// Human-readable sitemap. Search engines use /sitemap.xml, built from the
+// same list, so the two always match.
+const sections = await getSitemapSections(Astro.site?.origin);
+const total = sections.reduce((n, s) => n + s.entries.length, 0);
+const anchor = (label: string) => label.toLowerCase().replace(/\s+/g, "-");
+---
+
+<BaseLayout
+  title="Sitemap: All Pages, Guides and Case Studies | IT Support Bee"
+  description="Every page on IT Support Bee in one place: email migration and Microsoft 365 services, client case studies, and practical email and IT guides."
+>
+  <div class="site-background pt-32 pb-32 min-h-screen">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="mb-12">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 text-sm font-bold tracking-widest uppercase border-2 border-[#90ee02] text-[#90ee02] rounded-full">
+          Sitemap
+        </div>
+        <h1 class="text-4xl md:text-6xl font-black text-white tracking-tighter mb-4 leading-tight">
+          Everything on IT Support Bee
+        </h1>
+        <p class="text-lg text-slate-300 max-w-3xl">
+          {total} pages across services, case studies and guides. Search
+          engines read the{" "}
+          <a href="/sitemap.xml" class="text-[#c4ff69] underline underline-offset-4">XML sitemap</a>;
+          AI assistants can use the{" "}
+          <a href="/llms.txt" class="text-[#c4ff69] underline underline-offset-4">llms.txt guide</a>.
+        </p>
+        <nav aria-label="Sitemap sections" class="mt-8 flex flex-wrap gap-3">
+          {sections.map(({ label, entries }) => (
+            <a
+              href={`#${anchor(label)}`}
+              class="px-4 py-2 rounded-xl border-2 border-white/15 bg-[#150734] text-white font-semibold hover:border-[#90ee02]"
+            >
+              {label} <span class="text-slate-400">({entries.length})</span>
+            </a>
+          ))}
+        </nav>
+      </header>
+
+      {sections.map(({ label, entries }) => (
+        <section id={anchor(label)} class="mb-12 scroll-mt-32">
+          <h2 class="text-2xl font-black text-white mb-4 flex items-baseline gap-3">
+            {label}
+            <span class="text-sm font-medium text-slate-400">
+              {entries.length}
+            </span>
+          </h2>
+          <ul class="rounded-2xl border-2 border-white/10 bg-[#150734] divide-y divide-white/10 overflow-hidden">
+            {entries.map((entry) => (
+              <li class="p-4 sm:p-5">
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-6">
+                  <a
+                    href={new URL(entry.url).pathname}
+                    class="font-bold text-white hover:text-[#90ee02] underline-offset-4 hover:underline"
+                  >
+                    {entry.name}
+                  </a>
+                  {entry.lastmod && (
+                    <time
+                      datetime={entry.lastmod}
+                      class="text-sm text-slate-400 whitespace-nowrap"
+                    >
+                      Updated {formatPostDate(entry.lastmod)}
+                    </time>
+                  )}
+                </div>
+                {entry.description && (
+                  <p class="mt-1 text-sm text-slate-300">{entry.description}</p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
