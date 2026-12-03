@@ -1,0 +1,2 @@
+# astro-icon scans this folder for local SVG icons (use them as <Icon name="file-name" />).
+# Kept in git so builds don't warn "Failed to load icons from src/icons" when it's empty.
