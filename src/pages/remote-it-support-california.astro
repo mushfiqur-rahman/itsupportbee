@@ -1,0 +1,563 @@
+---
+// US local-SEO landing page for California. Delivery is fully remote: the
+// business has no California office, so the schema uses Service with
+// areaServed (State + metro areas) rather than a LocalBusiness address.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ServiceProof from "../components/ServiceProof.astro";
+import { site } from "../data/site";
+
+const title = "Remote IT Support in California | IT Support Bee";
+const description =
+  "Remote Microsoft 365 and Google Workspace support for California small businesses: email fixes, migrations, SPF/DKIM/DMARC, MFA and user admin on Pacific Time.";
+const currentUrl = new URL(Astro.url.pathname, Astro.site).href;
+const reviewed = "2026-12-03";
+
+const metros = [
+  "Los Angeles",
+  "San Francisco Bay Area",
+  "San Diego",
+  "San Jose and Silicon Valley",
+  "Sacramento",
+  "Orange County",
+  "Fresno and the Central Valley",
+  "Inland Empire",
+];
+
+const services = [
+  {
+    title: "Email that stops working",
+    text: "Outlook or Gmail not sending or receiving, bounces, missing mail, broken forwarding and shared mailboxes. Traced to the cause in headers, DNS and admin logs.",
+    href: "/services/remote-it-support/",
+    link: "Remote Microsoft 365 & Workspace support",
+  },
+  {
+    title: "Email migrations",
+    text: "Google Workspace to Microsoft 365 and back, cPanel or IMAP to either platform, tenant merges, and GoDaddy Microsoft 365 defederation, with the DNS cutover planned outside your business hours.",
+    href: "/services/email-migration/",
+    link: "Email migration service",
+  },
+  {
+    title: "Mail landing in spam",
+    text: "SPF, DKIM and DMARC set up correctly for every tool that sends as your domain, including CRMs, booking systems and newsletters.",
+    href: "/services/email-deliverability/",
+    link: "Email deliverability service",
+  },
+  {
+    title: "Sign-in, MFA and admin access",
+    text: "Lockouts, MFA resets, recovering a lost global admin, and security defaults such as MFA for every user and fewer admin accounts.",
+    href: "/services/microsoft-365-management/",
+    link: "Microsoft 365 management",
+  },
+  {
+    title: "Joiners, leavers and licences",
+    text: "New starters set up on day one, leavers offboarded without losing their mail or files, and unused licences removed so you stop paying for them.",
+    href: "/services/workspace-management/",
+    link: "Google Workspace management",
+  },
+  {
+    title: "Ongoing admin on call",
+    text: "A monthly scope agreed in advance for teams that want one specialist looking after Microsoft 365 or Google Workspace, instead of a per-device MSP contract.",
+    href: "/contact/",
+    link: "Ask about a monthly scope",
+  },
+];
+
+const steps = [
+  {
+    title: "Tell me the problem",
+    text: "Email hello@itsupportbee.com or use the contact form or live chat. Include your platform, user count and what changed.",
+  },
+  {
+    title: "Get a diagnosis and plan",
+    text: "I reply with the likely cause, what I need access to, and how long the fix should take before any work starts.",
+  },
+  {
+    title: "Fix it remotely",
+    text: "Work happens through admin roles you grant, or a screen share you start and can end at any time, booked in Pacific Time.",
+  },
+  {
+    title: "Know what changed",
+    text: "You get a plain-English summary of the fix and what to do if it happens again. Access can be removed as soon as we are done.",
+  },
+];
+
+const faqs = [
+  {
+    question: "Do you provide remote IT support for businesses in California?",
+    answer:
+      "Yes. IT Support Bee provides remote Microsoft 365 and Google Workspace support to small businesses across California, including Los Angeles, the San Francisco Bay Area, San Diego, San Jose, Sacramento and Orange County. All work is done remotely and scheduled in Pacific Time; there are no on-site visits.",
+  },
+  {
+    question: "What IT problems can be fixed remotely?",
+    answer:
+      "Anything inside your email and cloud accounts: Outlook or Gmail not sending or receiving, email going to spam, SPF, DKIM and DMARC records, sign-in and MFA lockouts, lost admin access, shared mailboxes and calendars, OneDrive, SharePoint and Google Drive access, licences, and adding or removing users. Hardware repair, printers and office network cabling need a local technician.",
+  },
+  {
+    question: "Can you work during California business hours?",
+    answer:
+      "Yes. Sessions are booked in Pacific Time during your working day. Planned changes such as email migrations and DNS cutovers are usually done in the evening or at the weekend so your team is not interrupted.",
+  },
+  {
+    question: "How is remote IT support different from a California MSP?",
+    answer:
+      "A managed service provider usually charges per device or per user for a broad helpdesk. IT Support Bee is a specialist for Microsoft 365 and Google Workspace email and accounts: you work with the same person every time, pay for a one-off fix or a monthly scope agreed in advance, and keep your existing MSP or office IT for hardware if you have one.",
+  },
+  {
+    question: "How do you keep our data secure while working remotely?",
+    answer:
+      "I work through admin roles you grant and can remove, never through shared personal passwords. Screen-sharing sessions are started and ended by you. Leavers are offboarded so they lose access to company email and files, which also helps with California privacy obligations around customer data. Never send passwords, recovery codes or MFA codes by email or chat.",
+  },
+  {
+    question: "How much does remote IT support cost?",
+    answer:
+      "Pricing depends on the work. Single fixes are quoted before work starts, migrations are quoted by user count and data size, and ongoing support is a monthly scope agreed in advance. Email hello@itsupportbee.com with your platform, number of users and the problem for a quote.",
+  },
+];
+
+const guides = [
+  {
+    href: "/blog/remote-it-support-vs-msp-small-business/",
+    label: "Remote IT support vs. an MSP for small businesses",
+  },
+  {
+    href: "/blog/business-emails-going-to-spam/",
+    label: "Why business emails go to spam, and how to fix it",
+  },
+  {
+    href: "/blog/spf-dkim-dmarc-setup-small-business/",
+    label: "SPF, DKIM and DMARC setup for small businesses",
+  },
+  {
+    href: "/blog/godaddy-microsoft-365-defederation/",
+    label: "GoDaddy Microsoft 365 defederation guide",
+  },
+  {
+    href: "/blog/mfa-rollout-small-business/",
+    label: "Rolling out MFA in a small business",
+  },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": currentUrl + "#service",
+      name: "Remote IT Support in California",
+      serviceType:
+        "Remote Microsoft 365 and Google Workspace support, email migration and email deliverability",
+      description,
+      url: currentUrl,
+      provider: { "@id": "https://itsupportbee.com/#organization" },
+      areaServed: [
+        {
+          "@type": "State",
+          name: "California",
+          containedInPlace: {
+            "@type": "Country",
+            name: "United States",
+            identifier: "US",
+          },
+        },
+        ...metros.map((name) => ({ "@type": "Place", name: `${name}, CA` })),
+      ],
+      availableChannel: {
+        "@type": "ServiceChannel",
+        serviceUrl: "https://itsupportbee.com/contact/",
+        availableLanguage: "English",
+      },
+      audience: {
+        "@type": "BusinessAudience",
+        audienceType: "Small businesses and remote teams in California",
+      },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Remote IT services for California businesses",
+        itemListElement: services.map((s) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: s.title, description: s.text },
+        })),
+      },
+      subjectOf: { "@id": currentUrl + "#faq" },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": currentUrl + "#faq",
+      url: currentUrl,
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} type="WebSite">
+  <script
+    type="application/ld+json"
+    slot="head"
+    is:inline
+    set:html={JSON.stringify(schema).replace(/</g, "\\u003c")}
+  />
+
+  <!-- 1. HERO: answer-first, same glass treatment as the home hero -->
+  <section class="relative isolate overflow-hidden bg-[#071225] pt-32 pb-24 text-white sm:pt-40">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute -left-32 top-10 h-96 w-96 rounded-full bg-cyan-400/20 blur-[110px]"></div>
+      <div class="absolute -right-32 -top-28 h-136 w-136 rounded-full bg-violet-500/25 blur-[120px]"></div>
+      <div class="absolute -bottom-64 left-[30%] h-96 w-96 rounded-full bg-[#a3ff12]/12 blur-[120px]"></div>
+      <div class="absolute inset-0 opacity-[0.16] bg-[linear-gradient(rgba(148,163,184,.18)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,.18)_1px,transparent_1px)] bg-size-[64px_64px]"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-8 text-xs text-slate-400">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href="/" class="hover:text-cyan-100">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-slate-200">Remote IT support in California</li>
+        </ol>
+      </nav>
+
+      <div class="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100 backdrop-blur-md">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#a3ff12] shadow-[0_0_14px_#a3ff1266]"></span>
+            California · Pacific Time · 100% remote
+          </span>
+          <h1 class="mt-6 max-w-4xl text-5xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl md:text-7xl">
+            Remote IT Support
+            <br />
+            <span class="bg-gradient-to-r from-cyan-200 via-white to-[#a3ff12] bg-clip-text text-transparent">
+              for California Businesses.
+            </span>
+          </h1>
+          <p class="mt-7 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">
+            IT Support Bee fixes Microsoft 365 and Google Workspace problems
+            remotely for small businesses across California: email that won't
+            send, mail going to spam, MFA lockouts, migrations and user admin.
+            Sessions run on Pacific Time, with the same specialist every time
+            and no ticket queue.
+          </p>
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a
+              href="/contact/"
+              class="group inline-flex items-center gap-3 rounded-xl bg-[#a3ff12] px-6 py-3.5 text-sm font-bold text-[#071225] shadow-[0_10px_35px_rgba(163,255,18,.24)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_42px_rgba(163,255,18,.34)]"
+            >
+              Get help with your IT
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+            </a>
+            <a
+              href="mailto:hello@itsupportbee.com"
+              class="inline-flex items-center gap-2 rounded-xl border border-white/18 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:border-cyan-200/60 hover:bg-white/10"
+            >
+              hello@itsupportbee.com
+            </a>
+          </div>
+          <div class="mt-11 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/10 pt-6 text-sm text-slate-300">
+            <span class="flex items-center gap-2"><span class="text-[#a3ff12]">✓</span>Microsoft 365 &amp; Google Workspace</span>
+            <span class="flex items-center gap-2"><span class="text-[#a3ff12]">✓</span>Booked in Pacific Time</span>
+            <span class="flex items-center gap-2"><span class="text-[#a3ff12]">✓</span>One-off fixes or monthly scope</span>
+          </div>
+        </div>
+
+        <!-- Quick-answer glass card (AEO: the short answer, visible to people too) -->
+        <div class="relative lg:col-span-5">
+          <div class="absolute -inset-5 rounded-4xl bg-linear-to-br from-cyan-300/35 via-transparent to-[#a3ff12]/20 blur-2xl" aria-hidden="true"></div>
+          <div class="relative overflow-hidden rounded-[1.65rem] border border-white/15 bg-white/9 p-3 shadow-2xl shadow-black/30 backdrop-blur-2xl">
+            <div class="absolute inset-x-4 top-0 z-10 h-px bg-gradient-to-r from-transparent via-cyan-100/75 to-transparent" aria-hidden="true"></div>
+            <div class="rounded-[1.2rem] border border-white/10 bg-[#0b1a32]/85">
+              <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+                <p class="text-sm font-semibold text-white">The short answer</p>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-[#a3ff12]/10 px-2.5 py-1 text-[10px] font-bold tracking-wider text-[#c4ff69] ring-1 ring-[#a3ff12]/20">
+                  <span class="h-1.5 w-1.5 rounded-full bg-[#a3ff12]"></span>
+                  CA · PT
+                </span>
+              </div>
+              <dl class="divide-y divide-white/10 text-sm">
+                <div class="grid grid-cols-[7.5rem_1fr] gap-3 px-5 py-3.5">
+                  <dt class="text-slate-400">Who</dt>
+                  <dd class="text-slate-100">California small businesses and remote teams</dd>
+                </div>
+                <div class="grid grid-cols-[7.5rem_1fr] gap-3 px-5 py-3.5">
+                  <dt class="text-slate-400">What</dt>
+                  <dd class="text-slate-100">Microsoft 365 and Google Workspace email, accounts, security and migrations</dd>
+                </div>
+                <div class="grid grid-cols-[7.5rem_1fr] gap-3 px-5 py-3.5">
+                  <dt class="text-slate-400">How</dt>
+                  <dd class="text-slate-100">Remote only: admin roles you grant or a screen share you control</dd>
+                </div>
+                <div class="grid grid-cols-[7.5rem_1fr] gap-3 px-5 py-3.5">
+                  <dt class="text-slate-400">When</dt>
+                  <dd class="text-slate-100">Pacific Time business hours; cutovers after hours</dd>
+                </div>
+                <div class="grid grid-cols-[7.5rem_1fr] gap-3 px-5 py-3.5">
+                  <dt class="text-slate-400">Not covered</dt>
+                  <dd class="text-slate-100">On-site visits, hardware repair, printers, cabling</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SERVICES -->
+  <section class="ca-section relative isolate overflow-hidden py-24 text-white" aria-labelledby="ca-services">
+    <div class="ca-grid" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100">What I fix for California teams</p>
+          <h2 id="ca-services" class="mt-3 text-4xl font-semibold tracking-[-0.045em] md:text-5xl">
+            Your email and cloud accounts,{" "}
+            <span class="text-[#c4ff69]">handled.</span>
+          </h2>
+        </div>
+        <p class="max-w-sm text-sm leading-7 text-slate-400">
+          Most California small businesses run on Microsoft 365 or Google
+          Workspace. These are the problems I am asked to fix most often.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {services.map((s) => (
+          <article class="glass-card flex flex-col p-7">
+            <h3 class="text-xl font-semibold tracking-tight text-white">{s.title}</h3>
+            <p class="mt-3 grow text-sm leading-7 text-slate-300">{s.text}</p>
+            <a href={s.href} class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#c4ff69] hover:text-white">
+              {s.link} <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. AREAS + HOW IT WORKS -->
+  <section class="ca-section ca-section--alt relative isolate overflow-hidden py-24 text-white" aria-labelledby="ca-areas">
+    <div class="relative mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div class="glass-card p-8 lg:col-span-5">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100">Service area</p>
+        <h2 id="ca-areas" class="mt-3 text-3xl font-semibold tracking-[-0.04em]">Areas served in California</h2>
+        <p class="mt-4 text-sm leading-7 text-slate-300">
+          Because support is remote, every California city and county is
+          covered the same way. Clients most often come from:
+        </p>
+        <ul class="mt-6 flex flex-wrap gap-2.5">
+          {metros.map((m) => (
+            <li class="rounded-full border border-white/12 bg-white/5 px-3.5 py-1.5 text-xs text-slate-200">{m}</li>
+          ))}
+        </ul>
+        <p class="mt-6 text-xs leading-6 text-slate-400">
+          IT Support Bee is run by {site.name} and works remotely. There is no
+          California office, so hardware and cabling jobs need a local
+          technician.
+        </p>
+      </div>
+
+      <div class="glass-card p-8 lg:col-span-7">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100">How it works</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-[-0.04em]">How remote support works</h2>
+        <ol class="mt-8 space-y-6">
+          {steps.map((step, i) => (
+            <li class="flex gap-5">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cyan-300/15 text-sm font-bold text-cyan-100 ring-1 ring-cyan-200/20">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 class="font-semibold text-white">{step.title}</h3>
+                <p class="mt-1 text-sm leading-7 text-slate-300">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. COMPARISON -->
+  <section class="ca-section relative isolate overflow-hidden py-24 text-white" aria-labelledby="ca-compare">
+    <div class="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <h2 id="ca-compare" class="text-center text-3xl font-semibold tracking-[-0.045em] md:text-5xl">
+        Remote specialist vs. a local MSP
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl text-center text-sm leading-7 text-slate-400">
+        For email and account problems, a remote specialist is usually faster
+        and cheaper than a per-device contract. For hardware, keep a local
+        technician.
+      </p>
+      <div class="glass-card mt-12 overflow-x-auto p-2">
+        <table class="w-full min-w-[560px] border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-white/10 text-xs uppercase tracking-[0.12em]">
+              <th scope="col" class="p-5 font-semibold text-slate-400">What you need</th>
+              <th scope="col" class="p-5 font-semibold text-slate-400">Typical local MSP</th>
+              <th scope="col" class="p-5 font-semibold text-[#c4ff69]">IT Support Bee</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 text-slate-300">
+            <tr>
+              <th scope="row" class="p-5 font-semibold text-white">Who helps you</th>
+              <td class="p-5">Whoever picks up the ticket</td>
+              <td class="p-5 text-slate-100">The same specialist every time</td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-5 font-semibold text-white">Email, DNS and spam issues</th>
+              <td class="p-5">Often escalated or worked around</td>
+              <td class="p-5 text-slate-100">Traced to the cause and fixed</td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-5 font-semibold text-white">Pricing</th>
+              <td class="p-5">Per-device or per-user contract</td>
+              <td class="p-5 text-slate-100">Quoted fix or monthly scope agreed in advance</td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-5 font-semibold text-white">On-site hardware</th>
+              <td class="p-5">Yes</td>
+              <td class="p-5 text-slate-100">No, remote only</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FAQ -->
+  <section class="ca-section ca-section--alt relative isolate overflow-hidden py-24 text-white" aria-labelledby="ca-faq">
+    <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <p class="text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100">California FAQ</p>
+      <h2 id="ca-faq" class="mt-3 text-center text-3xl font-semibold tracking-[-0.045em] md:text-5xl">
+        Common questions
+      </h2>
+      <div class="glass-card mt-12 divide-y divide-white/10">
+        {faqs.map((faq, i) => (
+          <details class="group" name="ca-faq" open={i === 0}>
+            <summary class="flex cursor-pointer list-none items-start gap-4 p-6 [&::-webkit-details-marker]:hidden">
+              <span class="mt-0.5 text-xs font-semibold text-slate-500" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h3 class="grow text-base font-semibold leading-snug text-white group-hover:text-cyan-100">{faq.question}</h3>
+              <span class="mt-1 text-cyan-100 transition group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="px-6 pb-6 pl-14 text-sm leading-7 text-slate-300">{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+
+      <div class="mt-12">
+        <h2 class="text-xl font-semibold text-white">Guides for California business owners</h2>
+        <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+          {guides.map((g) => (
+            <li>
+              <a href={g.href} class="glass-card flex items-center justify-between gap-3 px-5 py-4 text-sm text-slate-200 hover:text-[#c4ff69]">
+                {g.label} <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <ServiceProof
+    service="remote"
+    reviewed={reviewed}
+    caseStudies={[
+      "godaddy-microsoft-365-defederation",
+      "business-emails-going-to-spam",
+      "outlook-google-calendar-sync",
+    ]}
+  />
+
+  <!-- 6. CTA -->
+  <section class="relative isolate overflow-hidden bg-[#071225] py-24 text-white">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div class="absolute left-1/2 top-0 h-80 w-80 -translate-x-1/2 rounded-full bg-violet-500/25 blur-[110px]"></div>
+      <div class="absolute bottom-0 right-10 h-64 w-64 rounded-full bg-[#a3ff12]/12 blur-[100px]"></div>
+    </div>
+    <div class="relative mx-auto max-w-4xl px-4 sm:px-6">
+      <div class="glass-card px-6 py-14 text-center sm:px-12">
+        <h2 class="text-4xl font-semibold tracking-[-0.05em] md:text-5xl">
+          Stuck on an IT problem in California?
+        </h2>
+        <p class="mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-300">
+          Tell me what's happening. I'll reply with the likely cause and how
+          long it should take to fix before any work starts.
+        </p>
+        <div class="mt-9 flex flex-wrap justify-center gap-4">
+          <a
+            href="/contact/"
+            class="inline-flex items-center gap-3 rounded-xl bg-[#a3ff12] px-7 py-4 text-sm font-bold text-[#071225] shadow-[0_10px_35px_rgba(163,255,18,.24)] transition hover:-translate-y-1"
+          >
+            Describe your issue <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="mailto:hello@itsupportbee.com"
+            class="inline-flex items-center rounded-xl border border-white/18 bg-white/5 px-7 py-4 text-sm font-semibold text-white backdrop-blur-md transition hover:border-cyan-200/60 hover:bg-white/10"
+          >
+            Email hello@itsupportbee.com
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ca-section {
+    background:
+      radial-gradient(ellipse at 5% 30%, #12354580, transparent 48%),
+      radial-gradient(ellipse at 95% 20%, #37226560, transparent 45%), #071225;
+    border-top: 1px solid #ffffff0d;
+  }
+  .ca-section--alt {
+    background:
+      radial-gradient(ellipse at 95% 70%, #12354570, transparent 48%),
+      radial-gradient(ellipse at 0% 10%, #37226555, transparent 45%),
+      radial-gradient(ellipse at 50% 100%, #a3ff120d, transparent 50%), #081429;
+  }
+  .ca-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(#a5c9ed06 1px, transparent 1px),
+      linear-gradient(90deg, #a5c9ed06 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(black, transparent 85%);
+  }
+  .glass-card {
+    position: relative;
+    border: 1px solid #d4e6ff24;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #ffffff0c, #ffffff03), #0c1b30b3;
+    box-shadow:
+      inset 0 1px 0 #ffffff0a,
+      0 20px 70px #00000020;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition:
+      border-color 0.3s,
+      transform 0.3s;
+  }
+  .glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 24px auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #bef3f16b, transparent);
+    pointer-events: none;
+  }
+  article.glass-card:hover,
+  a.glass-card:hover {
+    border-color: #bef3f150;
+    transform: translateY(-3px);
+  }
+  @media (forced-colors: active) {
+    .glass-card {
+      background: Canvas;
+      border-color: CanvasText;
+    }
+  }
+</style>

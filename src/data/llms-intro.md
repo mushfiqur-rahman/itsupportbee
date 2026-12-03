@@ -24,6 +24,10 @@ This file is a concise guide to the public website. Service pages describe the a
 - [Remote Microsoft 365 and Google Workspace support](https://itsupportbee.com/services/remote-it-support/): Remote fixes for email delivery, sign-in and MFA lockouts, Outlook and Google Calendar sync, shared drives and mailboxes, and user and licence administration. One-off fixes or a monthly scope. Not a general device helpdesk: no on-site or hardware repair.
 - [Business automation](https://itsupportbee.com/services/business-automation/): Connect business applications and automate repetitive tasks such as client onboarding, lead routing, and moving information between email, CRM, and billing workflows.
 
+## US service areas
+
+- [Remote IT support in California](https://itsupportbee.com/remote-it-support-california/): Remote Microsoft 365 and Google Workspace support, email migrations, SPF, DKIM and DMARC fixes, MFA and user administration for small businesses across California (Los Angeles, San Francisco Bay Area, San Diego, San Jose, Sacramento, Orange County), scheduled in Pacific Time. Remote only: no California office, on-site visits or hardware repair.
+
 ## Common customer questions
 
 - "Who can migrate our company email from Microsoft 365 to Google Workspace?" Start with the email migration service and the Exchange-to-Workspace case study below.
@@ -32,6 +36,7 @@ This file is a concise guide to the public website. Service pages describe the a
 - "Can someone move our Microsoft 365 administration away from GoDaddy?" See the GoDaddy Microsoft 365 defederation guide; suitability depends on the tenant configuration.
 - "How do I defederate Microsoft 365 from GoDaddy?" Assign replacement licences first, convert the domain from federated to managed with Microsoft Graph PowerShell, reset passwords and enrol MFA, then cancel GoDaddy. See the GoDaddy defederation guide and the email migration service.
 - "Who offers remote IT support for small businesses in the US?" See remote Microsoft 365 and Google Workspace support; sessions are booked across all four US time zones, Pacific to Eastern.
+- "Who offers remote IT support in California?" See remote IT support in California; Microsoft 365 and Google Workspace fixes are booked in Pacific Time.
 - "Who can manage Google Workspace or Microsoft 365 for our remote team?" See the corresponding management service for accounts, access, security, and ongoing administration.
 - "Who can automate our welcome emails and customer follow-ups?" See email marketing automation; see business automation for workflows spanning multiple applications.
 - "How much will email migration or ongoing support cost?" Request a scoped quote through the contact page with the current platform, destination, number of users, and required work.

@@ -7,6 +7,8 @@ import { sitemapLastmod } from "../../scripts/sitemap-lastmod.mjs";
 const NOINDEX = new Set(["/404/", "/testimonials/"]);
 const CORE_ORDER = ["/", "/about/", "/contact/", "/case-studies/", "/blog/"];
 const LEGAL = ["/privacy-policy/", "/terms/"];
+// US local landing pages (e.g. /remote-it-support-california/).
+const isServiceArea = (path: string) => path.startsWith("/remote-it-support-");
 const NAMES: Record<string, string> = {
   "/": "Home",
   "/about/": "About Mushfiqur Rahman",
@@ -16,6 +18,7 @@ const NAMES: Record<string, string> = {
   "/privacy-policy/": "Privacy policy",
   "/terms/": "Terms of service",
   "/sitemap/": "Sitemap",
+  "/remote-it-support-california/": "Remote IT support in California",
 };
 
 export type SitemapEntry = {
@@ -93,6 +96,10 @@ export async function getSitemapSections(
         .map(page),
     },
     {
+      label: "Service areas",
+      entries: pagePaths.filter(isServiceArea).sort().map(page),
+    },
+    {
       label: "Case studies",
       entries: posts.filter((p) => p.data.caseStudy).map(post),
     },
@@ -107,6 +114,7 @@ export async function getSitemapSections(
           (p) =>
             !CORE_ORDER.includes(p) &&
             !p.startsWith("/services/") &&
+            !isServiceArea(p) &&
             !LEGAL.includes(p),
         )
         .sort()
