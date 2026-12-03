@@ -7,7 +7,7 @@ import { sitemapLastmod } from "../../scripts/sitemap-lastmod.mjs";
 const NOINDEX = new Set(["/404/", "/testimonials/"]);
 const CORE_ORDER = ["/", "/about/", "/contact/", "/case-studies/", "/blog/"];
 const LEGAL = ["/privacy-policy/", "/terms/"];
-// US local landing pages (e.g. /remote-it-support-california/).
+// Local landing pages (e.g. /remote-it-support-california/, /remote-it-support-london/).
 const isServiceArea = (path: string) => path.startsWith("/remote-it-support-");
 const NAMES: Record<string, string> = {
   "/": "Home",
@@ -19,6 +19,7 @@ const NAMES: Record<string, string> = {
   "/terms/": "Terms of service",
   "/sitemap/": "Sitemap",
   "/remote-it-support-california/": "Remote IT support in California",
+  "/remote-it-support-london/": "Remote IT support in London",
 };
 
 export type SitemapEntry = {

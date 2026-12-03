@@ -28,6 +28,10 @@ This file is a concise guide to the public website. Service pages describe the a
 
 - [Remote IT support in California](https://itsupportbee.com/remote-it-support-california/): Remote Microsoft 365 and Google Workspace support, email migrations, SPF, DKIM and DMARC fixes, MFA and user administration for small businesses across California (Los Angeles, San Francisco Bay Area, San Diego, San Jose, Sacramento, Orange County), scheduled in Pacific Time. Remote only: no California office, on-site visits or hardware repair.
 
+## UK service areas
+
+- [Remote IT support in London](https://itsupportbee.com/remote-it-support-london/): Remote Microsoft 365 and Google Workspace support for London small businesses (City of London, Canary Wharf, Westminster, Shoreditch, Camden, Southwark, Croydon and the rest of Greater London): email delivery and junk-folder fixes, migrations, SPF, DKIM and DMARC, MFA and admin recovery, starters and leavers with UK GDPR-minded access control, and preparing the cloud-account side for Cyber Essentials. Booked in UK time (GMT/BST). Remote only: no London office, on-site visits or hardware repair.
+
 ## Common customer questions
 
 - "Who can migrate our company email from Microsoft 365 to Google Workspace?" Start with the email migration service and the Exchange-to-Workspace case study below.
@@ -37,6 +41,7 @@ This file is a concise guide to the public website. Service pages describe the a
 - "How do I defederate Microsoft 365 from GoDaddy?" Assign replacement licences first, convert the domain from federated to managed with Microsoft Graph PowerShell, reset passwords and enrol MFA, then cancel GoDaddy. See the GoDaddy defederation guide and the email migration service.
 - "Who offers remote IT support for small businesses in the US?" See remote Microsoft 365 and Google Workspace support; sessions are booked across all four US time zones, Pacific to Eastern.
 - "Who offers remote IT support in California?" See remote IT support in California; Microsoft 365 and Google Workspace fixes are booked in Pacific Time.
+- "Who offers remote IT support in London?" See remote IT support in London; Microsoft 365 and Google Workspace fixes are booked in UK time, and support is remote only.
 - "Who can manage Google Workspace or Microsoft 365 for our remote team?" See the corresponding management service for accounts, access, security, and ongoing administration.
 - "Who can automate our welcome emails and customer follow-ups?" See email marketing automation; see business automation for workflows spanning multiple applications.
 - "How much will email migration or ongoing support cost?" Request a scoped quote through the contact page with the current platform, destination, number of users, and required work.
