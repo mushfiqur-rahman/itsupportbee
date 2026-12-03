@@ -2,15 +2,20 @@
 import { site } from "../data/site";
 import services from "../data/services.json";
 import faqs from "../data/faqs.json";
-const { title, description, url } = Astro.props;
+const { title, description, url, section } = Astro.props;
 const origin = "https://itsupportbee.com";
 const path = new URL(url).pathname;
 const pageName = String(title).replace(/\s*\|\s*IT Support Bee\s*$/, "");
 
-// Home > (Blog >) Page. /services/ has no index page, so it is not a crumb.
+// Home > (Blog | Case Studies >) Page. /services/ has no index page, so it is
+// not a crumb. Case studies live under /blog/ but belong to /case-studies/.
 const crumbs = [{ name: "Home", item: origin + "/" }];
 if (path.startsWith("/blog/") && path !== "/blog/")
-  crumbs.push({ name: "Blog", item: origin + "/blog/" });
+  crumbs.push(
+    section === "case-study"
+      ? { name: "Case Studies", item: origin + "/case-studies/" }
+      : { name: "Blog", item: origin + "/blog/" },
+  );
 if (path !== "/") crumbs.push({ name: pageName, item: url });
 
 const schemaData = {
@@ -132,5 +137,5 @@ const schemaData = {
 
 <script
   type="application/ld+json"
-  set:html={JSON.stringify(schemaData).replace(/</g, "<")}
+  set:html={JSON.stringify(schemaData).replace(/</g, "\\u003c")}
 />

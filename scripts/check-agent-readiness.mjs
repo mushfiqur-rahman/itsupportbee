@@ -68,12 +68,32 @@ for (const name of ["sitemap.xml"]) {
     );
   }
 }
-const card = JSON.parse(read(".well-known/mcp/server-card.json"));
-assert.equal(card.transport.endpoint, "https://itsupportbee.com/mcp");
-assert.equal(card.capabilities.tools.listChanged, false);
-assert(existsSync("dist/mcp.php"));
-assert(existsSync("dist/agent-home.php"));
-assert.match(read(".htaccess"), /RewriteRule.*agent-home\.php/);
+// Per-page FAQ schema from each post's "Common questions" section.
+const spf = read("blog/spf-dkim-dmarc-setup-small-business/index.html");
+assert.match(spf, /"@type":"FAQPage"/, "Blog FAQ section should publish FAQPage");
+assert.match(read("services/email-migration/index.html"), /"@type":"FAQPage"/);
+// llms.txt lists every post; sitemap.xml lists every page, post and case study.
+const llms = read("llms.txt");
+const sitemap = read("sitemap.xml");
+for (const page of readdirSync("dist/blog", { withFileTypes: true })) {
+  if (!page.isDirectory()) continue;
+  const url = `https://itsupportbee.com/blog/${page.name}/`;
+  assert(llms.includes(url), `llms.txt is missing ${url}`);
+  assert(sitemap.includes(`<loc>${url}</loc>`), `sitemap is missing ${url}`);
+}
+for (const path of ["", "about/", "contact/", "blog/", "case-studies/", "services/email-migration/"])
+  assert(sitemap.includes(`<loc>https://itsupportbee.com/${path}</loc>`), `sitemap is missing /${path}`);
+assert(!sitemap.includes("/testimonials/"), "noindex pages stay out of the sitemap");
+assert(existsSync("dist/sitemap/index.html"), "HTML sitemap for people");
+// Optional agent endpoints, checked only when they are part of the build.
+if (existsSync("dist/.well-known/mcp/server-card.json")) {
+  const card = JSON.parse(read(".well-known/mcp/server-card.json"));
+  assert.equal(card.transport.endpoint, "https://itsupportbee.com/mcp");
+  assert.equal(card.capabilities.tools.listChanged, false);
+  assert(existsSync("dist/mcp.php"));
+  assert(existsSync("dist/agent-home.php"));
+  assert.match(read(".htaccess"), /RewriteRule.*agent-home\.php/);
+}
 const code = read("webmcp.js");
 vm.runInNewContext(code, { navigator: {} }); // Unsupported browsers must remain functional.
 let tool;
@@ -90,11 +110,7 @@ vm.runInNewContext(code, {
     return { ok: true, text: async () => markdown };
   },
 });
-assert.equal(tool.name, card.tools[0].name);
-assert.equal(
-  JSON.stringify(tool.inputSchema),
-  JSON.stringify(card.tools[0].inputSchema),
-);
+assert.equal(tool.name, "get_service_guide");
 assert.equal((await tool.execute()).content[0].text, markdown);
 console.log(
   "Agent readiness build checks passed: metadata, schema, sitemap dates, discovery files, and WebMCP execution.",

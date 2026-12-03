@@ -6,7 +6,7 @@ import { site } from "../../data/site";
 const title = "Remote Microsoft 365 & Workspace Support | IT Support Bee";
 const description =
   "Remote support for Microsoft 365 and Google Workspace users in the USA and Australia: email, sign-in, MFA, Outlook, calendars, shared drives, and account fixes.";
-const currentUrl = Astro.url.href;
+const currentUrl = new URL(Astro.url.pathname, Astro.site).href;
 
 const faqs = [
   {
@@ -45,7 +45,10 @@ const faqs = [
     is:inline
     set:html={JSON.stringify({
       "@context": "https://schema.org",
+      "@graph": [
+      {
       "@type": "Service",
+      "@id": currentUrl + "#service",
       name: "Remote Microsoft 365 and Google Workspace Support",
       serviceType:
         "Remote Microsoft 365 and Google Workspace administration and support",
@@ -61,14 +64,19 @@ const faqs = [
       },
       description: description,
       url: currentUrl,
-      subjectOf: {
+      subjectOf: { "@id": currentUrl + "#faq" },
+      },
+      {
         "@type": "FAQPage",
+        "@id": currentUrl + "#faq",
+        url: currentUrl,
         mainEntity: faqs.map((faq) => ({
           "@type": "Question",
           name: faq.question,
           acceptedAnswer: { "@type": "Answer", text: faq.answer },
         })),
       },
+      ],
     })}
   />
   <!-- 1. HERO SECTION -->
