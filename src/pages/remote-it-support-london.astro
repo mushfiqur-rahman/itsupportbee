@@ -1,0 +1,576 @@
+---
+// UK local-SEO landing page for London. Delivery is fully remote: the business
+// has no London office, so the schema uses Service with areaServed (City +
+// London areas) rather than a LocalBusiness address. Copy is UK English and
+// written separately from the California page to avoid duplicate content.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ServiceProof from "../components/ServiceProof.astro";
+import { site } from "../data/site";
+
+const title = "Remote IT Support in London | IT Support Bee";
+const description =
+  "Remote Microsoft 365 and Google Workspace support for London small businesses: email fixes, migrations, SPF/DKIM/DMARC, MFA and UK GDPR-minded offboarding.";
+const currentUrl = new URL(Astro.url.pathname, Astro.site).href;
+const reviewed = "2026-12-03";
+
+const areas = [
+  "City of London",
+  "Canary Wharf",
+  "Westminster and the West End",
+  "Shoreditch and Old Street",
+  "Camden and King's Cross",
+  "Southwark and London Bridge",
+  "Hammersmith and Fulham",
+  "Croydon",
+  "Islington",
+  "Greater London and the M25 belt",
+];
+
+const services = [
+  {
+    title: "Mail stuck, bouncing or missing",
+    text: "Outlook or Gmail refusing to send, NDR bounce messages, mail that never arrives, and forwarding rules nobody remembers setting up. I read the message headers, DNS and admin audit logs to find the cause rather than guessing.",
+    href: "/services/remote-it-support/",
+    link: "Remote Microsoft 365 & Workspace support",
+  },
+  {
+    title: "Moving to a new email platform",
+    text: "Google Workspace to Microsoft 365 or the reverse, old hosting (cPanel or IMAP) to either, merging two tenants after an acquisition, and leaving GoDaddy's Microsoft 365. MX changes are scheduled for an evening or weekend in UK time.",
+    href: "/services/email-migration/",
+    link: "Email migration service",
+  },
+  {
+    title: "Invoices and quotes going to junk",
+    text: "SPF, DKIM and DMARC aligned for every service that sends as your domain: Xero or QuickBooks invoices, your CRM, booking tools and newsletters. Then DMARC is tightened step by step so spoofers cannot pose as you.",
+    href: "/services/email-deliverability/",
+    link: "Email deliverability service",
+  },
+  {
+    title: "MFA, lockouts and admin control",
+    text: "Locked-out staff, lost authenticator apps, a former IT contractor holding the only global admin, and MFA switched on for every account, which is one of the controls Cyber Essentials checks for cloud services.",
+    href: "/services/microsoft-365-management/",
+    link: "Microsoft 365 management",
+  },
+  {
+    title: "Starters, leavers and licences",
+    text: "New joiners with mailbox, groups and shared drives ready before their first day. Leavers blocked on the day they go, their mail and files handed over, and the licence removed so you stop paying for it.",
+    href: "/services/workspace-management/",
+    link: "Google Workspace management",
+  },
+  {
+    title: "A named admin, month to month",
+    text: "For London teams that do not need a full outsourced IT contract, a monthly scope agreed in advance: one specialist who already knows your tenant, your users and your DNS.",
+    href: "/contact/",
+    link: "Ask about a monthly scope",
+  },
+];
+
+const steps = [
+  {
+    title: "Send a short brief",
+    text: "Email hello@itsupportbee.com or use the contact form. Say which platform you use, how many people are affected and what changed just before it broke.",
+  },
+  {
+    title: "Agree the fix and the price",
+    text: "You get the likely cause, the access I need and a quote. Nothing is changed in your tenant until you say yes.",
+  },
+  {
+    title: "Work happens remotely, in UK hours",
+    text: "I use a delegated admin role you create, or a screen share you start and can end at any moment. Sessions are booked in UK time, GMT or BST.",
+  },
+  {
+    title: "A written record, then access removed",
+    text: "You receive a plain-English note of what was changed and why, which is useful for your own records. Remove my admin role as soon as the job is finished.",
+  },
+];
+
+const faqs = [
+  {
+    question: "Do you offer remote IT support for small businesses in London?",
+    answer:
+      "Yes. IT Support Bee fixes Microsoft 365 and Google Workspace problems remotely for small businesses and remote teams across London, from the City and Canary Wharf to Shoreditch, the West End and Croydon. All work is remote and booked in UK time. There is no London office and no on-site call-out.",
+  },
+  {
+    question: "Which IT problems can be solved without someone visiting the office?",
+    answer:
+      "Anything that lives in your cloud accounts: email not sending or receiving, messages going to junk, SPF, DKIM and DMARC records, MFA and sign-in lockouts, recovering admin access, shared mailboxes and calendars, OneDrive, SharePoint and Google Drive permissions, licences, starters and leavers. Laptop repairs, printers, Wi-Fi and office cabling still need a local engineer.",
+  },
+  {
+    question: "Can you support us during UK business hours?",
+    answer:
+      "Yes. Sessions are booked in UK time and follow the clocks when they change between GMT and BST. Planned work that interrupts email, such as a migration or MX record change, is normally done in the evening or at the weekend.",
+  },
+  {
+    question: "How does this help with UK GDPR?",
+    answer:
+      "Under UK GDPR you are responsible for keeping personal data in your mailboxes and drives secure. In practice that means MFA on every account, fewer global admins, leavers losing access the day they go, and a record of what was changed. I set those up and document them. I am not a data protection adviser, so for legal questions speak to your DPO or the ICO's guidance for small organisations.",
+  },
+  {
+    question: "Can you help us meet Cyber Essentials?",
+    answer:
+      "I can put the Microsoft 365 or Google Workspace side in order before you apply: MFA for all users, separate admin accounts, removing old accounts and tightening sharing. Certification itself is carried out by an accredited certification body, and device controls such as firewalls and patching on laptops are outside my remote scope.",
+  },
+  {
+    question: "How is this different from a London IT support company?",
+    answer:
+      "A typical London IT support company or MSP sells a per-user or per-device contract covering laptops, networks and a helpdesk. IT Support Bee only handles Microsoft 365 and Google Workspace email and accounts, so you deal with the same specialist each time and pay for a quoted fix or an agreed monthly scope. Many clients keep their local provider for hardware.",
+  },
+  {
+    question: "How much does it cost?",
+    answer:
+      "It depends on the job. One-off fixes are quoted before work starts, migrations are priced by number of mailboxes and amount of data, and ongoing support is a monthly scope agreed in advance. Email hello@itsupportbee.com with your platform, user count and the problem for a quote.",
+  },
+];
+
+const guides = [
+  {
+    href: "/blog/microsoft-365-employee-offboarding-checklist/",
+    label: "Microsoft 365 offboarding checklist for small teams",
+  },
+  {
+    href: "/blog/hacked-business-email-account-what-to-do/",
+    label: "What to do when a business email account is hacked",
+  },
+  {
+    href: "/blog/mfa-rollout-small-business/",
+    label: "Rolling out MFA in a small business",
+  },
+  {
+    href: "/blog/business-email-migration-checklist/",
+    label: "Business email migration checklist",
+  },
+  {
+    href: "/blog/google-workspace-vs-microsoft-365-small-business/",
+    label: "Google Workspace vs Microsoft 365 for small businesses",
+  },
+  {
+    href: "/blog/spf-dkim-dmarc-setup-small-business/",
+    label: "SPF, DKIM and DMARC setup for small businesses",
+  },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": currentUrl + "#service",
+      name: "Remote IT Support in London",
+      serviceType:
+        "Remote Microsoft 365 and Google Workspace support, email migration and email deliverability",
+      description,
+      url: currentUrl,
+      provider: { "@id": "https://itsupportbee.com/#organization" },
+      areaServed: [
+        {
+          "@type": "City",
+          name: "London",
+          containedInPlace: {
+            "@type": "Country",
+            name: "United Kingdom",
+            identifier: "GB",
+          },
+        },
+        ...areas.map((name) => ({ "@type": "Place", name: `${name}, London` })),
+      ],
+      availableChannel: {
+        "@type": "ServiceChannel",
+        serviceUrl: "https://itsupportbee.com/contact/",
+        availableLanguage: "English",
+      },
+      audience: {
+        "@type": "BusinessAudience",
+        audienceType: "Small businesses and remote teams in London",
+      },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Remote IT services for London businesses",
+        itemListElement: services.map((s) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: s.title, description: s.text },
+        })),
+      },
+      subjectOf: { "@id": currentUrl + "#faq" },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": currentUrl + "#faq",
+      url: currentUrl,
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} type="WebSite">
+  <script
+    type="application/ld+json"
+    slot="head"
+    is:inline
+    set:html={JSON.stringify(schema).replace(/</g, "\\u003c")}
+  />
+
+  <!-- 1. HERO: answer-first, same glass treatment as the home hero -->
+  <section class="relative isolate overflow-hidden bg-[#071225] pt-32 pb-24 text-white sm:pt-40">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute -left-32 top-10 h-96 w-96 rounded-full bg-violet-500/22 blur-[110px]"></div>
+      <div class="absolute -right-32 -top-28 h-136 w-136 rounded-full bg-cyan-400/20 blur-[120px]"></div>
+      <div class="absolute -bottom-64 left-[30%] h-96 w-96 rounded-full bg-[#a3ff12]/12 blur-[120px]"></div>
+      <div class="absolute inset-0 opacity-[0.16] bg-[linear-gradient(rgba(148,163,184,.18)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,.18)_1px,transparent_1px)] bg-size-[64px_64px]"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-8 text-xs text-slate-400">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href="/" class="hover:text-cyan-100">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-slate-200">Remote IT support in London</li>
+        </ol>
+      </nav>
+
+      <div class="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100 backdrop-blur-md">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#a3ff12] shadow-[0_0_14px_#a3ff1266]"></span>
+            London · UK hours · Remote only
+          </span>
+          <h1 class="mt-6 max-w-4xl text-5xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl md:text-7xl">
+            Remote IT Support
+            <br />
+            <span class="bg-gradient-to-r from-cyan-200 via-white to-[#a3ff12] bg-clip-text text-transparent">
+              for London Businesses.
+            </span>
+          </h1>
+          <p class="mt-7 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">
+            IT Support Bee sorts out Microsoft 365 and Google Workspace problems
+            remotely for London small businesses: email that bounces or lands
+            in junk, staff locked out by MFA, platform migrations, and starters
+            and leavers handled properly. Booked in UK time, with one
+            specialist who learns your setup.
+          </p>
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a
+              href="/contact/"
+              class="group inline-flex items-center gap-3 rounded-xl bg-[#a3ff12] px-6 py-3.5 text-sm font-bold text-[#071225] shadow-[0_10px_35px_rgba(163,255,18,.24)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_42px_rgba(163,255,18,.34)]"
+            >
+              Tell me what's broken
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+            </a>
+            <a
+              href="mailto:hello@itsupportbee.com"
+              class="inline-flex items-center gap-2 rounded-xl border border-white/18 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:border-cyan-200/60 hover:bg-white/10"
+            >
+              hello@itsupportbee.com
+            </a>
+          </div>
+          <div class="mt-11 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/10 pt-6 text-sm text-slate-300">
+            <span class="flex items-center gap-2"><span class="text-[#a3ff12]">✓</span>Microsoft 365 &amp; Google Workspace</span>
+            <span class="flex items-center gap-2"><span class="text-[#a3ff12]">✓</span>UK time, GMT and BST</span>
+            <span class="flex items-center gap-2"><span class="text-[#a3ff12]">✓</span>UK GDPR-minded access control</span>
+          </div>
+        </div>
+
+        <!-- Quick-answer glass card (AEO: the short answer, visible to people too) -->
+        <div class="relative lg:col-span-5">
+          <div class="absolute -inset-5 rounded-4xl bg-linear-to-br from-violet-400/30 via-transparent to-[#a3ff12]/20 blur-2xl" aria-hidden="true"></div>
+          <div class="relative overflow-hidden rounded-[1.65rem] border border-white/15 bg-white/9 p-3 shadow-2xl shadow-black/30 backdrop-blur-2xl">
+            <div class="absolute inset-x-4 top-0 z-10 h-px bg-gradient-to-r from-transparent via-cyan-100/75 to-transparent" aria-hidden="true"></div>
+            <div class="rounded-[1.2rem] border border-white/10 bg-[#0b1a32]/85">
+              <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+                <p class="text-sm font-semibold text-white">At a glance</p>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-[#a3ff12]/10 px-2.5 py-1 text-[10px] font-bold tracking-wider text-[#c4ff69] ring-1 ring-[#a3ff12]/20">
+                  <span class="h-1.5 w-1.5 rounded-full bg-[#a3ff12]"></span>
+                  LDN · UK
+                </span>
+              </div>
+              <dl class="divide-y divide-white/10 text-sm">
+                <div class="grid grid-cols-[7.5rem_1fr] gap-3 px-5 py-3.5">
+                  <dt class="text-slate-400">For</dt>
+                  <dd class="text-slate-100">London small businesses, agencies, practices and remote teams</dd>
+                </div>
+                <div class="grid grid-cols-[7.5rem_1fr] gap-3 px-5 py-3.5">
+                  <dt class="text-slate-400">Covers</dt>
+                  <dd class="text-slate-100">Email, accounts, MFA, migrations and admin in Microsoft 365 or Google Workspace</dd>
+                </div>
+                <div class="grid grid-cols-[7.5rem_1fr] gap-3 px-5 py-3.5">
+                  <dt class="text-slate-400">Access</dt>
+                  <dd class="text-slate-100">A delegated admin role you can revoke, or a screen share you control</dd>
+                </div>
+                <div class="grid grid-cols-[7.5rem_1fr] gap-3 px-5 py-3.5">
+                  <dt class="text-slate-400">Hours</dt>
+                  <dd class="text-slate-100">UK working day; migrations in evenings or weekends</dd>
+                </div>
+                <div class="grid grid-cols-[7.5rem_1fr] gap-3 px-5 py-3.5">
+                  <dt class="text-slate-400">Out of scope</dt>
+                  <dd class="text-slate-100">Office visits, laptop repair, printers, Wi-Fi and cabling</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SERVICES -->
+  <section class="ldn-section relative isolate overflow-hidden py-24 text-white" aria-labelledby="ldn-services">
+    <div class="ldn-grid" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100">Remote IT services for London firms</p>
+          <h2 id="ldn-services" class="mt-3 text-4xl font-semibold tracking-[-0.045em] md:text-5xl">
+            The jobs London teams{" "}
+            <span class="text-[#c4ff69]">send me most.</span>
+          </h2>
+        </div>
+        <p class="max-w-sm text-sm leading-7 text-slate-400">
+          Each one is fixed inside your cloud accounts, so nobody needs to
+          travel to your office and nothing waits for an engineer's diary.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {services.map((s) => (
+          <article class="glass-card flex flex-col p-7">
+            <h3 class="text-xl font-semibold tracking-tight text-white">{s.title}</h3>
+            <p class="mt-3 grow text-sm leading-7 text-slate-300">{s.text}</p>
+            <a href={s.href} class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#c4ff69] hover:text-white">
+              {s.link} <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. AREAS + HOW IT WORKS -->
+  <section class="ldn-section ldn-section--alt relative isolate overflow-hidden py-24 text-white" aria-labelledby="ldn-areas">
+    <div class="relative mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div class="glass-card p-8 lg:col-span-5">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100">Where</p>
+        <h2 id="ldn-areas" class="mt-3 text-3xl font-semibold tracking-[-0.04em]">London areas covered</h2>
+        <p class="mt-4 text-sm leading-7 text-slate-300">
+          Support is delivered online, so a firm in Zone 1 gets exactly the
+          same service as one in Bromley or Harrow. Enquiries most often come
+          from:
+        </p>
+        <ul class="mt-6 flex flex-wrap gap-2.5">
+          {areas.map((a) => (
+            <li class="rounded-full border border-white/12 bg-white/5 px-3.5 py-1.5 text-xs text-slate-200">{a}</li>
+          ))}
+        </ul>
+        <p class="mt-6 text-xs leading-6 text-slate-400">
+          IT Support Bee is run by {site.name} and works entirely remotely. There
+          is no London office, so jobs involving hardware or cabling need a
+          local engineer.
+        </p>
+      </div>
+
+      <div class="glass-card p-8 lg:col-span-7">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100">Process</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-[-0.04em]">From first email to fixed</h2>
+        <ol class="mt-8 space-y-6">
+          {steps.map((step, i) => (
+            <li class="flex gap-5">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cyan-300/15 text-sm font-bold text-cyan-100 ring-1 ring-cyan-200/20">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 class="font-semibold text-white">{step.title}</h3>
+                <p class="mt-1 text-sm leading-7 text-slate-300">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. COMPARISON -->
+  <section class="ldn-section relative isolate overflow-hidden py-24 text-white" aria-labelledby="ldn-compare">
+    <div class="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <h2 id="ldn-compare" class="text-center text-3xl font-semibold tracking-[-0.045em] md:text-5xl">
+        Remote specialist or London IT company?
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl text-center text-sm leading-7 text-slate-400">
+        If your problems are in email and cloud accounts, a specialist is
+        usually the quicker and cheaper route. If they are in laptops and
+        networks, you still want someone local. Plenty of firms use both.
+      </p>
+      <div class="glass-card mt-12 overflow-x-auto p-2">
+        <table class="w-full min-w-[560px] border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-white/10 text-xs uppercase tracking-[0.12em]">
+              <th scope="col" class="p-5 font-semibold text-slate-400">Question</th>
+              <th scope="col" class="p-5 font-semibold text-slate-400">Typical London IT support contract</th>
+              <th scope="col" class="p-5 font-semibold text-[#c4ff69]">IT Support Bee</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 text-slate-300">
+            <tr>
+              <th scope="row" class="p-5 font-semibold text-white">Who answers</th>
+              <td class="p-5">A helpdesk rota</td>
+              <td class="p-5 text-slate-100">One named specialist who knows your tenant</td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-5 font-semibold text-white">Junk mail, DNS and DMARC</th>
+              <td class="p-5">Often passed to a third party</td>
+              <td class="p-5 text-slate-100">Core work, diagnosed from headers and records</td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-5 font-semibold text-white">How you pay</th>
+              <td class="p-5">Per user or per device, often on a 12-month term</td>
+              <td class="p-5 text-slate-100">Quoted one-off fix or monthly scope agreed in advance</td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-5 font-semibold text-white">Office visits and hardware</th>
+              <td class="p-5">Included</td>
+              <td class="p-5 text-slate-100">Not offered, remote only</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FAQ -->
+  <section class="ldn-section ldn-section--alt relative isolate overflow-hidden py-24 text-white" aria-labelledby="ldn-faq">
+    <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <p class="text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100">London FAQ</p>
+      <h2 id="ldn-faq" class="mt-3 text-center text-3xl font-semibold tracking-[-0.045em] md:text-5xl">
+        Questions London clients ask
+      </h2>
+      <div class="glass-card mt-12 divide-y divide-white/10">
+        {faqs.map((faq, i) => (
+          <details class="group" name="ldn-faq" open={i === 0}>
+            <summary class="flex cursor-pointer list-none items-start gap-4 p-6 [&::-webkit-details-marker]:hidden">
+              <span class="mt-0.5 text-xs font-semibold text-slate-500" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h3 class="grow text-base font-semibold leading-snug text-white group-hover:text-cyan-100">{faq.question}</h3>
+              <span class="mt-1 text-cyan-100 transition group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="px-6 pb-6 pl-14 text-sm leading-7 text-slate-300">{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+
+      <div class="mt-12">
+        <h2 class="text-xl font-semibold text-white">Further reading for London business owners</h2>
+        <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+          {guides.map((g) => (
+            <li>
+              <a href={g.href} class="glass-card flex items-center justify-between gap-3 px-5 py-4 text-sm text-slate-200 hover:text-[#c4ff69]">
+                {g.label} <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <ServiceProof
+    service="remote"
+    reviewed={reviewed}
+    caseStudies={[
+      "hacked-business-email-account-what-to-do",
+      "google-to-microsoft-365-client-migration",
+      "microsoft-365-employee-offboarding-checklist",
+    ]}
+  />
+
+  <!-- 6. CTA -->
+  <section class="relative isolate overflow-hidden bg-[#071225] py-24 text-white">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div class="absolute left-1/2 top-0 h-80 w-80 -translate-x-1/2 rounded-full bg-violet-500/25 blur-[110px]"></div>
+      <div class="absolute bottom-0 right-10 h-64 w-64 rounded-full bg-[#a3ff12]/12 blur-[100px]"></div>
+    </div>
+    <div class="relative mx-auto max-w-4xl px-4 sm:px-6">
+      <div class="glass-card px-6 py-14 text-center sm:px-12">
+        <h2 class="text-4xl font-semibold tracking-[-0.05em] md:text-5xl">
+          Email or Microsoft 365 playing up in London?
+        </h2>
+        <p class="mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-300">
+          Send a couple of lines about the problem. You'll get the likely cause,
+          a quote and a time estimate before anything is touched.
+        </p>
+        <div class="mt-9 flex flex-wrap justify-center gap-4">
+          <a
+            href="/contact/"
+            class="inline-flex items-center gap-3 rounded-xl bg-[#a3ff12] px-7 py-4 text-sm font-bold text-[#071225] shadow-[0_10px_35px_rgba(163,255,18,.24)] transition hover:-translate-y-1"
+          >
+            Book a fix <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="mailto:hello@itsupportbee.com"
+            class="inline-flex items-center rounded-xl border border-white/18 bg-white/5 px-7 py-4 text-sm font-semibold text-white backdrop-blur-md transition hover:border-cyan-200/60 hover:bg-white/10"
+          >
+            Email hello@itsupportbee.com
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ldn-section {
+    background:
+      radial-gradient(ellipse at 5% 30%, #12354580, transparent 48%),
+      radial-gradient(ellipse at 95% 20%, #37226560, transparent 45%), #071225;
+    border-top: 1px solid #ffffff0d;
+  }
+  .ldn-section--alt {
+    background:
+      radial-gradient(ellipse at 95% 70%, #12354570, transparent 48%),
+      radial-gradient(ellipse at 0% 10%, #37226555, transparent 45%),
+      radial-gradient(ellipse at 50% 100%, #a3ff120d, transparent 50%), #081429;
+  }
+  .ldn-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(#a5c9ed06 1px, transparent 1px),
+      linear-gradient(90deg, #a5c9ed06 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(black, transparent 85%);
+  }
+  .glass-card {
+    position: relative;
+    border: 1px solid #d4e6ff24;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #ffffff0c, #ffffff03), #0c1b30b3;
+    box-shadow:
+      inset 0 1px 0 #ffffff0a,
+      0 20px 70px #00000020;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition:
+      border-color 0.3s,
+      transform 0.3s;
+  }
+  .glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 24px auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #bef3f16b, transparent);
+    pointer-events: none;
+  }
+  article.glass-card:hover,
+  a.glass-card:hover {
+    border-color: #bef3f150;
+    transform: translateY(-3px);
+  }
+  @media (forced-colors: active) {
+    .glass-card {
+      background: Canvas;
+      border-color: CanvasText;
+    }
+  }
+</style>

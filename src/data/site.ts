@@ -33,6 +33,7 @@ export const site = {
   areaServed: [
     { "@type": "Country", name: "United States", identifier: "US" },
     { "@type": "Country", name: "Australia", identifier: "AU" },
+    { "@type": "Country", name: "United Kingdom", identifier: "GB" },
   ],
   website: "https://itsupportbee.com",
   // IT Support Bee's own profiles: footer icons and Organization schema sameAs.
