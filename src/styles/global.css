@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Shared dark surfaces: add spacing/layout utilities at the call site.
+   site-background + optional --soft / --accent modifier for sections.
+   site-surface for floating panels and navigation (no clipping or overlays). */
+@layer components {
+  .site-background {
+    --site-bg-base: #0c071b;
+    --site-bg-glow: #5423a32b;
+    --site-bg-accent: #90ee0209;
+    color: #f1f5f9;
+    background-color: var(--site-bg-base);
+    background-image:
+      radial-gradient(ellipse at 8% 15%, var(--site-bg-glow), transparent 60%),
+      radial-gradient(
+        ellipse at 92% 85%,
+        var(--site-bg-accent),
+        transparent 55%
+      ),
+      linear-gradient(#c4b5fd04 1px, transparent 1px),
+      linear-gradient(90deg, #c4b5fd04 1px, transparent 1px);
+    background-size:
+      auto,
+      auto,
+      64px 64px,
+      64px 64px;
+  }
+
+  .site-background--soft {
+    --site-bg-base: #100a20;
+    --site-bg-glow: #5423a318;
+    --site-bg-accent: #90ee0205;
+  }
+
+  .site-background--accent {
+    --site-bg-base: #0c071b;
+    --site-bg-glow: #7236da40;
+    --site-bg-accent: #90ee0214;
+  }
+
+  .site-surface {
+    background: linear-gradient(135deg, #ffffff08, #ffffff02), #12082ae8;
+    border: 1px solid #ffffff1f;
+    box-shadow:
+      inset 0 1px 0 #ffffff08,
+      0 12px 40px #00000024;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  @media (forced-colors: active) {
+    .site-background,
+    .site-surface {
+      background: Canvas;
+      color: CanvasText;
+      box-shadow: none;
+    }
+    .site-surface {
+      border-color: CanvasText;
+    }
+  }
+}
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: #0f1115;
+  --color-surface: #171a21;
+  --color-text: #e7e5e4;
+  --color-muted: #a8a29e;
+  --color-primary: #60a5fa;
+  --color-on-primary: #0f1115;
+  --color-border: #2a2f3a;
+  --color-ok: #4ade80;
+}
+
+/* Forces padding inside markdown code blocks */
+.prose pre {
+  padding: 1.5rem 2rem !important;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg text-text font-sans antialiased;
+    line-height: 1.7;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}

@@ -1,0 +1,376 @@
+---
+import { getDynamicServices } from "../utils/getServices";
+import { bookingUrl } from "../data/booking";
+
+const currentPath = Astro.url.pathname;
+const services = await getDynamicServices();
+const proofLinks = [
+  { name: "Case study", path: "/case-studies/" },
+  { name: "Testimonial", path: "/testimonials/" },
+];
+const links = [
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about/" },
+  { name: "Blog", path: "/blog/" },
+  { name: "Contact", path: "/contact/" },
+];
+const isActive = (path: string) =>
+  currentPath === path || (path !== "/" && currentPath.startsWith(path));
+---
+
+<a class="skip-link" href="#main-content">
+  Skip to content
+</a>
+<header
+  data-site-header
+  class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-5"
+>
+  <div class="site-surface mx-auto max-w-7xl rounded-2xl px-4 sm:px-5">
+    <div class="flex min-h-16 items-center justify-between gap-4">
+      <a
+        href="/"
+        class="group flex items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2D058A]"
+      >
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-[#90ee02] text-sm font-black text-[#160a32] shadow-[0_6px_16px_rgba(144,238,2,.2)] transition-transform duration-300 group-hover:-rotate-6">
+          IT
+        </span>
+        <span class="leading-none">
+          <span class="block text-base font-bold tracking-[-.04em] text-white">
+            Support Bee
+          </span>
+          <span class="mt-1 block text-[10px] font-semibold uppercase tracking-[.16em] text-slate-400">
+            Email systems consultant
+          </span>
+        </span>
+      </a>
+
+      <nav
+        class="hidden items-center gap-1 lg:flex"
+        aria-label="Primary navigation"
+      >
+        {links.slice(0, 2).map((link) => (
+          <a
+            href={link.path}
+            aria-current={isActive(link.path) ? "page" : undefined}
+            class:list={[
+              "rounded-lg px-3 py-2 text-sm font-medium transition",
+              isActive(link.path)
+                ? "bg-[#2D058A]/8 text-[#2D058A] dark:bg-white/10 dark:text-white"
+                : "text-slate-600 hover:bg-[#2D058A]/5 hover:text-[#2D058A] dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white",
+            ]}
+          >
+            {link.name}
+          </a>
+        ))}
+        <details class="group relative">
+          <summary
+            class:list={[
+              "flex cursor-pointer list-none items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition marker:content-none",
+              currentPath.startsWith("/services")
+                ? "bg-[#2D058A]/8 text-[#2D058A] dark:bg-white/10 dark:text-white"
+                : "text-slate-600 hover:bg-[#2D058A]/5 hover:text-[#2D058A] dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white",
+            ]}
+          >
+            Services{" "}
+            <svg
+              class="h-3.5 w-3.5 transition-transform group-open:rotate-180"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="m4 6 4 4 4-4"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </summary>
+          <div class="site-surface absolute left-0 top-[calc(100%+1rem)] w-72 rounded-2xl p-2">
+            <a
+              href="/services/remote-it-support/"
+              class="block rounded-xl px-3 py-3 text-sm text-slate-700 dark:text-slate-200"
+            >
+              Explore remote Microsoft 365 &amp; Workspace support
+            </a>
+            {services.map((service) => (
+              <a
+                href={service.path}
+                class:list={[
+                  "block rounded-xl px-3 py-2.5 text-sm font-medium transition",
+                  currentPath === service.path
+                    ? "bg-[#2D058A] text-white"
+                    : "text-slate-700 hover:bg-[#2D058A]/6 hover:text-[#2D058A] dark:text-slate-200 dark:hover:bg-white/10 dark:hover:text-white",
+                ]}
+              >
+                {service.name}
+              </a>
+            ))}
+          </div>
+        </details>
+        <details class="group relative">
+          <summary
+            class:list={[
+              "flex cursor-pointer list-none items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white",
+              proofLinks.some((link) => isActive(link.path)) &&
+                "bg-white/10 text-white",
+            ]}
+          >
+            Case studies{" "}
+            <svg
+              class="h-3.5 w-3.5 transition-transform group-open:rotate-180"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="m4 6 4 4 4-4"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </summary>
+          <div class="site-surface absolute left-0 top-[calc(100%+1rem)] w-56 rounded-2xl p-2">
+            {proofLinks.map((link) => (
+              <a
+                href={link.path}
+                aria-current={isActive(link.path) ? "page" : undefined}
+                class:list={[
+                  "block rounded-xl px-3 py-3 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white",
+                  isActive(link.path) && "bg-white/10 text-white",
+                ]}
+              >
+                {link.name}
+              </a>
+            ))}
+          </div>
+        </details>
+        {links.slice(2).map((link) => (
+          <a
+            href={link.path}
+            aria-current={isActive(link.path) ? "page" : undefined}
+            class:list={[
+              "rounded-lg px-3 py-2 text-sm font-medium transition",
+              isActive(link.path)
+                ? "bg-[#2D058A]/8 text-[#2D058A] dark:bg-white/10 dark:text-white"
+                : "text-slate-600 hover:bg-[#2D058A]/5 hover:text-[#2D058A] dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white",
+            ]}
+          >
+            {link.name}
+          </a>
+        ))}
+      </nav>
+
+      <div class="hidden items-center gap-3 lg:flex">
+        <a
+          href={bookingUrl}
+          class="rounded-xl bg-[#90ee02] px-4 py-2.5 text-sm font-semibold text-[#160a32] shadow-[0_8px_20px_rgba(144,238,2,.18)] transition hover:-translate-y-0.5 hover:bg-[#b1ff37] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#90ee02]"
+        >
+          Book a consultation <span class="sr-only">on Calendly</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <details class="group relative lg:hidden">
+        <summary
+          class="grid h-10 w-10 cursor-pointer list-none place-items-center rounded-xl border border-[#2D058A]/12 bg-[#2D058A]/5 text-[#2D058A] marker:content-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2D058A] dark:border-white/15 dark:bg-white/10 dark:text-white"
+          aria-label="Navigation menu"
+        >
+          <svg
+            class="h-5 w-5 group-open:hidden"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 7h16M4 12h16M4 17h16"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+          <svg
+            class="hidden h-5 w-5 group-open:block"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="m6 6 12 12M18 6 6 18"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        </summary>
+        <nav
+          class="site-surface absolute right-0 top-[calc(100%+1rem)] w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl p-3"
+          aria-label="Mobile navigation"
+        >
+          <div class="grid grid-cols-2 gap-2">
+            {links.map((link) => (
+              <a
+                href={link.path}
+                aria-current={isActive(link.path) ? "page" : undefined}
+                class:list={[
+                  "rounded-xl px-3 py-3 text-sm font-semibold transition",
+                  isActive(link.path)
+                    ? "bg-[#2D058A] text-white"
+                    : "bg-slate-50 text-slate-700 hover:bg-[#2D058A]/8 hover:text-[#2D058A] dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10",
+                ]}
+              >
+                {link.name}
+              </a>
+            ))}
+          </div>
+          <details class="mt-2 rounded-xl bg-slate-50 dark:bg-white/5">
+            <summary class="cursor-pointer px-3 py-3 text-sm font-semibold text-slate-700 dark:text-slate-200">
+              Services
+            </summary>
+            <div class="space-y-1 px-2 pb-2">
+              <a
+                href="/services/remote-it-support/"
+                class="block rounded-lg px-3 py-3 text-sm text-slate-700 dark:text-slate-200"
+              >
+                Explore remote Microsoft 365 &amp; Workspace support
+              </a>
+              {services.map((service) => (
+                <a
+                  href={service.path}
+                  aria-current={
+                    currentPath === service.path ? "page" : undefined
+                  }
+                  class="block rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-[#2D058A]/8 hover:text-[#2D058A] dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+                >
+                  {service.name}
+                </a>
+              ))}
+            </div>
+          </details>
+          <details class="mt-2 rounded-xl bg-white/5">
+            <summary class="cursor-pointer px-3 py-3 text-sm font-semibold text-slate-200">
+              Case studies
+            </summary>
+            <div class="space-y-1 px-2 pb-2">
+              {proofLinks.map((link) => (
+                <a
+                  href={link.path}
+                  aria-current={isActive(link.path) ? "page" : undefined}
+                  class="block rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-white/10 hover:text-white"
+                >
+                  {link.name}
+                </a>
+              ))}
+            </div>
+          </details>
+          <a
+            href={bookingUrl}
+            class="mt-3 block rounded-xl bg-[#90ee02] px-4 py-3 text-center text-sm font-semibold text-[#160a32] hover:bg-[#b1ff37]"
+          >
+            Book a consultation <span class="sr-only">on Calendly</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  header a[href="/contact/"].bg-\[\#2D058A\] {
+    background: #90ee02;
+    color: #2d058a;
+    box-shadow: 0 6px 24px #90ee0212;
+  }
+  header a[href="/contact/"].bg-\[\#2D058A\]:hover {
+    background: #afff37;
+    color: #2d058a;
+  }
+  header a[href="/contact/"].bg-\[\#2D058A\]:focus-visible {
+    outline-color: #90ee02;
+  }
+  .skip-link {
+    position: fixed;
+    top: 12px;
+    left: 16px;
+    z-index: 100;
+    background: #fff;
+    color: #2d058a;
+    padding: 12px 20px;
+    border-radius: 10px;
+    transform: translateY(-160%);
+  }
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+  header :is(a, summary):focus-visible {
+    outline: 3px solid #c7a6ff;
+    outline-offset: 3px;
+  }
+  header summary {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  header summary::-webkit-details-marker {
+    display: none;
+  }
+  header nav a {
+    min-height: 44px;
+    align-content: center;
+  }
+  header details > div,
+  header details > nav {
+    max-height: calc(100dvh - 125px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    header * {
+      transition: none !important;
+    }
+  }
+  @media (forced-colors: active) {
+    header > div,
+    header details > nav,
+    header details > div {
+      border: 1px solid CanvasText;
+    }
+  }
+</style>
+<script>
+  const header = document.querySelector<HTMLElement>("[data-site-header]");
+  const disclosures = header?.querySelectorAll<HTMLDetailsElement>("details");
+  const closeMenus = () =>
+    disclosures?.forEach((details) => {
+      details.open = false;
+    });
+  header?.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const active = document.activeElement;
+    const closest = active?.closest("details");
+    if (closest instanceof HTMLDetailsElement && closest.open) {
+      event.preventDefault();
+      closest.open = false;
+      closest.querySelector("summary")?.focus();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (event.target instanceof Node && !header?.contains(event.target))
+      closeMenus();
+  });
+  header?.addEventListener("focusout", () => {
+    setTimeout(() => {
+      if (!header.contains(document.activeElement)) closeMenus();
+    }, 0);
+  });
+  header?.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a"))
+      closeMenus();
+  });
+  window
+    .matchMedia("(min-width:1024px)")
+    .addEventListener("change", closeMenus);
+</script>

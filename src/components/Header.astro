@@ -1,0 +1,325 @@
+---
+import { getDynamicServices } from "../utils/getServices";
+
+const currentPath = Astro.url.pathname;
+
+const dynamicServices = await getDynamicServices();
+
+// Error Fix: Services এর ভেতরে path: '/services' যোগ করা হয়েছে
+const navLinks = [
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about/" },
+  {
+    name: "Services",
+    path: "/services",
+    isDropdown: true,
+    children: dynamicServices,
+  },
+  { name: "Blog", path: "/blog/" },
+  { name: "Contact", path: "/contact/" },
+];
+---
+
+<!-- Scroll Progress Bar -->
+<div
+  id="scroll-progress"
+  class="fixed top-0 left-0 h-1.5 bg-[#90ee02] dark:bg-[#2D058A] w-0 z-50 transition-all duration-150 ease-out"
+></div>
+
+<header class="fixed top-0 w-full bg-white/90 dark:bg-[#0f0224]/90 backdrop-blur-md border-b-4 border-[#2D058A] dark:border-white/10 z-40 transition-colors duration-300">
+  <div
+    class="max-w-360
+   mx-auto px-4 sm:px-6 lg:px-8"
+  >
+    <div class="flex items-center justify-between h-20">
+      <!-- Logo -->
+      <div class="shrink-0">
+        <a
+          href="/"
+          class="flex items-center gap-2 group outline-none focus-visible:ring-4 focus-visible:ring-[#90ee02]/50 rounded-lg p-1"
+        >
+          <div class="w-10 h-10 bg-[#90ee02] border-2 border-[#2D058A] flex items-center justify-center rounded-lg shadow-[2px_2px_0px_0px_rgba(45,5,138,1)] group-hover:-translate-y-0.5 transition-transform">
+            <span class="font-black text-[#2D058A] text-xl leading-none">
+              IT
+            </span>
+          </div>
+          <span class="text-2xl font-black text-[#2D058A] dark:text-white tracking-tight group-hover:text-[#7b2cbf] dark:group-hover:text-[#90ee02] transition-colors">
+            Support Bee
+          </span>
+        </a>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav
+        class="hidden md:flex items-center gap-8"
+        aria-label="Main Navigation"
+      >
+        {navLinks.map((item) => {
+          if (item.isDropdown) {
+            const isServicesActive = currentPath.startsWith("/services");
+            return (
+              <div class="relative group">
+                <button
+                  class={`flex items-center gap-1 text-base font-bold tracking-wide uppercase outline-none focus-visible:ring-4 focus-visible:ring-[#90ee02]/50 rounded-md transition-colors ${
+                    isServicesActive
+                      ? "text-[#2D058A] dark:text-[#90ee02] border-b-4 border-[#2D058A] dark:border-[#90ee02] pb-1"
+                      : "text-slate-600 dark:text-slate-300 hover:text-[#2D058A] dark:hover:text-[#90ee02] hover:border-b-4 hover:border-transparent pb-1"
+                  }`}
+                >
+                  {item.name}
+                  <svg
+                    class="w-4 h-4 transition-transform duration-300 group-hover:rotate-180"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="3"
+                      d="M19 9l-7 7-7-7"
+                    ></path>
+                  </svg>
+                </button>
+
+                <!-- Desktop Dropdown -->
+                <div class="absolute left-0 top-full pt-6 opacity-0 translate-y-4 invisible group-hover:opacity-100 group-hover:translate-y-0 group-hover:visible transition-all duration-300 z-50">
+                  <div class="w-64 bg-white dark:bg-[#150734] border-4 border-[#2D058A] dark:border-[#90ee02] rounded-xl shadow-[6px_6px_0px_0px_rgba(45,5,138,1)] dark:shadow-[6px_6px_0px_0px_rgba(144,238,2,0.4)] overflow-hidden flex flex-col">
+                    {item.children?.length > 0 ? (
+                      item.children.map((child: any) => {
+                        const isChildActive = currentPath === child.path;
+                        return (
+                          <a
+                            href={child.path}
+                            class={`px-5 py-3.5 text-sm font-bold uppercase tracking-wider border-b-2 border-slate-100 dark:border-white/10 last:border-0 transition-colors ${
+                              isChildActive
+                                ? "bg-slate-100 dark:bg-[#0f0224] text-[#2D058A] dark:text-[#90ee02]"
+                                : "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#0f0224] hover:text-[#2D058A] dark:hover:text-[#90ee02]"
+                            }`}
+                          >
+                            {child.name}
+                          </a>
+                        );
+                      })
+                    ) : (
+                      <span class="px-5 py-3.5 text-sm font-bold text-slate-500 uppercase tracking-wider">
+                        No services yet
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          }
+
+          // Error Fix: item.path || '' ব্যবহার করা হয়েছে
+          const isActive =
+            currentPath === item.path ||
+            (item.path !== "/" && currentPath.startsWith(item.path || ""));
+          return (
+            <a
+              href={item.path}
+              class={`text-base font-bold tracking-wide uppercase outline-none focus-visible:ring-4 focus-visible:ring-[#90ee02]/50 rounded-md transition-colors ${
+                isActive
+                  ? "text-[#2D058A] dark:text-[#90ee02] border-b-4 border-[#2D058A] dark:border-[#90ee02] pb-1"
+                  : "text-slate-600 dark:text-slate-300 hover:text-[#2D058A] dark:hover:text-[#90ee02] hover:border-b-4 hover:border-transparent pb-1"
+              }`}
+              aria-current={isActive ? "page" : undefined}
+            >
+              {item.name}
+            </a>
+          );
+        })}
+      </nav>
+
+      <!-- Desktop Action Buttons -->
+      <div class="hidden md:flex items-center gap-6">
+        <button
+          id="theme-toggle"
+          aria-label="Toggle Dark Mode"
+          class="hidden"
+          tabindex="-1"
+          aria-hidden="true"
+        >
+          <svg
+            id="theme-toggle-light-icon"
+            class="w-5 h-5 hidden"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+          >
+            <path
+              d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+            ></path>
+          </svg>
+          <svg
+            id="theme-toggle-dark-icon"
+            aria-label="Toggle Light Mode"
+            class="w-5 h-5 hidden"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+          >
+            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+          </svg>
+        </button>
+        <a
+          href="/contact/"
+          class="px-6 py-2 bg-[#2D058A] dark:bg-[#90ee02] text-white dark:text-[#2D058A] font-black uppercase tracking-widest text-sm border-2 border-[#2D058A] dark:border-[#90ee02] rounded-lg shadow-[4px_4px_0px_0px_rgba(144,238,2,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,0.4)] hover:-translate-y-1 transition-all outline-none focus-visible:ring-4 focus-visible:ring-[#90ee02]/50"
+        >
+          Book Call
+        </a>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div class="md:hidden flex items-center gap-4">
+        <button
+          id="theme-toggle-mobile"
+          aria-label="Toggle Dark Mode"
+          class="hidden"
+          tabindex="-1"
+          aria-hidden="true"
+        >
+          <svg
+            id="theme-toggle-light-icon-mobile"
+            class="w-5 h-5 hidden"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+          >
+            <path
+              d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+            ></path>
+          </svg>
+          <svg
+            id="theme-toggle-dark-icon-mobile"
+            aria-label="Toggle Light Mode"
+            class="w-5 h-5 hidden"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+          >
+            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          aria-label="Toggle mobile menu"
+          class="w-10 h-10 flex items-center justify-center bg-white dark:bg-[#150734] border-2 border-[#2D058A] dark:border-white/20 rounded-lg text-[#2D058A] dark:text-white outline-none focus-visible:ring-4 focus-visible:ring-[#90ee02]/50 cursor-pointer"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Dropdown -->
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden border-t-4 border-[#2D058A] dark:border-white/10 bg-white dark:bg-[#0f0224] max-h-[85vh] overflow-y-auto"
+  >
+    <div class="px-4 pt-4 pb-8 space-y-3">
+      {navLinks.map((item) => {
+        if (item.isDropdown) {
+          return (
+            <div class="space-y-2 pb-2">
+              <div class="block px-4 py-2 text-sm font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                {item.name}
+              </div>
+              <div class="pl-4 space-y-2 border-l-4 border-[#2D058A]/10 dark:border-white/5 ml-4">
+                {item.children?.length > 0 ? (
+                  item.children.map((child: any) => {
+                    const isChildActive = currentPath === child.path;
+                    return (
+                      <a
+                        href={child.path}
+                        class={`block px-4 py-3 rounded-lg text-sm font-bold uppercase tracking-widest ${
+                          isChildActive
+                            ? "bg-slate-100 dark:bg-[#150734] text-[#2D058A] dark:text-[#90ee02] border-2 border-[#2D058A] dark:border-[#90ee02]"
+                            : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#150734] hover:text-[#2D058A] dark:hover:text-[#90ee02] border-2 border-transparent"
+                        }`}
+                      >
+                        {child.name}
+                      </a>
+                    );
+                  })
+                ) : (
+                  <span class="block px-4 py-3 text-sm font-bold text-slate-500 uppercase tracking-widest">
+                    No services yet
+                  </span>
+                )}
+              </div>
+            </div>
+          );
+        }
+
+        // Error Fix: item.path || '' ব্যবহার করা হয়েছে
+        const isActive =
+          currentPath === item.path ||
+          (item.path !== "/" && currentPath.startsWith(item.path || ""));
+        return (
+          <a
+            href={item.path}
+            class={`block px-4 py-3 rounded-lg text-lg font-bold uppercase tracking-widest ${
+              isActive
+                ? "bg-slate-100 dark:bg-[#150734] text-[#2D058A] dark:text-[#90ee02] border-2 border-[#2D058A] dark:border-[#90ee02]"
+                : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#150734] hover:text-[#2D058A] dark:hover:text-[#90ee02] border-2 border-transparent"
+            }`}
+          >
+            {item.name}
+          </a>
+        );
+      })}
+
+      <a
+        href="/contact/"
+        class="block mt-8 px-4 py-3 text-center bg-[#2D058A] dark:bg-[#90ee02] text-white dark:text-[#2D058A] font-black uppercase tracking-widest text-lg border-2 border-[#2D058A] dark:border-[#90ee02] rounded-lg shadow-[4px_4px_0px_0px_rgba(144,238,2,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,0.4)]"
+      >
+        Book Strategy Call
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  window.addEventListener("scroll", () => {
+    const winScroll =
+      document.body.scrollTop || document.documentElement.scrollTop;
+    const height =
+      document.documentElement.scrollHeight -
+      document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    const progressBar = document.getElementById("scroll-progress");
+    if (progressBar) {
+      progressBar.style.width = scrolled + "%";
+    }
+  });
+
+  const btn = document.getElementById("mobile-menu-btn");
+  const menu = document.getElementById("mobile-menu");
+
+  if (btn && menu) {
+    btn.addEventListener("click", () => {
+      menu.classList.toggle("hidden");
+      const isExpanded = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", isExpanded ? "false" : "true");
+    });
+  }
+</script>

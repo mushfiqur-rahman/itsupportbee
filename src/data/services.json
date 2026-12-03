@@ -1,0 +1,44 @@
+[
+  {
+    "title": "Email Migration",
+    "desc": "Move between Microsoft 365, Google Workspace, and legacy email systems with a planned cutover and checks on supported mailbox data.",
+    "href": "/services/email-migration/",
+    "icon": "lucide:mail-plus"
+  },
+  {
+    "title": "Email Deliverability",
+    "desc": "Business emails going to spam? Get help with SPF, DKIM, DMARC, sender reputation, and delivery troubleshooting.",
+    "href": "/services/email-deliverability/",
+    "icon": "lucide:shield-check"
+  },
+  {
+    "title": "Google Workspace Management",
+    "desc": "Get help with Gmail, user accounts, shared files, access security, and employee onboarding and offboarding.",
+    "href": "/services/workspace-management/",
+    "icon": "lucide:layout-dashboard"
+  },
+  {
+    "title": "Microsoft 365 Management",
+    "desc": "Manage Microsoft 365 accounts, licenses, secure access, and supported devices with Intune and Entra ID.",
+    "href": "/services/microsoft-365-management/",
+    "icon": "lucide:monitor-smartphone"
+  },
+  {
+    "title": "Email Marketing Automation",
+    "desc": "Connect lead capture, audience segments, welcome emails, and follow-up sequences into a working email marketing system.",
+    "href": "/services/email-marketing/",
+    "icon": "lucide:mail"
+  },
+  {
+    "title": "Business Automation",
+    "desc": "Connect your CRM, email, and business applications to reduce repetitive data entry and streamline client onboarding.",
+    "href": "/services/business-automation/",
+    "icon": "lucide:bot"
+  },
+  {
+    "title": "Remote Microsoft 365 & Workspace Support",
+    "desc": "Remote fixes for email, sign-in and MFA, calendars, shared files, users and licences in Microsoft 365 and Google Workspace.",
+    "href": "/services/remote-it-support/",
+    "icon": "lucide:headset"
+  }
+]

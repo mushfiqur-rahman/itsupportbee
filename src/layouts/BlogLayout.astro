@@ -1,0 +1,392 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import "@fontsource/merriweather/latin-400.css";
+import "@fontsource/merriweather/latin-400-italic.css";
+import "@fontsource/merriweather/latin-700.css";
+import { site } from "../data/site"; // 👈 site.ts ইম্পোর্ট করা হলো
+
+const { frontmatter, headings, prevPost, nextPost, readingMinutes } =
+  Astro.props;
+const { title, description, pubDate, updatedDate, author, image, category } =
+  frontmatter;
+
+const siteUrl = Astro.site || Astro.url.origin;
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+const formatDate = (date: string) =>
+  new Date(date).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+// Astro-এর পার্সিং এরর এড়াতে ফিল্টারিং লজিক
+const filteredHeadings = headings.filter((h: any) => h.depth <= 3);
+
+// Schema Markup (JSON-LD) for SEO & AEO
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": `${canonicalUrl}#article`,
+  url: canonicalUrl,
+  mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+  inLanguage: "en",
+  articleSection: category,
+  citation: frontmatter.citation,
+  headline: title,
+  description: description,
+  image: image ? new URL(image, siteUrl) : undefined,
+  author: {
+    "@type": "Person",
+    // 👈 যদি ফ্রন্টম্যাটারে author না থাকে, তবে site.name ব্যবহার করবে
+    name: author || site.name,
+    url: new URL("/about/", siteUrl).href,
+  },
+  datePublished: new Date(pubDate).toISOString(),
+  ...(updatedDate && { dateModified: new Date(updatedDate).toISOString() }),
+  publisher: {
+    "@type": "Organization",
+    name: "IT Support Bee",
+    "@id": "https://itsupportbee.com/#organization",
+    url: "https://itsupportbee.com",
+  },
+};
+---
+
+<BaseLayout
+  title={frontmatter.metaTitle ?? `${title} | IT Support Bee`}
+  description={description}
+  image={image}
+  type="Article"
+  articleDate={pubDate}
+  modifiedDate={updatedDate}
+>
+  <Fragment slot="head">
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(schema).replace(/</g, "\\u003c")}
+    />
+  </Fragment>
+
+  <div class="post-detail site-background pt-32 pb-32">
+    <div class="max-w-360 mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="max-w-4xl mx-auto text-center mb-16">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 text-sm font-bold tracking-widest uppercase border-2 border-[#2D058A] text-[#2D058A] dark:border-[#90ee02] dark:text-[#90ee02] rounded-full shadow-[2px_2px_0px_0px_rgba(45,5,138,1)] dark:shadow-[2px_2px_0px_0px_rgba(144,238,2,0.4)]">
+          {category}
+        </div>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-black text-[#2D058A] dark:text-white tracking-tighter mb-6 leading-tight">
+          {title}
+        </h1>
+        <div class="flex flex-wrap items-center justify-center gap-4 text-slate-600 dark:text-slate-400 font-medium">
+          <!-- 👈 ডাইনামিক Author Name -->
+          <span>
+            By{" "}
+            <a href="/about/" class="underline underline-offset-4">
+              {author || site.name}
+            </a>
+          </span>
+          <span>•</span>
+          <span>
+            Published{" "}
+            <time datetime={new Date(pubDate).toISOString()}>
+              {formatDate(pubDate)}
+            </time>
+          </span>
+          {updatedDate && (
+            <span>
+              Updated{" "}
+              <time datetime={new Date(updatedDate).toISOString()}>
+                {formatDate(updatedDate)}
+              </time>
+            </span>
+          )}
+          <span>{readingMinutes} min read</span>
+        </div>
+      </header>
+
+      {image && (
+        <div class="max-w-5xl mx-auto mb-16 rounded-2xl border-4 border-[#2D058A] dark:border-[#90ee02] shadow-[8px_8px_0px_0px_rgba(45,5,138,1)] dark:shadow-[8px_8px_0px_0px_rgba(144,238,2,0.4)] overflow-hidden bg-slate-100 dark:bg-[#150734]">
+          <img
+            src={image}
+            alt={frontmatter.imageAlt || title}
+            class="w-full h-auto object-cover aspect-video"
+          />
+        </div>
+      )}
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-7xl mx-auto items-start">
+        <aside
+          class="lg:col-span-3 lg:sticky lg:top-32"
+          aria-label="Article contents"
+        >
+          <div class="p-6 bg-white dark:bg-[#150734] border-2 border-[#2D058A] dark:border-white/10 rounded-2xl shadow-[4px_4px_0px_0px_rgba(45,5,138,1)] dark:shadow-[4px_4px_0px_0px_rgba(144,238,2,0.3)]">
+            <h2 class="font-black text-xl text-[#2D058A] dark:text-white mb-4 uppercase tracking-widest border-b-2 border-[#2D058A]/10 dark:border-white/10 pb-2">
+              On this page
+            </h2>
+            <ul class="space-y-3">
+              {filteredHeadings.map((heading: any) => (
+                <li
+                  class={`text-sm font-medium ${heading.depth === 3 ? "ml-4" : ""}`}
+                >
+                  <a
+                    href={`#${heading.slug}`}
+                    class="text-slate-600 dark:text-slate-400 hover:text-[#2D058A] dark:hover:text-[#90ee02] transition-colors"
+                  >
+                    {heading.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+
+        <article class="lg:col-span-9 min-w-0">
+          <!-- Main Content Slot -->
+          <div class="prose prose-lg md:prose-xl prose-slate dark:text-gray-400 dark:prose-invert max-w-none custom-prose mb-16">
+            <slot />
+          </div>
+
+          <!-- 🌟 NEW: Dynamic Author Bio Section (Using site.ts) 🌟 -->
+          <div class="p-8 bg-white dark:bg-[#150734] border-4 border-[#2D058A] dark:border-[#90ee02] rounded-2xl shadow-[8px_8px_0px_0px_rgba(45,5,138,1)] dark:shadow-[8px_8px_0px_0px_rgba(144,238,2,0.4)] flex flex-col md:flex-row items-center md:items-start gap-6">
+            <img
+              src="/mushfiqur.jpg"
+              alt={site.name}
+              class="w-24 h-24 rounded-full border-4 border-[#2D058A] dark:border-[#90ee02] object-cover bg-slate-100"
+              onerror="this.src='https://placehold.co/100x100/2D058A/90ee02?text=MR'"
+            />
+            <div class="text-center md:text-left grow">
+              <h2 class="text-2xl font-black text-[#2D058A] dark:text-white mb-1">
+                {site.name}
+              </h2>
+              <p class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-3">
+                {site.role}
+              </p>
+              <p class="text-slate-600 dark:text-slate-300 font-medium mb-4">
+                {site.bio}
+              </p>
+
+              <!-- Map Social Links from site.ts -->
+              <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                {site.socials.map((social) => (
+                  <a
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-sm font-bold text-[#2D058A] dark:text-[#90ee02] hover:underline underline-offset-4 decoration-2"
+                  >
+                    {social.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Previous / Next Post Navigation -->
+      <div class="max-w-7xl mx-auto mt-16 pt-10 border-t-4 border-[#2D058A]/10 dark:border-white/10 flex flex-col md:flex-row justify-between gap-6">
+        {prevPost ? (
+          <a
+            href={prevPost.url}
+            class="group flex flex-col p-6 bg-white dark:bg-[#150734] border-2 border-[#2D058A] dark:border-[#90ee02] rounded-2xl shadow-[4px_4px_0px_0px_rgba(45,5,138,1)] hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_rgba(45,5,138,1)] transition-all flex-1 text-left"
+          >
+            <span class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-2">
+              ← Previous Post
+            </span>
+            <span class="text-xl font-bold text-[#2D058A] dark:text-white group-hover:text-[#90ee02]">
+              {prevPost.title}
+            </span>
+          </a>
+        ) : (
+          <div class="flex-1" />
+        )}
+
+        {nextPost ? (
+          <a
+            href={nextPost.url}
+            class="group flex flex-col p-6 bg-[#2D058A] dark:bg-[#90ee02] border-2 border-[#2D058A] dark:border-[#90ee02] rounded-2xl shadow-[4px_4px_0px_0px_rgba(144,238,2,1)] hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_rgba(144,238,2,1)] transition-all flex-1 text-right"
+          >
+            <span class="text-sm font-bold text-[#90ee02] dark:text-[#2D058A] uppercase tracking-widest mb-2">
+              Next Post →
+            </span>
+            <span class="text-xl font-bold text-white dark:text-[#2D058A]">
+              {nextPost.title}
+            </span>
+          </a>
+        ) : (
+          <div class="flex-1" />
+        )}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  .post-detail h1,
+  .post-detail .custom-prose {
+    font-family: "Merriweather", Georgia, serif;
+    font-synthesis: none;
+  }
+  .post-detail h1 {
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+  }
+  .post-detail .custom-prose {
+    max-width: 70ch;
+    font-size: 1.125rem;
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+  }
+  .post-detail .custom-prose :is(h2, h3, h4, strong) {
+    font-weight: 700;
+  }
+  .post-detail .custom-prose :is(h2, h3, h4) {
+    line-height: 1.45;
+  }
+  .post-detail .custom-prose h2 {
+    font-size: 1.65em;
+  }
+  .post-detail .custom-prose h3 {
+    font-size: 1.3em;
+  }
+  .post-detail .custom-prose :is(code, pre) {
+    font-family: ui-monospace, monospace;
+  }
+  .post-detail .custom-prose pre {
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .post-detail .custom-prose table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    color: #e2e8f0;
+  }
+  .post-detail .custom-prose :is(th, td) {
+    padding: 0.75rem;
+    border: 1px solid #64748b;
+    text-align: left;
+    vertical-align: top;
+  }
+  .post-detail .custom-prose th {
+    color: #fff;
+    background: #211335;
+  }
+  .post-detail :is(a, summary):focus-visible {
+    outline: 3px solid #c7a6ff;
+    outline-offset: 4px;
+  }
+  .post-detail aside a {
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+  .post-detail .text-slate-500 {
+    color: #b8c5d8;
+  }
+  @media (max-width: 640px) {
+    .post-detail .custom-prose {
+      font-size: 1rem;
+    }
+    .post-detail .custom-prose :is(th, td) {
+      padding: 0.5rem;
+    }
+  }
+  @media (forced-colors: active) {
+    .post-detail .custom-prose :is(th, td) {
+      border-color: CanvasText;
+    }
+    .post-detail :is(a, summary):focus-visible {
+      outline-color: Highlight;
+    }
+  }
+  .custom-prose h2,
+  .custom-prose h3 {
+    color: #2d058a;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    scroll-margin-top: 100px;
+  }
+  .dark .custom-prose h2,
+  .dark .custom-prose h3 {
+    color: #ffffff;
+  }
+  .dark .custom-prose p,
+  .dark .custom-prose li,
+  .dark .custom-prose ul,
+  .dark .custom-prose ol {
+    color: #e2e8f0 !important; /* text-slate-200 color jate clear bojha jay */
+  }
+
+  .dark .custom-prose strong {
+    color: #ffffff !important;
+  }
+  .custom-prose img {
+    border-radius: 1rem;
+    border: 4px solid #2d058a;
+    box-shadow: 4px 4px 0px 0px rgba(45, 5, 138, 1);
+  }
+  .dark .custom-prose img {
+    border-color: #90ee02;
+    box-shadow: 4px 4px 0px 0px rgba(144, 238, 2, 0.4);
+  }
+  .custom-prose pre {
+    background-color: #0f0224 !important;
+    border: 2px solid #90ee02;
+    border-radius: 0.75rem;
+    box-shadow: 4px 4px 0px 0px rgba(144, 238, 2, 0.4);
+  }
+  .custom-prose a {
+    color: #2d058a;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .dark .custom-prose a {
+    color: #90ee02;
+  }
+  /* Markdown Typography Spacing Fix */
+  .custom-prose p {
+    margin-bottom: 1.75rem !important; /* প্যারাগ্রাফের নিচে স্পেস */
+    line-height: 1.8 !important; /* লাইনের মাঝে গ্যাপ */
+  }
+
+  .custom-prose h2 {
+    margin-top: 3.5rem !important; /* হেডিং ২ এর ওপরে স্পেস */
+    margin-bottom: 1.25rem !important; /* হেডিং ২ এর নিচে স্পেস */
+  }
+
+  .custom-prose h3 {
+    margin-top: 2.5rem !important; /* হেডিং ৩ এর ওপরে স্পেস */
+    margin-bottom: 1rem !important; /* হেডিং ৩ এর নিচে স্পেস */
+  }
+
+  .custom-prose ul,
+  .custom-prose ol {
+    margin-bottom: 1.75rem !important;
+    padding-left: 1.5rem !important; /* লিস্টের বামে জায়গা */
+  }
+
+  .custom-prose li {
+    margin-bottom: 0.5rem !important;
+    line-height: 1.7 !important;
+  }
+  .prose ul,
+  .custom-prose ul {
+    list-style-type: disc !important;
+    padding-left: 1.5rem !important;
+  }
+
+  .prose ol,
+  .custom-prose ol {
+    list-style-type: decimal !important;
+    padding-left: 1.5rem !important;
+  }
+
+  .prose li,
+  .custom-prose li {
+    display: list-item !important;
+  }
+</style>

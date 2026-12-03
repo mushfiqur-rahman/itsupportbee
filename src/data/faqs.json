@@ -1,0 +1,30 @@
+[
+  {
+    "question": "What business email services does IT Support Bee provide?",
+    "answer": "I help businesses set up, migrate, troubleshoot, and manage email on Microsoft 365 and Google Workspace. My work includes SPF, DKIM, and DMARC configuration, email deliverability reviews, user administration, and ongoing remote IT support."
+  },
+  {
+    "question": "Can you migrate Microsoft 365 email to Google Workspace, or the other way around?",
+    "answer": "Yes. I plan migrations between Microsoft 365 and Google Workspace and assess legacy email systems. I review mailbox sizes, supported mail, contacts and calendars, DNS access, and the cutover plan before confirming scope. Timing and possible service interruptions depend on your setup."
+  },
+  {
+    "question": "Why are my business emails going to spam?",
+    "answer": "Common causes include missing or misconfigured SPF, DKIM, and DMARC records, sender reputation, sending patterns, and recipient engagement. I investigate the configuration and delivery evidence to recommend fixes. No provider can guarantee inbox placement."
+  },
+  {
+    "question": "Can you help with GoDaddy Microsoft 365 defederation?",
+    "answer": "Yes. I assess whether your existing Microsoft 365 tenant can move to direct administration without a mailbox migration. Licensing, administrator access, identity settings, and the transition plan need to be reviewed before changes are made."
+  },
+  {
+    "question": "Do you provide ongoing Google Workspace and Microsoft 365 support?",
+    "answer": "Yes. I help with user accounts, permissions, onboarding and offboarding, security settings, and everyday troubleshooting. Support coverage, response expectations, and any required licenses are agreed for your business."
+  },
+  {
+    "question": "How much does email migration or troubleshooting cost?",
+    "answer": "I scope the work before quoting. Tell me your current provider, preferred destination if migrating, number of users, approximate mailbox sizes, and the problem or deadline. I can then discuss the work required and a suitable plan."
+  },
+  {
+    "question": "Can you automate customer emails and business workflows?",
+    "answer": "Yes. My email marketing service covers welcome messages, nurture sequences, segmentation, and abandoned-cart workflows. Business automation connects applications for tasks such as client onboarding and lead routing."
+  }
+]
