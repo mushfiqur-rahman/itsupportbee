@@ -35,6 +35,7 @@ export const site = {
     { "@type": "Country", name: "Australia", identifier: "AU" },
     { "@type": "Country", name: "United Kingdom", identifier: "GB" },
     { "@type": "Country", name: "Saudi Arabia", identifier: "SA" },
+    { "@type": "Country", name: "United Arab Emirates", identifier: "AE" },
   ],
   website: "https://itsupportbee.com",
   // IT Support Bee's own profiles: footer icons and Organization schema sameAs.
