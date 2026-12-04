@@ -1,0 +1,600 @@
+---
+// Arabic (RTL) landing page for Riyadh, Saudi Arabia. The slug is
+// /remote-it-support-riyad/ as the owner asked. Delivery is fully remote: there
+// is no Riyadh office, so the schema uses Service with areaServed (City +
+// Riyadh districts) rather than a LocalBusiness address. The shared header and
+// footer stay English; BaseLayout wraps them in lang="en" dir="ltr".
+import BaseLayout from "../layouts/BaseLayout.astro";
+// Arabic glyphs only: Latin text keeps using Poppins from the global stack.
+// Mirza (the owner's choice, Google Fonts, SIL OFL), self-hosted via Fontsource.
+import "@fontsource/mirza/arabic-400.css";
+import "@fontsource/mirza/arabic-600.css";
+import "@fontsource/mirza/arabic-700.css";
+import { site } from "../data/site";
+
+const title = "دعم تقني عن بُعد في الرياض | IT Support Bee";
+const description =
+  "دعم تقني عن بُعد لشركات الرياض: بريد الأعمال ونقله، تحسين محركات البحث، تطوير المواقع، التسويق الرقمي، إدارة وسائل التواصل الاجتماعي وأتمتة الأعمال بالذكاء الاصطناعي.";
+const currentUrl = new URL(Astro.url.pathname, Astro.site).href;
+const reviewed = "2026-12-04";
+const reviewedLabel = new Date(reviewed).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
+
+const areas = [
+  "العليا",
+  "مركز الملك عبدالله المالي (KAFD)",
+  "الملقا",
+  "حطين",
+  "الياسمين",
+  "النخيل",
+  "الصحافة",
+  "السليمانية",
+  "الورود",
+  "طريق الملك فهد",
+  "شمال الرياض وشرقها",
+];
+
+const services = [
+  {
+    title: "بريد الأعمال ونقله",
+    en: "Business email and migration",
+    text: "إعداد Microsoft 365 أو Google Workspace على نطاق شركتك، ونقل البريد من الاستضافة القديمة أو بين المنصتين، وضبط سجلات SPF وDKIM وDMARC حتى لا تصل رسائلك وفواتيرك إلى البريد المزعج. مع توقيع بريد يعرض العربية والإنجليزية بشكل صحيح.",
+    href: "/services/email-migration/",
+    link: "خدمة نقل البريد الإلكتروني",
+  },
+  {
+    title: "تحسين محركات البحث (SEO)",
+    en: "SEO",
+    text: "بحث كلمات مفتاحية بالطريقة التي يكتب بها العميل في الرياض فعلًا، بالعربية والإنجليزية. إصلاح السرعة والفهرسة والبيانات المنظمة (Schema)، وتجهيز ملف Google Business، وكتابة صفحات تجيب عن الأسئلة مباشرة لتظهر في نتائج البحث وفي إجابات أدوات الذكاء الاصطناعي.",
+    href: "/contact/",
+    link: "اطلب مراجعة لموقعك",
+  },
+  {
+    title: "تطوير المواقع",
+    en: "Website development",
+    text: "مواقع سريعة وثنائية اللغة، يكون فيها اتجاه العربية من اليمين إلى اليسار مضبوطًا في كل صفحة ونموذج وقائمة، مع وسوم hreflang صحيحة بين النسختين. صفحات خدمات ونماذج تواصل مربوطة ببريدك أو نظام العملاء لديك.",
+    href: "/contact/",
+    link: "ناقش مشروع موقعك",
+  },
+  {
+    title: "التسويق الرقمي",
+    en: "Digital marketing",
+    text: "حملات بريد إلكتروني ورسائل ترحيب ومتابعة تلقائية، وصفحات هبوط للحملات، وتتبع التحويلات في Google Analytics 4 لتعرف أي قناة تجلب العملاء وأيها تستهلك الميزانية فقط.",
+    href: "/services/email-marketing/",
+    link: "خدمة أتمتة التسويق بالبريد",
+  },
+  {
+    title: "إدارة وسائل التواصل الاجتماعي",
+    en: "Social media management",
+    text: "خطة محتوى شهرية وجدولة منشورات على المنصات التي يستخدمها جمهورك في السعودية، مثل Snapchat وX وInstagram وTikTok وLinkedIn، مع تقرير شهري واضح بالأرقام بدل الانطباعات.",
+    href: "/contact/",
+    link: "اسأل عن باقة شهرية",
+  },
+  {
+    title: "أتمتة الأعمال بالذكاء الاصطناعي",
+    en: "AI automation",
+    text: "مساعد ذكي يرد على الاستفسارات المتكررة، وتوجيه العملاء المحتملين من النماذج وواتساب إلى نظام العملاء، وتلخيص البريد وفرز الطلبات، وربط التطبيقات لتختفي المهام اليدوية المتكررة. يبقى القرار النهائي دائمًا لفريقك.",
+    href: "/services/business-automation/",
+    link: "خدمة أتمتة الأعمال",
+  },
+];
+
+const steps = [
+  {
+    title: "أرسل وصفًا قصيرًا",
+    text: "راسلنا على hello@itsupportbee.com أو عبر نموذج التواصل. اذكر الخدمة التي تحتاجها، والمنصة التي تستخدمها، وعدد المستخدمين أو رابط موقعك.",
+  },
+  {
+    title: "اتفاق على النطاق والسعر",
+    text: "تصلك خطة العمل والصلاحيات المطلوبة وعرض سعر مكتوب. لا يتغير شيء في حساباتك أو موقعك قبل موافقتك.",
+  },
+  {
+    title: "التنفيذ عن بُعد بتوقيت الرياض",
+    text: "نعمل عبر صلاحية مسؤول مفوضة تنشئها أنت، أو مشاركة شاشة تبدؤها وتنهيها متى شئت. المواعيد بتوقيت الرياض خلال أيام العمل من الأحد إلى الخميس.",
+  },
+  {
+    title: "تقرير مكتوب ثم سحب الصلاحيات",
+    text: "تستلم ملخصًا واضحًا بما تغيّر ولماذا. بعد انتهاء العمل احذف صلاحية المسؤول التي منحتها لنا.",
+  },
+];
+
+const faqs = [
+  {
+    question: "هل تقدمون دعمًا تقنيًا عن بُعد للشركات في الرياض؟",
+    answer:
+      "نعم. تقدم IT Support Bee خدمات تقنية وتسويقية عن بُعد للشركات الصغيرة والمتوسطة في الرياض، من العليا والملقا إلى مركز الملك عبدالله المالي وشمال الرياض. كل العمل يتم عن بُعد، ولا يوجد لدينا مكتب في الرياض ولا زيارات ميدانية.",
+  },
+  {
+    question: "ما الخدمات التي تقدمونها لشركات الرياض؟",
+    answer:
+      "ست خدمات: بريد الأعمال ونقله على Microsoft 365 أو Google Workspace، وتحسين محركات البحث (SEO)، وتطوير المواقع ثنائية اللغة، والتسويق الرقمي، وإدارة وسائل التواصل الاجتماعي، وأتمتة الأعمال بالذكاء الاصطناعي. يمكنك طلب خدمة واحدة أو نطاقًا شهريًا يجمع أكثر من خدمة.",
+  },
+  {
+    question: "هل تعملون بتوقيت الرياض وأيام العمل السعودية؟",
+    answer:
+      "نعم. المواعيد بتوقيت الرياض (UTC+3) خلال أيام العمل من الأحد إلى الخميس. الأعمال التي قد توقف البريد مؤقتًا، مثل تغيير سجلات MX أثناء نقل البريد، تُجدول في المساء أو في عطلة نهاية الأسبوع.",
+  },
+  {
+    question: "هل تبنون مواقع باللغتين العربية والإنجليزية؟",
+    answer:
+      "نعم. نبني مواقع ثنائية اللغة يكون فيها اتجاه العربية من اليمين إلى اليسار مضبوطًا في كل الصفحات والنماذج، مع خطوط تدعم العربية، ووسوم hreflang تربط النسختين، وعناوين ووصف لكل لغة حتى تظهر كل نسخة لجمهورها في نتائج البحث.",
+  },
+  {
+    question: "كيف تتعاملون مع نظام حماية البيانات الشخصية (PDPL)؟",
+    answer:
+      "نظام حماية البيانات الشخصية في السعودية تشرف عليه الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)، والشركة هي المسؤولة عن حماية بيانات عملائها. نساعد في الجانب التقني: تفعيل المصادقة متعددة العوامل لكل الحسابات، وتقليل عدد المسؤولين، وسحب الصلاحيات من الموظفين المغادرين في يوم مغادرتهم، وتوثيق كل تغيير. لسنا مستشارين قانونيين، فارجع إلى مستشارك القانوني أو إرشادات سدايا في المسائل القانونية.",
+  },
+  {
+    question: "بأي لغة يتم التواصل؟",
+    answer:
+      "التواصل والتقارير بالإنجليزية في الغالب، ويمكنك أن تكتب لنا بالعربية. المحتوى الموجه لعملائك، مثل صفحات الموقع ومنشورات وسائل التواصل، يُعد باللغة التي يستخدمها جمهورك.",
+  },
+  {
+    question: "كم تكلفة الخدمة؟",
+    answer:
+      "تعتمد على نطاق العمل. الإصلاحات لمرة واحدة يصلك سعرها قبل البدء، ونقل البريد يُسعّر حسب عدد صناديق البريد وحجم البيانات، والخدمات المستمرة مثل SEO وإدارة وسائل التواصل تكون بنطاق شهري متفق عليه مسبقًا. راسلنا على hello@itsupportbee.com لتحصل على عرض سعر.",
+  },
+];
+
+const guides = [
+  {
+    href: "/blog/business-email-migration-checklist/",
+    label: "قائمة التحقق لنقل بريد الأعمال",
+  },
+  {
+    href: "/blog/spf-dkim-dmarc-setup-small-business/",
+    label: "إعداد SPF وDKIM وDMARC للشركات الصغيرة",
+  },
+  {
+    href: "/blog/google-workspace-vs-microsoft-365-small-business/",
+    label: "Google Workspace أم Microsoft 365 لشركتك؟",
+  },
+  {
+    href: "/blog/business-emails-going-to-spam/",
+    label: "لماذا تصل رسائل شركتك إلى البريد المزعج؟",
+  },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": currentUrl + "#service",
+      name: "دعم تقني عن بُعد في الرياض",
+      alternateName: "Remote IT Support in Riyadh",
+      serviceType:
+        "بريد الأعمال ونقله، تحسين محركات البحث، تطوير المواقع، التسويق الرقمي، إدارة وسائل التواصل الاجتماعي، أتمتة الأعمال بالذكاء الاصطناعي",
+      description,
+      url: currentUrl,
+      inLanguage: "ar",
+      provider: { "@id": "https://itsupportbee.com/#organization" },
+      areaServed: [
+        {
+          "@type": "City",
+          name: "الرياض",
+          alternateName: "Riyadh",
+          containedInPlace: {
+            "@type": "Country",
+            name: "المملكة العربية السعودية",
+            alternateName: "Saudi Arabia",
+            identifier: "SA",
+          },
+        },
+        ...areas.map((name) => ({ "@type": "Place", name: `${name}، الرياض` })),
+      ],
+      availableChannel: {
+        "@type": "ServiceChannel",
+        serviceUrl: "https://itsupportbee.com/contact/",
+        availableLanguage: ["English", "Arabic"],
+      },
+      audience: {
+        "@type": "BusinessAudience",
+        audienceType: "الشركات الصغيرة والمتوسطة في الرياض",
+      },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "خدمات تقنية وتسويقية لشركات الرياض",
+        itemListElement: services.map((s) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: s.title,
+            alternateName: s.en,
+            description: s.text,
+          },
+        })),
+      },
+      subjectOf: { "@id": currentUrl + "#faq" },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": currentUrl + "#faq",
+      url: currentUrl,
+      inLanguage: "ar",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} type="WebSite" lang="ar" dir="rtl" locale="ar_SA">
+  <link rel="alternate" hreflang="ar-SA" href={currentUrl} slot="head" />
+  <script
+    type="application/ld+json"
+    slot="head"
+    is:inline
+    set:html={JSON.stringify(schema).replace(/</g, "\\u003c")}
+  />
+
+  <div class="ryd-page">
+    <!-- 1. HERO: answer-first, same glass treatment as the other city pages -->
+    <section class="relative isolate overflow-hidden bg-[#071225] pt-32 pb-24 text-white sm:pt-40">
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div class="absolute -right-32 top-10 h-96 w-96 rounded-full bg-violet-500/22 blur-[110px]"></div>
+        <div class="absolute -left-32 -top-28 h-136 w-136 rounded-full bg-cyan-400/20 blur-[120px]"></div>
+        <div class="absolute -bottom-64 right-[30%] h-96 w-96 rounded-full bg-[#a3ff12]/12 blur-[120px]"></div>
+        <div class="absolute inset-0 opacity-[0.16] bg-[linear-gradient(rgba(148,163,184,.18)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,.18)_1px,transparent_1px)] bg-size-[64px_64px]"></div>
+      </div>
+
+      <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <nav aria-label="مسار التنقل" class="mb-8 text-sm text-slate-400">
+          <ol class="flex flex-wrap items-center gap-2">
+            <li><a href="/" class="hover:text-cyan-100">الرئيسية</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-slate-200">دعم تقني عن بُعد في الرياض</li>
+          </ol>
+        </nav>
+
+        <div class="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-10">
+          <div class="lg:col-span-7">
+            <span class="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-sm font-semibold text-cyan-100 backdrop-blur-md">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#a3ff12] shadow-[0_0_14px_#a3ff1266]"></span>
+              الرياض · بتوقيت السعودية · عن بُعد بالكامل
+            </span>
+            <h1 class="mt-6 max-w-4xl text-5xl font-bold leading-[1.25] sm:text-6xl md:text-7xl">
+              دعم تقني عن بُعد
+              <br />
+              <span class="bg-gradient-to-l from-cyan-200 via-white to-[#a3ff12] bg-clip-text text-transparent">
+                لشركات الرياض.
+              </span>
+            </h1>
+            <p class="mt-7 max-w-2xl text-lg leading-9 text-slate-300 sm:text-xl sm:leading-10">
+              تتولى IT Support Bee عن بُعد ما تحتاجه شركتك في الرياض لتعمل
+              وتنمو على الإنترنت: بريد أعمال يصل ولا يتعطل، وموقع سريع باللغتين
+              يظهر في نتائج البحث، وتسويق رقمي وإدارة لوسائل التواصل الاجتماعي،
+              وأتمتة بالذكاء الاصطناعي توفر وقت فريقك. متخصص واحد يعرف حساباتك
+              ويعمل بتوقيت الرياض.
+            </p>
+            <div class="mt-9 flex flex-wrap items-center gap-4">
+              <a
+                href="/contact/"
+                class="group inline-flex items-center gap-3 rounded-xl bg-[#a3ff12] px-6 py-3.5 text-base font-bold text-[#071225] shadow-[0_10px_35px_rgba(163,255,18,.24)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_42px_rgba(163,255,18,.34)]"
+              >
+                أخبرنا بما تحتاجه
+                <span aria-hidden="true" class="transition-transform group-hover:-translate-x-1">←</span>
+              </a>
+              <a
+                href="mailto:hello@itsupportbee.com"
+                dir="ltr"
+                class="inline-flex items-center gap-2 rounded-xl border border-white/18 bg-white/5 px-6 py-3.5 text-base font-semibold text-white backdrop-blur-md transition hover:border-cyan-200/60 hover:bg-white/10"
+              >
+                hello@itsupportbee.com
+              </a>
+            </div>
+            <div class="mt-11 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/10 pt-6 text-base text-slate-300">
+              <span class="flex items-center gap-2"><span class="text-[#a3ff12]">✓</span>Microsoft 365 وGoogle Workspace</span>
+              <span class="flex items-center gap-2"><span class="text-[#a3ff12]">✓</span>مواقع ومحتوى بالعربية والإنجليزية</span>
+              <span class="flex items-center gap-2"><span class="text-[#a3ff12]">✓</span>من الأحد إلى الخميس بتوقيت الرياض</span>
+            </div>
+          </div>
+
+          <!-- Quick-answer glass card (AEO: the short answer, visible to people too) -->
+          <div class="relative lg:col-span-5">
+            <div class="absolute -inset-5 rounded-4xl bg-linear-to-bl from-violet-400/30 via-transparent to-[#a3ff12]/20 blur-2xl" aria-hidden="true"></div>
+            <div class="relative overflow-hidden rounded-[1.65rem] border border-white/15 bg-white/9 p-3 shadow-2xl shadow-black/30 backdrop-blur-2xl">
+              <div class="absolute inset-x-4 top-0 z-10 h-px bg-gradient-to-r from-transparent via-cyan-100/75 to-transparent" aria-hidden="true"></div>
+              <div class="rounded-[1.2rem] border border-white/10 bg-[#0b1a32]/85">
+                <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+                  <p class="text-base font-semibold text-white">باختصار</p>
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-[#a3ff12]/10 px-2.5 py-1 text-[10px] font-bold tracking-wider text-[#c4ff69] ring-1 ring-[#a3ff12]/20" dir="ltr">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[#a3ff12]"></span>
+                    RUH · KSA
+                  </span>
+                </div>
+                <dl class="divide-y divide-white/10 text-base">
+                  <div class="grid grid-cols-[7rem_1fr] gap-3 px-5 py-3.5">
+                    <dt class="text-slate-400">لمن</dt>
+                    <dd class="leading-7 text-slate-100">الشركات الصغيرة والمتوسطة والمتاجر والمكاتب المهنية في الرياض</dd>
+                  </div>
+                  <div class="grid grid-cols-[7rem_1fr] gap-3 px-5 py-3.5">
+                    <dt class="text-slate-400">الخدمات</dt>
+                    <dd class="leading-7 text-slate-100">البريد، SEO، المواقع، التسويق، وسائل التواصل، أتمتة الذكاء الاصطناعي</dd>
+                  </div>
+                  <div class="grid grid-cols-[7rem_1fr] gap-3 px-5 py-3.5">
+                    <dt class="text-slate-400">الوصول</dt>
+                    <dd class="leading-7 text-slate-100">صلاحية مفوضة يمكنك سحبها، أو مشاركة شاشة تتحكم بها</dd>
+                  </div>
+                  <div class="grid grid-cols-[7rem_1fr] gap-3 px-5 py-3.5">
+                    <dt class="text-slate-400">المواعيد</dt>
+                    <dd class="leading-7 text-slate-100">الأحد إلى الخميس بتوقيت الرياض، ونقل البريد مساءً أو في العطلة</dd>
+                  </div>
+                  <div class="grid grid-cols-[7rem_1fr] gap-3 px-5 py-3.5">
+                    <dt class="text-slate-400">خارج النطاق</dt>
+                    <dd class="leading-7 text-slate-100">الزيارات الميدانية، إصلاح الأجهزة، الطابعات، الشبكات والتمديدات</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SERVICES -->
+    <section class="ryd-section relative isolate overflow-hidden py-24 text-white" aria-labelledby="ryd-services">
+      <div class="ryd-grid" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p class="text-sm font-semibold text-cyan-100">خدماتنا لشركات الرياض</p>
+            <h2 id="ryd-services" class="mt-3 text-4xl font-bold leading-[1.35] md:text-5xl md:leading-[1.3]">
+              ست خدمات،{" "}
+              <span class="text-[#c4ff69]">ومتخصص واحد يتابعها.</span>
+            </h2>
+          </div>
+          <p class="max-w-sm text-base leading-7 text-slate-400">
+            كل خدمة تُنفذ داخل حساباتك وموقعك ومنصاتك عن بُعد، فلا انتظار لموعد
+            فني ولا عقود طويلة.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {services.map((s) => (
+            <article class="glass-card flex flex-col p-7">
+              <p class="text-sm font-medium text-slate-500" lang="en" dir="ltr">{s.en}</p>
+              <h3 class="mt-1 text-xl font-bold text-white">{s.title}</h3>
+              <p class="mt-3 grow text-base leading-7 text-slate-300">{s.text}</p>
+              <a href={s.href} class="mt-6 inline-flex items-center gap-2 text-base font-semibold text-[#c4ff69] hover:text-white">
+                {s.link} <span aria-hidden="true">←</span>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. AREAS + HOW IT WORKS -->
+    <section class="ryd-section ryd-section--alt relative isolate overflow-hidden py-24 text-white" aria-labelledby="ryd-areas">
+      <div class="relative mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div class="glass-card p-8 lg:col-span-5">
+          <p class="text-sm font-semibold text-cyan-100">أين</p>
+          <h2 id="ryd-areas" class="mt-3 text-3xl font-bold leading-[1.4]">أحياء الرياض التي نخدمها</h2>
+          <p class="mt-4 text-base leading-7 text-slate-300">
+            لأن العمل يتم عبر الإنترنت، تحصل الشركة في العليا على الخدمة نفسها
+            التي تحصل عليها شركة في أطراف المدينة. أغلب الطلبات تأتي من:
+          </p>
+          <ul class="mt-6 flex flex-wrap gap-2.5">
+            {areas.map((a) => (
+              <li class="rounded-full border border-white/12 bg-white/5 px-3.5 py-1.5 text-sm text-slate-200">{a}</li>
+            ))}
+          </ul>
+          <p class="mt-6 text-sm leading-6 text-slate-400">
+            IT Support Bee مشروع يديره <span lang="en">{site.name}</span>، ويعمل
+            عن بُعد بالكامل. لا يوجد لدينا مكتب في الرياض، لذلك تحتاج أعمال الأجهزة
+            والشبكات إلى فني محلي.
+          </p>
+        </div>
+
+        <div class="glass-card p-8 lg:col-span-7">
+          <p class="text-sm font-semibold text-cyan-100">طريقة العمل</p>
+          <h2 class="mt-3 text-3xl font-bold leading-[1.4]">من أول رسالة إلى التسليم</h2>
+          <ol class="mt-8 space-y-6">
+            {steps.map((step, i) => (
+              <li class="flex gap-5">
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cyan-300/15 text-base font-bold text-cyan-100 ring-1 ring-cyan-200/20">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3 class="font-bold text-white">{step.title}</h3>
+                  <p class="mt-1 text-base leading-7 text-slate-300">{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. COMPARISON -->
+    <section class="ryd-section relative isolate overflow-hidden py-24 text-white" aria-labelledby="ryd-compare">
+      <div class="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <h2 id="ryd-compare" class="text-center text-3xl font-bold leading-[1.4] md:text-5xl md:leading-[1.3]">
+          متخصص عن بُعد أم وكالة تقليدية؟
+        </h2>
+        <p class="mx-auto mt-4 max-w-2xl text-center text-base leading-7 text-slate-400">
+          إذا كانت احتياجاتك في البريد والموقع والتسويق والأتمتة، فالمتخصص عن
+          بُعد غالبًا أسرع وأقل تكلفة. وإذا كانت في الأجهزة والشبكات داخل
+          المكتب، فما زلت تحتاج فنيًا محليًا. وكثير من الشركات تجمع بين الاثنين.
+        </p>
+        <div class="glass-card mt-12 overflow-x-auto p-2">
+          <table class="w-full min-w-[560px] border-collapse text-start text-base">
+            <thead>
+              <tr class="border-b border-white/10 text-sm">
+                <th scope="col" class="p-5 text-start font-semibold text-slate-400">السؤال</th>
+                <th scope="col" class="p-5 text-start font-semibold text-slate-400">وكالة أو شركة دعم تقليدية</th>
+                <th scope="col" class="p-5 text-start font-semibold text-[#c4ff69]">IT Support Bee</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-slate-300">
+              <tr>
+                <th scope="row" class="p-5 text-start font-semibold text-white">من يتابع طلبك</th>
+                <td class="p-5">فريق متغير أو نظام تذاكر</td>
+                <td class="p-5 text-slate-100">متخصص واحد يعرف حساباتك وموقعك</td>
+              </tr>
+              <tr>
+                <th scope="row" class="p-5 text-start font-semibold text-white">البريد والموقع والتسويق</th>
+                <td class="p-5">غالبًا عند ثلاث جهات مختلفة</td>
+                <td class="p-5 text-slate-100">في مكان واحد، فيعمل كل جزء مع الآخر</td>
+              </tr>
+              <tr>
+                <th scope="row" class="p-5 text-start font-semibold text-white">طريقة الدفع</th>
+                <td class="p-5">عقد سنوي أو سعر لكل مستخدم</td>
+                <td class="p-5 text-slate-100">سعر محدد لكل مهمة أو نطاق شهري متفق عليه</td>
+              </tr>
+              <tr>
+                <th scope="row" class="p-5 text-start font-semibold text-white">الزيارات والأجهزة</th>
+                <td class="p-5">متاحة</td>
+                <td class="p-5 text-slate-100">غير متاحة، العمل عن بُعد فقط</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ -->
+    <section class="ryd-section ryd-section--alt relative isolate overflow-hidden py-24 text-white" aria-labelledby="ryd-faq">
+      <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <p class="text-center text-sm font-semibold text-cyan-100">أسئلة شائعة</p>
+        <h2 id="ryd-faq" class="mt-3 text-center text-3xl font-bold leading-[1.4] md:text-5xl md:leading-[1.3]">
+          أسئلة يطرحها عملاؤنا في الرياض
+        </h2>
+        <div class="glass-card mt-12 divide-y divide-white/10">
+          {faqs.map((faq, i) => (
+            <details class="group" name="ryd-faq" open={i === 0}>
+              <summary class="flex cursor-pointer list-none items-start gap-4 p-6 [&::-webkit-details-marker]:hidden">
+                <span class="mt-1 text-sm font-semibold text-slate-500" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <h3 class="grow text-base font-bold leading-8 text-white group-hover:text-cyan-100">{faq.question}</h3>
+                <span class="mt-1 text-cyan-100 transition group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p class="px-6 pb-6 ps-14 text-base leading-8 text-slate-300">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+
+        <div class="mt-12">
+          <h2 class="text-xl font-bold text-white">أدلة مفيدة (باللغة الإنجليزية)</h2>
+          <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+            {guides.map((g) => (
+              <li>
+                <a href={g.href} hreflang="en" class="glass-card flex items-center justify-between gap-3 px-5 py-4 text-base text-slate-200 hover:text-[#c4ff69]">
+                  {g.label} <span aria-hidden="true">←</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-8 text-sm text-slate-500">
+            إعداد ومراجعة: <span lang="en">{site.name}</span>، متخصص في
+            Microsoft 365 وGoogle Workspace. آخر مراجعة: <time datetime={reviewed}>{reviewedLabel}</time>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CTA -->
+    <section class="relative isolate overflow-hidden bg-[#071225] py-24 text-white">
+      <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div class="absolute left-1/2 top-0 h-80 w-80 -translate-x-1/2 rounded-full bg-violet-500/25 blur-[110px]"></div>
+        <div class="absolute bottom-0 left-10 h-64 w-64 rounded-full bg-[#a3ff12]/12 blur-[100px]"></div>
+      </div>
+      <div class="relative mx-auto max-w-4xl px-4 sm:px-6">
+        <div class="glass-card px-6 py-14 text-center sm:px-12">
+          <h2 class="text-4xl font-bold leading-[1.35] md:text-5xl md:leading-[1.3]">
+            جاهز لتنمو شركتك في الرياض على الإنترنت؟
+          </h2>
+          <p class="mx-auto mt-5 max-w-2xl text-lg leading-9 text-slate-300">
+            اكتب لنا سطرين عما تحتاجه: بريد، موقع، SEO، تسويق، وسائل تواصل أو
+            أتمتة. تصلك خطة واضحة وعرض سعر ومدة تنفيذ قبل أي تغيير.
+          </p>
+          <div class="mt-9 flex flex-wrap justify-center gap-4">
+            <a
+              href="/contact/"
+              class="inline-flex items-center gap-3 rounded-xl bg-[#a3ff12] px-7 py-4 text-base font-bold text-[#071225] shadow-[0_10px_35px_rgba(163,255,18,.24)] transition hover:-translate-y-1"
+            >
+              تواصل معنا <span aria-hidden="true">←</span>
+            </a>
+            <a
+              href="mailto:hello@itsupportbee.com"
+              class="inline-flex items-center gap-2 rounded-xl border border-white/18 bg-white/5 px-7 py-4 text-base font-semibold text-white backdrop-blur-md transition hover:border-cyan-200/60 hover:bg-white/10"
+            >
+              راسلنا على <span dir="ltr">hello@itsupportbee.com</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  /* Arabic first, so Arabic glyphs never fall back to a system font; the
+     Arabic files above carry only the Arabic unicode-range, so Latin words
+     (product names, email) still render in Poppins. */
+  .ryd-page {
+    font-family: "Mirza", "Poppins", ui-sans-serif, system-ui, sans-serif;
+  }
+  .ryd-section {
+    background:
+      radial-gradient(ellipse at 95% 30%, #12354580, transparent 48%),
+      radial-gradient(ellipse at 5% 20%, #37226560, transparent 45%), #071225;
+    border-top: 1px solid #ffffff0d;
+  }
+  .ryd-section--alt {
+    background:
+      radial-gradient(ellipse at 5% 70%, #12354570, transparent 48%),
+      radial-gradient(ellipse at 100% 10%, #37226555, transparent 45%),
+      radial-gradient(ellipse at 50% 100%, #a3ff120d, transparent 50%), #081429;
+  }
+  .ryd-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(#a5c9ed06 1px, transparent 1px),
+      linear-gradient(90deg, #a5c9ed06 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(black, transparent 85%);
+  }
+  .glass-card {
+    position: relative;
+    border: 1px solid #d4e6ff24;
+    border-radius: 24px;
+    background: linear-gradient(225deg, #ffffff0c, #ffffff03), #0c1b30b3;
+    box-shadow:
+      inset 0 1px 0 #ffffff0a,
+      0 20px 70px #00000020;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition:
+      border-color 0.3s,
+      transform 0.3s;
+  }
+  .glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 24px auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #bef3f16b, transparent);
+    pointer-events: none;
+  }
+  article.glass-card:hover,
+  a.glass-card:hover {
+    border-color: #bef3f150;
+    transform: translateY(-3px);
+  }
+  @media (forced-colors: active) {
+    .glass-card {
+      background: Canvas;
+      border-color: CanvasText;
+    }
+  }
+</style>
