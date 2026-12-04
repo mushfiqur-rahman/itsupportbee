@@ -2,7 +2,7 @@
 import { site } from "../data/site";
 import services from "../data/services.json";
 import faqs from "../data/faqs.json";
-const { title, description, url, section } = Astro.props;
+const { title, description, url, section, lang = "en" } = Astro.props;
 const origin = "https://itsupportbee.com";
 const path = new URL(url).pathname;
 const pageName = String(title).replace(/\s*\|\s*IT Support Bee\s*$/, "");
@@ -90,7 +90,7 @@ const schemaData = {
       description,
       isPartOf: { "@id": origin + "/#website" },
       about: { "@id": origin + "/#organization" },
-      inLanguage: "en",
+      inLanguage: lang,
       ...(crumbs.length > 1
         ? { breadcrumb: { "@id": url + "#breadcrumb" } }
         : {}),

@@ -20,7 +20,13 @@ const {
   includeSchema = true,
   // Breadcrumb section for /blog/ detail pages: "Blog" or "Case Studies".
   section,
+  // Non-English pages (e.g. the Arabic Riyadh page) pass lang, dir and an
+  // og:locale. The shared header and footer stay English and left-to-right.
+  lang = "en",
+  dir = "ltr",
+  locale,
 } = Astro.props;
+const isEnglish = lang === "en";
 const currentUrl = new URL(Astro.url.pathname, Astro.site || Astro.url.origin)
   .href;
 // Pages without their own image share the default 1200x630 card.
@@ -29,7 +35,7 @@ const usesDefaultImage = !pageImage;
 ---
 
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang={lang} dir={dir} class="dark scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -58,6 +64,7 @@ const usesDefaultImage = !pageImage;
       content={type === "Article" ? "article" : "website"}
     />
     <meta property="og:site_name" content="IT Support Bee" />
+    {locale && <meta property="og:locale" content={locale} />}
     <meta property="og:image" content={new URL(image, currentUrl).href} />
     {usesDefaultImage && <meta property="og:image:width" content="1200" />}
     {usesDefaultImage && <meta property="og:image:height" content="630" />}
@@ -74,6 +81,7 @@ const usesDefaultImage = !pageImage;
         image={image}
         pubDate={articleDate}
         section={section}
+        lang={lang}
       />
     )}
     <meta
@@ -106,11 +114,11 @@ const usesDefaultImage = !pageImage;
   </head>
   <body class="bg-[#0f0224] text-slate-200">
     <script src="/webmcp.js" is:inline defer></script>
-    <Header />
+    {isEnglish ? <Header /> : <div lang="en" dir="ltr" class="contents"><Header /></div>}
     <main id="main-content" tabindex="-1" class="grow">
       <slot />
     </main>
-    <Footer />
+    {isEnglish ? <Footer /> : <div lang="en" dir="ltr" class="contents"><Footer /></div>}
 
     <!-- ========================================== -->
     <!-- ANALYTICS & TRACKING SCRIPTS               -->
