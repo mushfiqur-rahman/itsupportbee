@@ -1,0 +1,65 @@
+---
+// Shared layout for every Arabic (RTL) page. Use it instead of BaseLayout so
+// each Arabic page gets the same setup:
+//
+// 1. <html lang="ar" dir="rtl">, set on the root element, so Chrome, Edge,
+//    Safari and Firefox detect the page as Arabic and offer "Translate to
+//    English". Nothing here (or in BaseLayout) may add translate="no", the
+//    "notranslate" class or <meta name="google" content="notranslate">.
+// 2. The Mirza font (the owner's choice), Arabic glyphs only. Latin text, and
+//    the whole page once it is machine-translated, falls back to Poppins.
+// 3. A tiny script that flips the page to left-to-right while a browser shows
+//    it translated into a left-to-right language, and back when the reader
+//    returns to the original. Without it, translated English sits right-aligned
+//    with its full stops on the wrong side. The page markup uses logical
+//    utilities (ps-, me-, start/end) so it mirrors cleanly; direction arrows
+//    use the ltr:/rtl: variants.
+import BaseLayout from "./BaseLayout.astro";
+import "@fontsource/mirza/arabic-400.css";
+import "@fontsource/mirza/arabic-600.css";
+import "@fontsource/mirza/arabic-700.css";
+
+const { locale = "ar", ...rest } = Astro.props;
+---
+
+<BaseLayout {...rest} lang="ar" dir="rtl" locale={locale}>
+  <slot name="head" slot="head" />
+  <script is:inline slot="head">
+    (function () {
+      var html = document.documentElement;
+      var source = (html.getAttribute("lang") || "ar").toLowerCase();
+      var rtlLang = /^(ar|fa|he|iw|ur|ps|sd|yi|ckb|dv)(-|$)/i;
+      function sync() {
+        var lang = (html.getAttribute("lang") || source).toLowerCase();
+        var cls = " " + html.className + " ";
+        // Chrome adds translated-ltr / translated-rtl and rewrites lang; other
+        // browsers (Firefox, Edge) rewrite lang.
+        var translated = /\stranslated-(ltr|rtl)\s/.test(cls) || lang !== source;
+        var ltr =
+          cls.indexOf(" translated-ltr ") > -1 ||
+          (translated && cls.indexOf(" translated-rtl ") < 0 && !rtlLang.test(lang));
+        var dir = ltr ? "ltr" : "rtl";
+        if (html.getAttribute("dir") !== dir) html.setAttribute("dir", dir);
+        if (translated) html.setAttribute("data-translated", "");
+        else html.removeAttribute("data-translated");
+      }
+      new MutationObserver(sync).observe(html, {
+        attributes: true,
+        attributeFilter: ["lang", "class"],
+      });
+      sync();
+    })();
+  </script>
+  <div class="arabic-page">
+    <slot />
+  </div>
+</BaseLayout>
+
+<style is:global>
+  /* Arabic first, so Arabic glyphs never fall back to a system font; the Mirza
+     files carry only the Arabic unicode-range, so Latin words (and translated
+     English) render in Poppins. */
+  .arabic-page {
+    font-family: "Mirza", "Poppins", ui-sans-serif, system-ui, sans-serif;
+  }
+</style>
