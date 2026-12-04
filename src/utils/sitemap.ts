@@ -21,6 +21,7 @@ const NAMES: Record<string, string> = {
   "/remote-it-support-california/": "Remote IT support in California",
   "/remote-it-support-london/": "Remote IT support in London",
   "/remote-it-support-riyad/": "Remote IT support in Riyadh (Arabic)",
+  "/remote-it-support-dubai/": "Remote IT support in Dubai (Arabic)",
 };
 
 export type SitemapEntry = {

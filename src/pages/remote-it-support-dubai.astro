@@ -1,0 +1,588 @@
+---
+// Arabic (RTL) landing page for Dubai, UAE. Same six services as the Riyadh
+// page, written fresh for Dubai: Monday to Friday week, Gulf Standard Time
+// (UTC+4), mainland vs free zone (DIFC has its own data protection law), and an
+// English-first market. Delivery is fully remote: there is no Dubai office, so
+// the schema uses Service with areaServed (City + Dubai districts) rather than
+// a LocalBusiness address. BaseLayout keeps the shared header and footer
+// English and left-to-right.
+import BaseLayout from "../layouts/BaseLayout.astro";
+// Arabic glyphs only: Latin text keeps using Poppins from the global stack.
+// Mirza (the owner's choice, Google Fonts, SIL OFL), self-hosted via Fontsource.
+import "@fontsource/mirza/arabic-400.css";
+import "@fontsource/mirza/arabic-600.css";
+import "@fontsource/mirza/arabic-700.css";
+import { site } from "../data/site";
+
+const title = "دعم تقني عن بُعد في دبي | IT Support Bee";
+const description =
+  "دعم تقني وتسويقي عن بُعد لشركات دبي: بريد الأعمال، SEO بالعربية والإنجليزية، تطوير المواقع، التسويق الرقمي، إدارة وسائل التواصل وأتمتة بالذكاء الاصطناعي. بتوقيت الإمارات، من الاثنين إلى الجمعة.";
+const currentUrl = new URL(Astro.url.pathname, Astro.site).href;
+const reviewed = "2026-12-04";
+const reviewedLabel = new Date(reviewed).toLocaleDateString("ar-AE-u-ca-gregory-nu-latn", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
+
+const areas = [
+  "الخليج التجاري (Business Bay)",
+  "مركز دبي المالي العالمي (DIFC)",
+  "وسط مدينة دبي",
+  "دبي مارينا",
+  "أبراج بحيرات جميرا (JLT)",
+  "مدينة دبي للإنترنت",
+  "مدينة دبي للإعلام",
+  "البرشاء",
+  "القوز",
+  "ديرة",
+  "بر دبي",
+  "واحة دبي للسيليكون",
+];
+
+const services = [
+  {
+    title: "بريد الأعمال",
+    en: "Business email",
+    text: "حسابات Microsoft 365 أو Google Workspace على نطاق شركتك بدل عناوين Gmail الشخصية، ونقل البريد من الاستضافة القديمة دون فقدان رسالة واحدة. نضبط SPF وDKIM وDMARC حتى تصل عروض الأسعار والفواتير إلى صندوق الوارد عند عملائك في الإمارات وخارجها.",
+    href: "/services/email-migration/",
+    link: "تفاصيل نقل البريد",
+  },
+  {
+    title: "تحسين محركات البحث (SEO)",
+    en: "SEO",
+    text: "عميلك في دبي يبحث بالإنجليزية غالبًا، وبالعربية أحيانًا، ويكتب اسم المنطقة مع الخدمة. نبني الكلمات المفتاحية على الطريقتين، ونصلح السرعة والفهرسة والبيانات المنظمة، ونجهّز ملف Google Business لموقعك الفعلي، ونكتب إجابات مباشرة تقتبسها أدوات الذكاء الاصطناعي.",
+    href: "/contact/",
+    link: "اطلب فحصًا لموقعك",
+  },
+  {
+    title: "تطوير المواقع",
+    en: "Website development",
+    text: "موقع بنسختين إنجليزية وعربية، لكل نسخة رابطها وعناوينها ووسوم hreflang الخاصة بها، والعربية من اليمين إلى اليسار في القوائم والنماذج والجداول، لا في النصوص فقط. صفحات سريعة على الجوال، ونماذج تصل مباشرة إلى بريدك أو نظام العملاء.",
+    href: "/contact/",
+    link: "احكِ لنا عن موقعك",
+  },
+  {
+    title: "التسويق الرقمي",
+    en: "Digital marketing",
+    text: "صفحات هبوط للحملات، ورسائل بريد ترحيبية ومتابعة تلقائية للعملاء المحتملين، وتتبع التحويلات في Google Analytics 4، حتى تعرف كم كلّفك العميل من كل قناة بالدرهم، لا بعدد النقرات.",
+    href: "/services/email-marketing/",
+    link: "أتمتة التسويق بالبريد",
+  },
+  {
+    title: "إدارة وسائل التواصل الاجتماعي",
+    en: "Social media management",
+    text: "تقويم محتوى شهري بالإنجليزية والعربية، وجدولة على Instagram وLinkedIn وTikTok وFacebook، وSnapchat عند الحاجة. لقطاع الشركات نركّز على LinkedIn، وللمطاعم والعقارات والتجزئة على Instagram وTikTok، مع تقرير شهري بالأرقام.",
+    href: "/contact/",
+    link: "اسأل عن الباقة الشهرية",
+  },
+  {
+    title: "أتمتة الأعمال بالذكاء الاصطناعي",
+    en: "AI automation",
+    text: "رد آلي على أسئلة واتساب والموقع المتكررة باللغتين، وتحويل كل استفسار جديد إلى نظام العملاء مع تنبيه للفريق، وتلخيص البريد وفرز الطلبات، وربط التطبيقات ببعضها. الذكاء الاصطناعي يجهّز، وفريقك يقرر.",
+    href: "/services/business-automation/",
+    link: "تفاصيل أتمتة الأعمال",
+  },
+];
+
+const context = [
+  {
+    title: "سوق بلغتين",
+    text: "أغلب التعامل التجاري في دبي بالإنجليزية، لكن جزءًا كبيرًا من العملاء والجهات يفضّل العربية. نبني الموقع والمحتوى بحيث تكون كل نسخة كاملة ومفهرسة، لا ترجمة آلية ملحقة بالأخرى.",
+  },
+  {
+    title: "البر الرئيسي والمناطق الحرة",
+    text: "شركات البر الرئيسي يحكمها القانون الاتحادي لحماية البيانات الشخصية، بينما لمركز دبي المالي العالمي قانونه الخاص. نضبط الجانب التقني الذي تطلبه الحالتان: المصادقة متعددة العوامل، وصلاحيات أقل، وسجل للتغييرات.",
+  },
+  {
+    title: "أسبوع الاثنين إلى الجمعة",
+    text: "نعمل بتوقيت الخليج (UTC+4) من الاثنين إلى الجمعة، مثل أغلب شركات القطاع الخاص في دبي. التغييرات التي قد توقف البريد أو الموقع لدقائق نجدولها مساءً أو يوم السبت.",
+  },
+];
+
+const steps = [
+  {
+    title: "رسالة قصيرة منك",
+    text: "اكتب إلى hello@itsupportbee.com أو استخدم نموذج التواصل: ما الذي تحتاجه، وأي منصة تستخدم، ورابط موقعك أو عدد المستخدمين. بالعربية أو بالإنجليزية.",
+  },
+  {
+    title: "خطة وسعر مكتوب",
+    text: "خلال يوم عمل تصلك خطة تشرح ما سنفعله، والصلاحيات المطلوبة، والسعر والمدة. لا نلمس أي حساب قبل موافقتك.",
+  },
+  {
+    title: "تنفيذ وتسليم موثّق",
+    text: "نعمل بصلاحية مسؤول مفوضة تنشئها أنت أو بمشاركة شاشة تتحكم بها، ثم نسلّمك ملخصًا بكل تغيير. بعدها تحذف الصلاحية بنفسك.",
+  },
+];
+
+const faqs = [
+  {
+    question: "هل تقدمون دعمًا تقنيًا عن بُعد للشركات في دبي؟",
+    answer:
+      "نعم. تخدم IT Support Bee الشركات الصغيرة والمتوسطة في دبي عن بُعد، في الخليج التجاري ومركز دبي المالي العالمي ودبي مارينا وأبراج بحيرات جميرا والمناطق الحرة وباقي الإمارة. لا يوجد لدينا مكتب في دبي ولا نقدم زيارات ميدانية، فكل العمل يتم عبر الإنترنت.",
+  },
+  {
+    question: "ما الخدمات المتاحة لشركات دبي؟",
+    answer:
+      "ست خدمات: بريد الأعمال على Microsoft 365 أو Google Workspace ونقله، وتحسين محركات البحث بالعربية والإنجليزية، وتطوير المواقع ثنائية اللغة، والتسويق الرقمي، وإدارة وسائل التواصل الاجتماعي، وأتمتة الأعمال بالذكاء الاصطناعي. يمكن طلب خدمة واحدة أو باقة شهرية تجمع أكثر من خدمة.",
+  },
+  {
+    question: "ما مواعيد العمل؟",
+    answer:
+      "من الاثنين إلى الجمعة بتوقيت الخليج (UTC+4)، وهو توقيت الإمارات طوال العام. الأعمال التي قد تسبب انقطاعًا قصيرًا، مثل تغيير سجلات MX أثناء نقل البريد، نجدولها مساءً أو يوم السبت حتى لا تتأثر ساعات عملك.",
+  },
+  {
+    question: "هل تساعدون شركات المناطق الحرة مثل DIFC وJLT ومدينة دبي للإنترنت؟",
+    answer:
+      "نعم، والخدمات نفسها متاحة لشركات البر الرئيسي والمناطق الحرة. الفرق الأهم في حماية البيانات: لمركز دبي المالي العالمي قانون حماية بيانات خاص به وجهة رقابة مستقلة، فنضبط الإعدادات التقنية بما يناسب الإطار الذي تتبعه شركتك.",
+  },
+  {
+    question: "كيف تتعاملون مع قانون حماية البيانات الشخصية في الإمارات؟",
+    answer:
+      "المرسوم بقانون اتحادي رقم 45 لسنة 2021 بشأن حماية البيانات الشخصية يجعل شركتك مسؤولة عن بيانات عملائها. دورنا تقني: تفعيل المصادقة متعددة العوامل لكل الحسابات، وتقليل عدد المسؤولين، وإغلاق حسابات الموظفين المغادرين في يوم مغادرتهم، وتوثيق كل تغيير. لا نقدم استشارات قانونية، فارجع إلى مستشارك القانوني في المسائل القانونية.",
+  },
+  {
+    question: "بأي لغة يتم التواصل؟",
+    answer:
+      "التواصل والتقارير بالإنجليزية في الغالب، ويمكنك أن تكتب لنا بالعربية. أما المحتوى الموجه لعملائك، مثل صفحات الموقع ومنشورات وسائل التواصل، فيُعد بالعربية أو بالإنجليزية أو باللغتين حسب جمهورك.",
+  },
+  {
+    question: "كم تكلفة الخدمة؟",
+    answer:
+      "حسب نطاق العمل. المهام لمرة واحدة لها سعر ثابت تعرفه قبل البدء، ونقل البريد يُسعّر حسب عدد صناديق البريد وحجم البيانات، والخدمات المستمرة مثل SEO وإدارة وسائل التواصل بباقة شهرية متفق عليها. اكتب إلى hello@itsupportbee.com لتحصل على عرض سعر.",
+  },
+];
+
+const guides = [
+  {
+    href: "/blog/business-email-migration-checklist/",
+    label: "قائمة التحقق لنقل بريد الأعمال",
+  },
+  {
+    href: "/blog/spf-dkim-dmarc-setup-small-business/",
+    label: "إعداد SPF وDKIM وDMARC للشركات الصغيرة",
+  },
+  {
+    href: "/blog/google-workspace-vs-microsoft-365-small-business/",
+    label: "Google Workspace أم Microsoft 365؟",
+  },
+  {
+    href: "/blog/business-emails-going-to-spam/",
+    label: "لماذا تصل رسائل شركتك إلى البريد المزعج؟",
+  },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": currentUrl + "#service",
+      name: "دعم تقني عن بُعد في دبي",
+      alternateName: "Remote IT Support in Dubai",
+      serviceType:
+        "بريد الأعمال، تحسين محركات البحث، تطوير المواقع، التسويق الرقمي، إدارة وسائل التواصل الاجتماعي، أتمتة الأعمال بالذكاء الاصطناعي",
+      description,
+      url: currentUrl,
+      inLanguage: "ar",
+      provider: { "@id": "https://itsupportbee.com/#organization" },
+      areaServed: [
+        {
+          "@type": "City",
+          name: "دبي",
+          alternateName: "Dubai",
+          containedInPlace: {
+            "@type": "Country",
+            name: "الإمارات العربية المتحدة",
+            alternateName: "United Arab Emirates",
+            identifier: "AE",
+          },
+        },
+        ...areas.map((name) => ({ "@type": "Place", name: `${name}، دبي` })),
+      ],
+      availableChannel: {
+        "@type": "ServiceChannel",
+        serviceUrl: "https://itsupportbee.com/contact/",
+        availableLanguage: ["English", "Arabic"],
+      },
+      audience: {
+        "@type": "BusinessAudience",
+        audienceType: "الشركات الصغيرة والمتوسطة في دبي",
+      },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "خدمات تقنية وتسويقية لشركات دبي",
+        itemListElement: services.map((s) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: s.title,
+            alternateName: s.en,
+            description: s.text,
+          },
+        })),
+      },
+      subjectOf: { "@id": currentUrl + "#faq" },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": currentUrl + "#faq",
+      url: currentUrl,
+      inLanguage: "ar",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} type="WebSite" lang="ar" dir="rtl" locale="ar_AE">
+  <link rel="alternate" hreflang="ar-AE" href={currentUrl} slot="head" />
+  <script
+    type="application/ld+json"
+    slot="head"
+    is:inline
+    set:html={JSON.stringify(schema).replace(/</g, "\\u003c")}
+  />
+
+  <div class="dxb-page">
+    <!-- 1. HERO: answer-first, glass treatment shared with the other city pages -->
+    <section class="relative isolate overflow-hidden bg-[#080f22] pt-32 pb-24 text-white sm:pt-40">
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div class="absolute -left-24 top-16 h-96 w-96 rounded-full bg-amber-400/16 blur-[110px]"></div>
+        <div class="absolute -right-32 -top-28 h-136 w-136 rounded-full bg-violet-500/22 blur-[120px]"></div>
+        <div class="absolute -bottom-64 left-[30%] h-96 w-96 rounded-full bg-[#a3ff12]/10 blur-[120px]"></div>
+        <div class="absolute inset-0 opacity-[0.14] bg-[linear-gradient(rgba(148,163,184,.18)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,.18)_1px,transparent_1px)] bg-size-[64px_64px]"></div>
+      </div>
+
+      <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <nav aria-label="مسار التنقل" class="mb-8 text-sm text-slate-400">
+          <ol class="flex flex-wrap items-center gap-2">
+            <li><a href="/" class="hover:text-amber-100">الرئيسية</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-slate-200">دعم تقني عن بُعد في دبي</li>
+          </ol>
+        </nav>
+
+        <div class="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-10">
+          <div class="lg:col-span-7">
+            <span class="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-sm font-semibold text-amber-100 backdrop-blur-md">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#a3ff12] shadow-[0_0_14px_#a3ff1266]"></span>
+              دبي · توقيت الإمارات · الاثنين إلى الجمعة
+            </span>
+            <h1 class="mt-6 max-w-4xl text-5xl font-bold leading-[1.25] sm:text-6xl md:text-7xl">
+              شركتك في دبي،
+              <br />
+              <span class="bg-gradient-to-l from-amber-200 via-white to-[#a3ff12] bg-clip-text text-transparent">
+                ودعمها التقني عن بُعد.
+              </span>
+            </h1>
+            <p class="mt-7 max-w-2xl text-lg leading-9 text-slate-300 sm:text-xl sm:leading-10">
+              تتولى IT Support Bee البريد والموقع والظهور في البحث والتسويق
+              ووسائل التواصل والأتمتة لشركات دبي، من مكتب في الخليج التجاري إلى
+              رخصة في منطقة حرة. شخص واحد مسؤول عن كل ذلك، يعمل بتوقيت الإمارات
+              ويكتب لك ما تغيّر بعد كل مهمة.
+            </p>
+            <div class="mt-9 flex flex-wrap items-center gap-4">
+              <a
+                href="/contact/"
+                class="group inline-flex items-center gap-3 rounded-xl bg-[#a3ff12] px-6 py-3.5 text-base font-bold text-[#080f22] shadow-[0_10px_35px_rgba(163,255,18,.24)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_42px_rgba(163,255,18,.34)]"
+              >
+                اطلب عرض سعر
+                <span aria-hidden="true" class="transition-transform group-hover:-translate-x-1">←</span>
+              </a>
+              <a
+                href="mailto:hello@itsupportbee.com"
+                dir="ltr"
+                class="inline-flex items-center gap-2 rounded-xl border border-white/18 bg-white/5 px-6 py-3.5 text-base font-semibold text-white backdrop-blur-md transition hover:border-amber-200/60 hover:bg-white/10"
+              >
+                hello@itsupportbee.com
+              </a>
+            </div>
+            <div class="mt-11 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/10 pt-6 text-base text-slate-300">
+              <span class="flex items-center gap-2"><span class="text-[#a3ff12]">✓</span>البر الرئيسي والمناطق الحرة</span>
+              <span class="flex items-center gap-2"><span class="text-[#a3ff12]">✓</span>محتوى ومواقع بالعربية والإنجليزية</span>
+              <span class="flex items-center gap-2"><span class="text-[#a3ff12]">✓</span>عرض سعر مكتوب قبل البدء</span>
+            </div>
+          </div>
+
+          <!-- Quick-answer glass card (AEO: the short answer, visible to people too) -->
+          <div class="relative lg:col-span-5">
+            <div class="absolute -inset-5 rounded-4xl bg-linear-to-br from-amber-300/25 via-transparent to-violet-400/25 blur-2xl" aria-hidden="true"></div>
+            <div class="relative overflow-hidden rounded-[1.65rem] border border-white/15 bg-white/9 p-3 shadow-2xl shadow-black/30 backdrop-blur-2xl">
+              <div class="absolute inset-x-4 top-0 z-10 h-px bg-gradient-to-r from-transparent via-amber-100/75 to-transparent" aria-hidden="true"></div>
+              <div class="rounded-[1.2rem] border border-white/10 bg-[#0d1830]/85">
+                <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+                  <p class="text-base font-semibold text-white">الإجابة المختصرة</p>
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-[#a3ff12]/10 px-2.5 py-1 text-[10px] font-bold tracking-wider text-[#c4ff69] ring-1 ring-[#a3ff12]/20" dir="ltr">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[#a3ff12]"></span>
+                    DXB · UAE · UTC+4
+                  </span>
+                </div>
+                <dl class="divide-y divide-white/10 text-base">
+                  <div class="grid grid-cols-[7rem_1fr] gap-3 px-5 py-3.5">
+                    <dt class="text-slate-400">ماذا</dt>
+                    <dd class="leading-7 text-slate-100">بريد، SEO، مواقع، تسويق رقمي، وسائل تواصل، أتمتة بالذكاء الاصطناعي</dd>
+                  </div>
+                  <div class="grid grid-cols-[7rem_1fr] gap-3 px-5 py-3.5">
+                    <dt class="text-slate-400">لمن</dt>
+                    <dd class="leading-7 text-slate-100">الشركات الصغيرة والمتوسطة في دبي، في البر الرئيسي والمناطق الحرة</dd>
+                  </div>
+                  <div class="grid grid-cols-[7rem_1fr] gap-3 px-5 py-3.5">
+                    <dt class="text-slate-400">متى</dt>
+                    <dd class="leading-7 text-slate-100">الاثنين إلى الجمعة بتوقيت الخليج، والتغييرات الحساسة مساءً أو يوم السبت</dd>
+                  </div>
+                  <div class="grid grid-cols-[7rem_1fr] gap-3 px-5 py-3.5">
+                    <dt class="text-slate-400">كيف</dt>
+                    <dd class="leading-7 text-slate-100">عن بُعد، بصلاحية مفوضة تسحبها متى شئت</dd>
+                  </div>
+                  <div class="grid grid-cols-[7rem_1fr] gap-3 px-5 py-3.5">
+                    <dt class="text-slate-400">لا نقدمه</dt>
+                    <dd class="leading-7 text-slate-100">زيارات المكاتب، إصلاح الأجهزة، الطابعات، كابلات الشبكة</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SERVICES -->
+    <section class="dxb-section relative isolate overflow-hidden py-24 text-white" aria-labelledby="dxb-services">
+      <div class="dxb-grid" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p class="text-sm font-semibold text-amber-100">الخدمات</p>
+            <h2 id="dxb-services" class="mt-3 text-4xl font-bold leading-[1.35] md:text-5xl md:leading-[1.3]">
+              ما تحتاجه شركتك على الإنترنت،{" "}
+              <span class="text-[#c4ff69]">من جهة واحدة.</span>
+            </h2>
+          </div>
+          <p class="max-w-sm text-base leading-7 text-slate-400">
+            حين يتولى شخص واحد البريد والموقع والإعلانات، لا يضيع الخلل بين
+            ثلاث شركات تلوم كل منها الأخرى.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {services.map((s) => (
+            <article class="glass-card flex flex-col p-7">
+              <p class="text-sm font-medium text-slate-500" lang="en" dir="ltr">{s.en}</p>
+              <h3 class="mt-1 text-xl font-bold text-white">{s.title}</h3>
+              <p class="mt-3 grow text-base leading-7 text-slate-300">{s.text}</p>
+              <a href={s.href} class="mt-6 inline-flex items-center gap-2 text-base font-semibold text-[#c4ff69] hover:text-white">
+                {s.link} <span aria-hidden="true">←</span>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DUBAI CONTEXT -->
+    <section class="dxb-section dxb-section--alt relative isolate overflow-hidden py-24 text-white" aria-labelledby="dxb-context">
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p class="text-sm font-semibold text-amber-100">لماذا صفحة خاصة بدبي</p>
+        <h2 id="dxb-context" class="mt-3 max-w-3xl text-3xl font-bold leading-[1.4] md:text-5xl md:leading-[1.3]">
+          ثلاثة أمور نراعيها مع كل شركة في دبي
+        </h2>
+        <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {context.map((c, i) => (
+            <article class="glass-card p-7">
+              <span class="grid h-10 w-10 place-items-center rounded-xl bg-amber-300/15 text-base font-bold text-amber-100 ring-1 ring-amber-200/20" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 class="mt-5 text-xl font-bold text-white">{c.title}</h3>
+              <p class="mt-3 text-base leading-7 text-slate-300">{c.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. AREAS + HOW IT WORKS -->
+    <section class="dxb-section relative isolate overflow-hidden py-24 text-white" aria-labelledby="dxb-areas">
+      <div class="relative mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div class="glass-card p-8 lg:col-span-6">
+          <p class="text-sm font-semibold text-amber-100">المناطق</p>
+          <h2 id="dxb-areas" class="mt-3 text-3xl font-bold leading-[1.4]">من DIFC إلى دبي مارينا</h2>
+          <p class="mt-4 text-base leading-7 text-slate-300">
+            العمل عن بُعد يعني أن موقع مكتبك لا يغيّر شيئًا في سرعة الخدمة. نعمل
+            مع شركات في هذه المناطق وغيرها:
+          </p>
+          <ul class="mt-6 flex flex-wrap gap-2.5">
+            {areas.map((a) => (
+              <li class="rounded-full border border-white/12 bg-white/5 px-3.5 py-1.5 text-sm text-slate-200">{a}</li>
+            ))}
+          </ul>
+          <p class="mt-6 text-sm leading-6 text-slate-400">
+            يدير IT Support Bee <span lang="en">{site.name}</span>، والعمل كله عن
+            بُعد. لا يوجد لدينا مكتب في دبي، فإن احتجت إلى فني يحضر إلى مكتبك
+            لجهاز أو شبكة، فاستعن بمزود محلي إلى جانبنا.
+          </p>
+        </div>
+
+        <div class="glass-card p-8 lg:col-span-6">
+          <p class="text-sm font-semibold text-amber-100">خطوات العمل</p>
+          <h2 class="mt-3 text-3xl font-bold leading-[1.4]">ثلاث خطوات، ولا مفاجآت</h2>
+          <ol class="mt-8 space-y-6">
+            {steps.map((step, i) => (
+              <li class="flex gap-5">
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#a3ff12]/12 text-base font-bold text-[#c4ff69] ring-1 ring-[#a3ff12]/20">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 class="font-bold text-white">{step.title}</h3>
+                  <p class="mt-1 text-base leading-7 text-slate-300">{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ -->
+    <section class="dxb-section dxb-section--alt relative isolate overflow-hidden py-24 text-white" aria-labelledby="dxb-faq">
+      <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <p class="text-center text-sm font-semibold text-amber-100">أسئلة شائعة</p>
+        <h2 id="dxb-faq" class="mt-3 text-center text-3xl font-bold leading-[1.4] md:text-5xl md:leading-[1.3]">
+          ما تسأله شركات دبي قبل أن تبدأ
+        </h2>
+        <div class="glass-card mt-12 divide-y divide-white/10">
+          {faqs.map((faq, i) => (
+            <details class="group" name="dxb-faq" open={i === 0}>
+              <summary class="flex cursor-pointer list-none items-start gap-4 p-6 [&::-webkit-details-marker]:hidden">
+                <span class="mt-1 text-sm font-semibold text-slate-500" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <h3 class="grow text-base font-bold leading-8 text-white group-hover:text-amber-100">{faq.question}</h3>
+                <span class="mt-1 text-amber-100 transition group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p class="px-6 pb-6 ps-14 text-base leading-8 text-slate-300">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+
+        <div class="mt-12">
+          <h2 class="text-xl font-bold text-white">أدلة مفيدة (باللغة الإنجليزية)</h2>
+          <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+            {guides.map((g) => (
+              <li>
+                <a href={g.href} hreflang="en" class="glass-card flex items-center justify-between gap-3 px-5 py-4 text-base text-slate-200 hover:text-[#c4ff69]">
+                  {g.label} <span aria-hidden="true">←</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-8 text-sm text-slate-500">
+            إعداد ومراجعة: <span lang="en">{site.name}</span>، متخصص في
+            Microsoft 365 وGoogle Workspace. آخر مراجعة: <time datetime={reviewed}>{reviewedLabel}</time>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CTA -->
+    <section class="relative isolate overflow-hidden bg-[#080f22] py-24 text-white">
+      <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div class="absolute left-1/2 top-0 h-80 w-80 -translate-x-1/2 rounded-full bg-amber-400/16 blur-[110px]"></div>
+        <div class="absolute bottom-0 right-10 h-64 w-64 rounded-full bg-violet-500/20 blur-[100px]"></div>
+      </div>
+      <div class="relative mx-auto max-w-4xl px-4 sm:px-6">
+        <div class="glass-card px-6 py-14 text-center sm:px-12">
+          <h2 class="text-4xl font-bold leading-[1.35] md:text-5xl md:leading-[1.3]">
+            ما الذي يعطّل شركتك في دبي اليوم؟
+          </h2>
+          <p class="mx-auto mt-5 max-w-2xl text-lg leading-9 text-slate-300">
+            بريد يذهب إلى المزعج، موقع لا يظهر في البحث، حسابات تواصل بلا خطة،
+            أو مهام يدوية تأكل وقت الفريق. أرسل لنا سطرين، وتصلك خطة وسعر مكتوب
+            خلال يوم عمل.
+          </p>
+          <div class="mt-9 flex flex-wrap justify-center gap-4">
+            <a
+              href="/contact/"
+              class="inline-flex items-center gap-3 rounded-xl bg-[#a3ff12] px-7 py-4 text-base font-bold text-[#080f22] shadow-[0_10px_35px_rgba(163,255,18,.24)] transition hover:-translate-y-1"
+            >
+              تواصل معنا <span aria-hidden="true">←</span>
+            </a>
+            <a
+              href="mailto:hello@itsupportbee.com"
+              class="inline-flex items-center gap-2 rounded-xl border border-white/18 bg-white/5 px-7 py-4 text-base font-semibold text-white backdrop-blur-md transition hover:border-amber-200/60 hover:bg-white/10"
+            >
+              راسلنا على <span dir="ltr">hello@itsupportbee.com</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  /* Arabic first, so Arabic glyphs never fall back to a system font; the
+     Arabic files above carry only the Arabic unicode-range, so Latin words
+     (product names, email) still render in Poppins. */
+  .dxb-page {
+    font-family: "Mirza", "Poppins", ui-sans-serif, system-ui, sans-serif;
+  }
+  .dxb-section {
+    background:
+      radial-gradient(ellipse at 5% 30%, #3a2a1060, transparent 48%),
+      radial-gradient(ellipse at 95% 20%, #37226560, transparent 45%), #080f22;
+    border-top: 1px solid #ffffff0d;
+  }
+  .dxb-section--alt {
+    background:
+      radial-gradient(ellipse at 95% 70%, #3a2a1055, transparent 48%),
+      radial-gradient(ellipse at 0% 10%, #37226555, transparent 45%),
+      radial-gradient(ellipse at 50% 100%, #a3ff120b, transparent 50%), #0a1328;
+  }
+  .dxb-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(#f3d9a506 1px, transparent 1px),
+      linear-gradient(90deg, #f3d9a506 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(black, transparent 85%);
+  }
+  .glass-card {
+    position: relative;
+    border: 1px solid #ffe9c424;
+    border-radius: 24px;
+    background: linear-gradient(225deg, #ffffff0c, #ffffff03), #0e1a30b3;
+    box-shadow:
+      inset 0 1px 0 #ffffff0a,
+      0 20px 70px #00000020;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition:
+      border-color 0.3s,
+      transform 0.3s;
+  }
+  .glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 24px auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #f6dcae6b, transparent);
+    pointer-events: none;
+  }
+  article.glass-card:hover,
+  a.glass-card:hover {
+    border-color: #f6dcae50;
+    transform: translateY(-3px);
+  }
+  @media (forced-colors: active) {
+    .glass-card {
+      background: Canvas;
+      border-color: CanvasText;
+    }
+  }
+</style>
