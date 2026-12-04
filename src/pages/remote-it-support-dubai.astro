@@ -4,14 +4,9 @@
 // (UTC+4), mainland vs free zone (DIFC has its own data protection law), and an
 // English-first market. Delivery is fully remote: there is no Dubai office, so
 // the schema uses Service with areaServed (City + Dubai districts) rather than
-// a LocalBusiness address. BaseLayout keeps the shared header and footer
+// a LocalBusiness address. ArabicLayout keeps the shared header and footer
 // English and left-to-right.
-import BaseLayout from "../layouts/BaseLayout.astro";
-// Arabic glyphs only: Latin text keeps using Poppins from the global stack.
-// Mirza (the owner's choice, Google Fonts, SIL OFL), self-hosted via Fontsource.
-import "@fontsource/mirza/arabic-400.css";
-import "@fontsource/mirza/arabic-600.css";
-import "@fontsource/mirza/arabic-700.css";
+import ArabicLayout from "../layouts/ArabicLayout.astro";
 import { site } from "../data/site";
 
 const title = "دعم تقني عن بُعد في دبي | IT Support Bee";
@@ -240,7 +235,7 @@ const schema = {
 };
 ---
 
-<BaseLayout title={title} description={description} type="WebSite" lang="ar" dir="rtl" locale="ar_AE">
+<ArabicLayout title={title} description={description} type="WebSite" locale="ar_AE">
   <link rel="alternate" hreflang="ar-AE" href={currentUrl} slot="head" />
   <script
     type="application/ld+json"
@@ -277,7 +272,7 @@ const schema = {
             <h1 class="mt-6 max-w-4xl text-5xl font-bold leading-[1.25] sm:text-6xl md:text-7xl">
               شركتك في دبي،
               <br />
-              <span class="bg-gradient-to-l from-amber-200 via-white to-[#a3ff12] bg-clip-text text-transparent">
+              <span class="inline-block bg-gradient-to-l from-amber-200 via-white to-[#a3ff12] bg-clip-text py-[0.08em] text-transparent">
                 ودعمها التقني عن بُعد.
               </span>
             </h1>
@@ -293,7 +288,7 @@ const schema = {
                 class="group inline-flex items-center gap-3 rounded-xl bg-[#a3ff12] px-6 py-3.5 text-base font-bold text-[#080f22] shadow-[0_10px_35px_rgba(163,255,18,.24)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_42px_rgba(163,255,18,.34)]"
               >
                 اطلب عرض سعر
-                <span aria-hidden="true" class="transition-transform group-hover:-translate-x-1">←</span>
+                <span aria-hidden="true" class="inline-block transition-transform ltr:-scale-x-100 rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1">←</span>
               </a>
               <a
                 href="mailto:hello@itsupportbee.com"
@@ -376,7 +371,7 @@ const schema = {
               <h3 class="mt-1 text-xl font-bold text-white">{s.title}</h3>
               <p class="mt-3 grow text-base leading-7 text-slate-300">{s.text}</p>
               <a href={s.href} class="mt-6 inline-flex items-center gap-2 text-base font-semibold text-[#c4ff69] hover:text-white">
-                {s.link} <span aria-hidden="true">←</span>
+                {s.link} <span aria-hidden="true" class="inline-block ltr:-scale-x-100">←</span>
               </a>
             </article>
           ))}
@@ -473,7 +468,7 @@ const schema = {
             {guides.map((g) => (
               <li>
                 <a href={g.href} hreflang="en" class="glass-card flex items-center justify-between gap-3 px-5 py-4 text-base text-slate-200 hover:text-[#c4ff69]">
-                  {g.label} <span aria-hidden="true">←</span>
+                  {g.label} <span aria-hidden="true" class="inline-block ltr:-scale-x-100">←</span>
                 </a>
               </li>
             ))}
@@ -507,7 +502,7 @@ const schema = {
               href="/contact/"
               class="inline-flex items-center gap-3 rounded-xl bg-[#a3ff12] px-7 py-4 text-base font-bold text-[#080f22] shadow-[0_10px_35px_rgba(163,255,18,.24)] transition hover:-translate-y-1"
             >
-              تواصل معنا <span aria-hidden="true">←</span>
+              تواصل معنا <span aria-hidden="true" class="inline-block ltr:-scale-x-100">←</span>
             </a>
             <a
               href="mailto:hello@itsupportbee.com"
@@ -520,15 +515,9 @@ const schema = {
       </div>
     </section>
   </div>
-</BaseLayout>
+</ArabicLayout>
 
 <style>
-  /* Arabic first, so Arabic glyphs never fall back to a system font; the
-     Arabic files above carry only the Arabic unicode-range, so Latin words
-     (product names, email) still render in Poppins. */
-  .dxb-page {
-    font-family: "Mirza", "Poppins", ui-sans-serif, system-ui, sans-serif;
-  }
   .dxb-section {
     background:
       radial-gradient(ellipse at 5% 30%, #3a2a1060, transparent 48%),
