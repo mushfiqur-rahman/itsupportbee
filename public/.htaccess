@@ -1,0 +1,37 @@
+# itsupportbee.com: host and legacy-URL redirects (Hostinger, Apache/LiteSpeed).
+# Every redirect is a 301 so Google moves old rankings to the new pages.
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1. One host only. www and the Hostinger preview domain
+#    (*.hostingersite.com) redirect to https://itsupportbee.com, so Google
+#    never indexes a duplicate copy of the site.
+RewriteCond %{HTTP_HOST} ^www\.itsupportbee\.com$ [NC,OR]
+RewriteCond %{HTTP_HOST} \.hostingersite\.com$ [NC]
+RewriteRule ^(.*)$ https://itsupportbee.com/$1 [R=301,L]
+
+# 2. Old WordPress-era URLs that still show in Search Console.
+#    Targets are the closest live page.
+RewriteRule ^migrate-from-godaddy-to-office-365/?$ /blog/godaddy-microsoft-365-defederation/ [R=301,L]
+RewriteRule ^godaddy-defederation-seamlessly/?$ /blog/godaddy-microsoft-365-defederation/ [R=301,L]
+RewriteRule ^godaddy-to-microsoft-365-migration(-us)?/?$ /blog/godaddy-microsoft-365-defederation/ [R=301,L]
+RewriteRule ^category/godaddy/?$ /blog/godaddy-microsoft-365-defederation/ [R=301,L]
+RewriteRule ^services-2/?$ /services/remote-it-support/ [R=301,L]
+RewriteRule ^fix-html-email-signature(-issues)?/?$ /blog/fix-html-email-signature-outlook-gmail/ [R=301,L]
+RewriteRule ^google-workspace-migration-case-study/?$ /blog/restructure-and-setup-google-workspace/ [R=301,L]
+RewriteRule ^dream-host-to-google-workspace-email-migration/?$ /services/email-migration/ [R=301,L]
+RewriteRule ^case-studies/case-study-dns-porkbun-hostinger-google-workspace-migration/?$ /blog/dns-porkbun-hostinger-google-workspace-migration/ [R=301,L]
+RewriteRule ^porfolio/?$ /case-studies/ [R=301,L]
+RewriteRule ^portfolio/?$ /case-studies/ [R=301,L]
+RewriteRule ^all-project(/.*)?$ /case-studies/ [R=301,L]
+RewriteRule ^the-importance-of-encryption-in-safeguarding-your-data-online/?$ /blog/ [R=301,L]
+RewriteRule ^transforming-business-through-generative-ai-in-design-content-and-strategy/?$ /blog/ [R=301,L]
+RewriteRule ^terms-conditions/?$ /terms/ [R=301,L]
+RewriteRule ^services/?$ /services/remote-it-support/ [R=301,L]
+RewriteRule ^category/.*$ /blog/ [R=301,L]
+RewriteRule ^feed/?$ /blog/ [R=301,L]
+RewriteRule ^(wp-sitemap|sitemap_index|post-sitemap|page-sitemap)\.xml$ /sitemap.xml [R=301,L]
+</IfModule>

@@ -136,4 +136,4 @@ Not always. A confident owner can follow this checklist. Get help with DNS and e
 
 Good small business IT is a sequence: domain, email, accounts, files, devices, then testing. Done in that order, it gives you email that reaches the inbox, accounts you can secure and remove, files that stay with the business, and devices you can trust. Teams that build this foundation from day one avoid an expensive clean-up later.
 
-**Want it set up right the first time?** [Book a strategy call](https://itsupportbee.com/contact) and I'll plan your domain, email, security and device setup with you. You can also email **hello@itsupportbee.com** with your team size, preferred platform and where your domain is registered. Please don't send passwords.
+**Want it set up right the first time?** [Book a strategy call](https://itsupportbee.com/contact/) and I'll plan your domain, email, security and device setup with you. You can also email **hello@itsupportbee.com** with your team size, preferred platform and where your domain is registered. Please don't send passwords.
