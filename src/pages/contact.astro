@@ -2,6 +2,11 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { Icon } from "astro-icon/components";
 import { bookingUrl } from "../data/booking";
+import {
+  turnstileSiteKey,
+  contactEndpoint,
+  contactTopics,
+} from "../data/contact";
 const socials = [
   {
     name: "LinkedIn",
@@ -162,6 +167,128 @@ const socials = [
           </section>
         </div>
       </div>
+      <section
+        class="glass form-card"
+        id="contact-form"
+        aria-labelledby="form-title"
+      >
+        <div class="form-copy">
+          <p class="kicker">SEND A MESSAGE</p>
+          <h2 id="form-title">
+            Tell me what is going on.
+            <br />
+            <span>I will reply by email.</span>
+          </h2>
+          <p>
+            Share your current setup, what is not working and what you want to
+            change. Your message goes straight to my inbox.
+          </p>
+          <ul class="form-points">
+            <li>
+              <Icon name="lucide:shield-check" /> Protected by Cloudflare Turnstile
+            </li>
+            <li>
+              <Icon name="lucide:lock" /> Used only to reply to you
+            </li>
+          </ul>
+        </div>
+        <form
+          class="contact-form"
+          action={contactEndpoint}
+          method="post"
+          data-contact-form
+          novalidate
+        >
+          <div class="field-row">
+            <div class="field">
+              <label for="cf-name">Name</label>
+              <input
+                id="cf-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                minlength="2"
+                maxlength="100"
+              />
+            </div>
+            <div class="field">
+              <label for="cf-email">Work email</label>
+              <input
+                id="cf-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                inputmode="email"
+                required
+                maxlength="254"
+              />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="cf-company">
+                Company <span class="optional">(optional)</span>
+              </label>
+              <input
+                id="cf-company"
+                name="company"
+                type="text"
+                autocomplete="organization"
+                maxlength="120"
+              />
+            </div>
+            <div class="field">
+              <label for="cf-topic">What do you need help with?</label>
+              <select id="cf-topic" name="topic" required>
+                {contactTopics.map((t) => (
+                  <option value={t.value}>{t.label}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cf-message">Message</label>
+            <textarea
+              id="cf-message"
+              name="message"
+              rows="6"
+              required
+              minlength="10"
+              maxlength="5000"
+              placeholder="For example: 25 mailboxes on GoDaddy, moving to Microsoft 365 next month."
+            ></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="cf-website">Leave this field empty</label>
+            <input
+              id="cf-website"
+              name="website"
+              type="text"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          </div>
+          <div
+            class="cf-turnstile"
+            data-sitekey={turnstileSiteKey}
+            data-action="contact"
+            data-theme="dark"
+            data-size="flexible"
+          >
+          </div>
+          <p class="consent">
+            By sending this form you agree that I use your details to reply, as
+            set out in the <a href="/privacy-policy/">privacy policy</a>.
+          </p>
+          <button type="submit" class="submit">
+            <span data-label>Send message</span>
+            <Icon name="lucide:send" aria-hidden="true" />
+          </button>
+          <p class="form-status" role="status" aria-live="polite" data-status>
+          </p>
+        </form>
+      </section>
       <section class="locations" aria-labelledby="locations-title">
         <div class="location-intro">
           <p class="kicker">LOCAL ROOTS. GLOBAL REACH.</p>
@@ -227,6 +354,78 @@ const socials = [
     </div>
   </section>
 </BaseLayout>
+
+<script
+  is:inline
+  src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+  async
+  defer></script>
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+  const status = form?.querySelector<HTMLElement>("[data-status]");
+  const button = form?.querySelector<HTMLButtonElement>("button[type=submit]");
+  const label = button?.querySelector<HTMLElement>("[data-label]");
+
+  const errors: Record<string, string> = {
+    name: "Please add your name.",
+    email: "Please add a valid email address so I can reply.",
+    message: "Please tell me a little more about what you need.",
+    turnstile: "The security check failed. Please try again.",
+    rate: "Too many messages from your connection. Please wait a few minutes.",
+    origin: "This form only accepts messages sent from itsupportbee.com.",
+    method: "Use the form below to send a message.",
+    config: "The form is not available right now. Please email hello@itsupportbee.com.",
+    smtp: "Your message could not be sent just now. Please email hello@itsupportbee.com.",
+  };
+
+  function show(text: string, ok: boolean) {
+    if (!status) return;
+    status.textContent = text;
+    status.dataset.state = ok ? "ok" : "error";
+  }
+
+  // Result of a no-JavaScript submit (the PHP handler redirects back here).
+  const params = new URLSearchParams(location.search);
+  if (params.get("sent") === "1") {
+    show("Thanks, your message is on its way. I will reply by email.", true);
+  } else if (params.get("error")) {
+    show(errors[params.get("error") as string] ?? errors.smtp, false);
+  }
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    if (!data.get("cf-turnstile-response")) {
+      show("Please complete the security check above the button.", false);
+      return;
+    }
+    button!.disabled = true;
+    label!.textContent = "Sending…";
+    show("", true);
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" },
+      });
+      const json = await res.json().catch(() => null);
+      if (res.ok && json?.ok) {
+        form.reset();
+        show(json.message, true);
+      } else {
+        show(json?.message ?? errors[json?.code] ?? errors.smtp, false);
+      }
+    } catch {
+      show(errors.smtp, false);
+    } finally {
+      // A Turnstile token works once, so get a fresh one for the next try.
+      (window as any).turnstile?.reset();
+      button!.disabled = false;
+      label!.textContent = "Send message";
+    }
+  });
+</script>
 
 <style>
   .contact {
@@ -563,7 +762,153 @@ const socials = [
     outline: 3px solid #c7a6ff;
     outline-offset: 4px;
   }
-  /* Direct contact hub: no form, submission handler, or client-side state. */
+  /* Contact form (posts to public/api/contact.php). */
+  .form-card {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 40px;
+    margin-top: 32px;
+    padding: 36px;
+    scroll-margin-top: 110px;
+    background:
+      radial-gradient(ellipse at 0 0, #754dc630, transparent 60%),
+      linear-gradient(130deg, #ffffff0d, #ffffff04);
+  }
+  .form-copy h2 {
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+    margin: 12px 0 16px;
+  }
+  .form-copy h2 span {
+    color: #ddc9ff;
+  }
+  .form-copy > p:not(.kicker) {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+  .form-points {
+    display: grid;
+    gap: 10px;
+    margin-top: 22px;
+    font-size: 0.875rem;
+    color: #d1c6e3;
+  }
+  .form-points li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .form-points svg {
+    width: 16px;
+    height: 16px;
+    color: #90ee02;
+    flex-shrink: 0;
+  }
+  .contact-form {
+    display: grid;
+    gap: 16px;
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .field {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+  }
+  .field label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #e6dcf7;
+  }
+  .optional {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #c7afff3a;
+    border-radius: 12px;
+    background: #140b2d;
+    color: #f6f2ff;
+    font: inherit;
+    font-size: 1rem;
+  }
+  .field textarea {
+    resize: vertical;
+    min-height: 140px;
+    line-height: 1.6;
+  }
+  .field ::placeholder {
+    color: #8f84a6;
+  }
+  .field :is(input, select, textarea):hover {
+    border-color: #ab8ad575;
+  }
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .cf-turnstile {
+    min-height: 65px;
+  }
+  .consent {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .consent a {
+    color: #d3b8fc;
+    text-decoration: underline;
+  }
+  .submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 52px;
+    padding: 13px 22px;
+    border: 0;
+    border-radius: 10px;
+    background: #90ee02;
+    color: #2d058a;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    justify-self: start;
+  }
+  .submit svg {
+    width: 18px;
+    height: 18px;
+  }
+  .submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  .form-status {
+    font-size: 0.9375rem;
+    min-height: 1.5em;
+  }
+  .form-status[data-state="ok"] {
+    color: #b6f45a;
+  }
+  .form-status[data-state="error"] {
+    color: #ffb3c1;
+  }
+  /* Direct contact hub. */
   .contact {
     padding-top: 140px;
   }
@@ -745,11 +1090,15 @@ const socials = [
   .socials p {
     font-size: 0.875rem;
   }
-  .contact a:focus-visible {
+  .contact :is(a, button, input, select, textarea):focus-visible {
     outline: 3px solid #90ee02;
     outline-offset: 5px;
   }
   @media (max-width: 1000px) {
+    .form-card {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
     .direct {
       grid-template-columns: 1fr;
     }
@@ -763,6 +1112,12 @@ const socials = [
   @media (max-width: 700px) {
     .contact {
       padding: 120px 20px 40px;
+    }
+    .form-card {
+      padding: 24px 20px;
+    }
+    .field-row {
+      grid-template-columns: 1fr;
     }
     .intro {
       margin-bottom: 30px;
@@ -822,10 +1177,12 @@ const socials = [
   @media (forced-colors: active) {
     .glass,
     .booking-card .action,
-    .meeting-visual {
+    .meeting-visual,
+    .field :is(input, select, textarea),
+    .submit {
       border: 1px solid CanvasText;
     }
-    .contact a:focus-visible {
+    .contact :is(a, button, input, select, textarea):focus-visible {
       outline-color: Highlight;
     }
   }
