@@ -1,0 +1,583 @@
+---
+// Sales page for the self-hosted Time Tracker (github.com/mushfiqur-rahman/timetracker).
+// Deliberately UNLINKED: no menu, footer or in-page links point here, and it is
+// left out of the human /sitemap/ page (UNLISTED in src/utils/sitemap.ts). It
+// stays indexable and in /sitemap.xml so search engines can still find it.
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import teamTimeline from "../assets/time-tracker/team-timeline.png";
+
+const title = "Employee Time Tracker & HR App, $50 Setup | IT Support Bee";
+const description =
+  "A self-hosted time tracker for small teams: desktop timer, idle detection, leave, payroll, assets and reviews in one place. One-time $50 setup on your own hosting.";
+const currentUrl = new URL(Astro.url.pathname, Astro.site).href;
+
+const quick = [
+  { k: "What", v: "Time tracking plus leave, payroll, assets, policies and reviews for a small team" },
+  { k: "Apps", v: "Desktop timer for Windows, macOS and Linux, and a web dashboard" },
+  { k: "Privacy", v: "Counts activity only. No keystrokes saved, no screenshots" },
+  { k: "Price", v: "$50 one-time setup" },
+  { k: "You need", v: "Web hosting that runs Node.js with MySQL, and a domain" },
+];
+
+const problems = [
+  {
+    title: "You pay for hours you can't see",
+    text: "With a remote or hybrid team you see the output, not the day. The tracker shows every person's day in 10-minute blocks: worked, active and idle.",
+  },
+  {
+    title: "Timesheets written from memory",
+    text: "People switch a timer on and off. Pauses of 3 minutes or more are marked idle, and a forgotten timer switches itself off after 10 minutes.",
+  },
+  {
+    title: "Leave requests lost in chat",
+    text: "Leave, missed time, expenses and advances are asked for in one place, approved or rejected with a note, and balances update by themselves.",
+  },
+  {
+    title: "Payroll rebuilt in a spreadsheet",
+    text: "Salary, allowances, overtime, unpaid leave, approved expenses and advances come together for each month. Check it, make it final, export CSV.",
+  },
+  {
+    title: "Nobody knows who has the laptop",
+    text: "Laptops, phones, SIM cards and access cards are handed out and taken back with a full history. Offboarding lists everything to collect.",
+  },
+  {
+    title: "Policies nobody confirms they read",
+    text: "Post notices to the right people, upload policies that must be accepted, and see who has and has not read them.",
+  },
+];
+
+const journey = [
+  {
+    who: "Employee",
+    tag: "Every day",
+    points: [
+      "Switches the desktop timer on when work starts and off for breaks",
+      "Keeps working without internet; time uploads when the connection is back",
+      "Sees their own day and week in colour: active, idle, added by hand",
+      "Asks for missed time, leave, cash-out, expenses or an advance",
+      "Reads notices and policies, writes a self review, keeps their profile up to date",
+    ],
+  },
+  {
+    who: "Manager",
+    tag: "Every week",
+    points: [
+      "Opens the team report for today, this week or this month, by department",
+      "Clicks a person to see their day in 10-minute blocks",
+      "Approves or rejects requests, with a note; records sick leave for someone who phoned in",
+      "Sees only their own department, unless their role covers all of them",
+    ],
+  },
+  {
+    who: "Owner or admin",
+    tag: "Every month",
+    points: [
+      "Decides what each role may do, permission by permission",
+      "Approves each new computer before it can track, and blocks a lost one",
+      "Runs payroll, leave balances, assets, onboarding and offboarding",
+      "Downloads appointment letters as PDF on the company letterhead",
+      "Runs performance review rounds: self review, reviewer rating, acknowledgement",
+    ],
+  },
+];
+
+const setup = [
+  {
+    title: "You get hosting and a domain",
+    text: "Any web hosting that runs Node.js apps with a MySQL or MariaDB database, such as Hostinger's Business or Cloud plans, or a VPS. A domain or subdomain you own points to it.",
+  },
+  {
+    title: "I deploy and secure it",
+    text: "I create the database, deploy the app to your hosting, set the secret keys and create your first admin account. Passwords are stored only as one-way hashes.",
+  },
+  {
+    title: "We set up your company",
+    text: "Departments, roles and what each may do, kinds of leave and days per year, currency and payroll rules, and your letterhead.",
+  },
+  {
+    title: "Your team installs the app",
+    text: "Each person downloads the desktop app for Windows, Mac or Linux, signs in, and you approve their computer once. Tracking starts.",
+  },
+];
+
+const included = [
+  "Deployment on your hosting and domain",
+  "Database created and connected",
+  "Secret keys and your first admin account",
+  "Departments, roles and permissions set up",
+  "Leave types, payroll rules and currency set up",
+  "Desktop app downloads for Windows, macOS and Linux",
+  "A walkthrough for you and the built-in user and admin guide",
+];
+
+const compare = [
+  ["What you pay", "A monthly fee for every user, every month", "$50 once for setup, plus your own hosting and domain"],
+  ["Where the data lives", "On the vendor's servers", "On hosting you own and control"],
+  ["What it records", "Often screenshots or app and website lists", "Activity counts per minute only. No keystrokes, no screenshots"],
+  ["HR extras", "Often separate tools or paid add-ons", "Leave, payroll, assets, policies, letters and reviews included"],
+];
+
+const faqs = [
+  {
+    question: "What is this employee time tracker?",
+    answer:
+      "It is a self-hosted time tracker and small-team HR app. Employees run a desktop timer on Windows, macOS or Linux, and everyone uses a website on your own domain for timelines, leave, requests, payroll, assets, notices, policies and performance reviews. IT Support Bee sets it up on your hosting for a one-time $50 fee.",
+  },
+  {
+    question: "Does it record keystrokes or take screenshots?",
+    answer:
+      "No. While the timer is on, the app counts mouse clicks, scrolling, mouse movement and key presses per minute. Only the counts are stored, never which keys were pressed, and it takes no screenshots. A pause of 3 minutes or longer with no activity is marked idle.",
+  },
+  {
+    question: "What does the $50 setup include, and what do I pay for separately?",
+    answer:
+      "The $50 covers deploying the app on your hosting, creating and connecting the database, setting the secret keys, creating your admin account, setting up departments, roles, leave types and payroll rules, and a walkthrough. Web hosting and the domain are not included: you buy them yourself, so you own them and the data on them.",
+  },
+  {
+    question: "What kind of web hosting do I need?",
+    answer:
+      "Hosting that can run a Node.js app with a MySQL or MariaDB database. Hostinger's Business and Cloud web hosting plans work, and so does a VPS. Basic hosting that only serves PHP or static files is not enough. You also need a domain or subdomain pointed at it.",
+  },
+  {
+    question: "Can it run our US payroll?",
+    answer:
+      "It calculates each month's pay from salary, allowances, deductions, overtime, unpaid leave, approved expenses and advances, and exports the sheet as CSV. It does not calculate tax or file anything, so US teams use the CSV with their payroll provider or accountant.",
+  },
+  {
+    question: "What happens if an employee loses internet or forgets the timer?",
+    answer:
+      "Time tracked offline is saved on the computer and uploaded later. If someone forgot to start the timer, they ask for that time under Requests, and once a manager approves it, it counts as worked time and is shown in blue. A timer left running switches itself off after 10 minutes without activity.",
+  },
+  {
+    question: "Is anyone using it already?",
+    answer:
+      "Yes. A 22-person company has used it smoothly for about three months, with no complaints.",
+  },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": currentUrl + "#app",
+      name: "Time Tracker",
+      description,
+      url: currentUrl,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Windows, macOS, Linux, Web",
+      featureList: problems.map((p) => p.text),
+      offers: {
+        "@type": "Offer",
+        name: "One-time setup on your own hosting",
+        price: "50",
+        priceCurrency: "USD",
+        description:
+          "One-time setup. Web hosting that runs Node.js with MySQL and a domain are required and paid separately.",
+        url: currentUrl,
+        seller: { "@id": "https://itsupportbee.com/#organization" },
+      },
+      provider: { "@id": "https://itsupportbee.com/#organization" },
+      subjectOf: { "@id": currentUrl + "#faq" },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": currentUrl + "#faq",
+      url: currentUrl,
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} type="WebSite">
+  <script
+    type="application/ld+json"
+    slot="head"
+    is:inline
+    set:html={JSON.stringify(schema).replace(/</g, "\\u003c")}
+  />
+
+  <!-- 1. HERO: same glass treatment as the home hero -->
+  <section class="relative isolate overflow-hidden bg-[#071225] pt-32 pb-24 text-white sm:pt-40">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute -left-32 top-10 h-96 w-96 rounded-full bg-cyan-400/20 blur-[110px]"></div>
+      <div class="absolute -right-32 -top-28 h-136 w-136 rounded-full bg-violet-500/25 blur-[120px]"></div>
+      <div class="absolute -bottom-64 left-[30%] h-96 w-96 rounded-full bg-[#a3ff12]/12 blur-[120px]"></div>
+      <div class="absolute inset-0 opacity-[0.16] bg-[linear-gradient(rgba(148,163,184,.18)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,.18)_1px,transparent_1px)] bg-size-[64px_64px]"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100 backdrop-blur-md">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#a3ff12] shadow-[0_0_14px_#a3ff1266]"></span>
+            Self-hosted · Windows, Mac &amp; Linux · $50 setup
+          </span>
+          <h1 class="mt-6 max-w-4xl text-5xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl md:text-7xl">
+            Know where your team's hours go.
+            <br />
+            <span class="bg-gradient-to-r from-cyan-200 via-white to-[#a3ff12] bg-clip-text text-transparent">
+              Without spying on them.
+            </span>
+          </h1>
+          <p class="mt-7 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">
+            A time tracker and small-team HR app that runs on your own hosting.
+            Your team switches a desktop timer on and off. You see worked,
+            active and idle time in 10-minute blocks, and handle leave,
+            payroll, company laptops and policies in the same place. Setup is
+            a one-time $50.
+          </p>
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a
+              href="/contact/"
+              class="group inline-flex items-center gap-3 rounded-xl bg-[#a3ff12] px-6 py-3.5 text-sm font-bold text-[#071225] shadow-[0_10px_35px_rgba(163,255,18,.24)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_42px_rgba(163,255,18,.34)]"
+            >
+              Set it up for my team
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+            </a>
+            <a
+              href="mailto:hello@itsupportbee.com?subject=Time%20tracker%20setup"
+              class="inline-flex items-center gap-2 rounded-xl border border-white/18 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:border-cyan-200/60 hover:bg-white/10"
+            >
+              hello@itsupportbee.com
+            </a>
+          </div>
+          <div class="mt-11 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/10 pt-6 text-sm text-slate-300">
+            <span class="flex items-center gap-2"><span class="text-[#a3ff12]">✓</span>No keystrokes, no screenshots</span>
+            <span class="flex items-center gap-2"><span class="text-[#a3ff12]">✓</span>Your data on your hosting</span>
+            <span class="flex items-center gap-2"><span class="text-[#a3ff12]">✓</span>In use at a 22-person company</span>
+          </div>
+        </div>
+
+        <!-- Quick-answer glass card (AEO: the short answer, visible to people too) -->
+        <div class="relative lg:col-span-5">
+          <div class="absolute -inset-5 rounded-4xl bg-linear-to-br from-cyan-300/35 via-transparent to-[#a3ff12]/20 blur-2xl" aria-hidden="true"></div>
+          <div class="relative overflow-hidden rounded-[1.65rem] border border-white/15 bg-white/9 p-3 shadow-2xl shadow-black/30 backdrop-blur-2xl">
+            <div class="absolute inset-x-4 top-0 z-10 h-px bg-gradient-to-r from-transparent via-cyan-100/75 to-transparent" aria-hidden="true"></div>
+            <div class="rounded-[1.2rem] border border-white/10 bg-[#0b1a32]/85">
+              <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+                <p class="text-sm font-semibold text-white">The short answer</p>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-[#a3ff12]/10 px-2.5 py-1 text-[10px] font-bold tracking-wider text-[#c4ff69] ring-1 ring-[#a3ff12]/20">
+                  <span class="h-1.5 w-1.5 rounded-full bg-[#a3ff12]"></span>
+                  $50 ONCE
+                </span>
+              </div>
+              <dl class="divide-y divide-white/10 text-sm">
+                {quick.map((row) => (
+                  <div class="grid grid-cols-[6.5rem_1fr] gap-3 px-5 py-3.5">
+                    <dt class="text-slate-400">{row.k}</dt>
+                    <dd class="text-slate-100">{row.v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PROBLEMS IT SOLVES -->
+  <section class="tt-section relative isolate overflow-hidden py-24 text-white" aria-labelledby="tt-problems">
+    <div class="tt-grid" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100">The business problems it solves</p>
+          <h2 id="tt-problems" class="mt-3 text-4xl font-semibold tracking-[-0.045em] md:text-5xl">
+            Six headaches,{" "}
+            <span class="text-[#c4ff69]">one app.</span>
+          </h2>
+        </div>
+        <p class="max-w-sm text-sm leading-7 text-slate-400">
+          Small teams usually run time, leave, payroll and equipment across
+          chat threads, spreadsheets and memory. This puts them in one place.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {problems.map((p, i) => (
+          <article class="glass-card flex flex-col p-7">
+            <span class="text-xs font-semibold text-slate-500">{String(i + 1).padStart(2, "0")}</span>
+            <h3 class="mt-3 text-xl font-semibold tracking-tight text-white">{p.title}</h3>
+            <p class="mt-3 grow text-sm leading-7 text-slate-300">{p.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PRODUCT SCREENSHOT -->
+  <section class="tt-section tt-section--alt relative isolate overflow-hidden py-24 text-white" aria-labelledby="tt-screen">
+    <div class="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div class="lg:col-span-5">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100">What you see</p>
+        <h2 id="tt-screen" class="mt-3 text-3xl font-semibold tracking-[-0.04em] md:text-4xl">
+          A whole workday, minute by minute
+        </h2>
+        <p class="mt-5 text-sm leading-7 text-slate-300">
+          Each small bar is one minute, grouped into 10-minute blocks. The
+          week view shows the same at a glance, and the team report adds it
+          up per person for today, this week or this month.
+        </p>
+        <ul class="mt-6 space-y-3 text-sm text-slate-200">
+          <li class="flex items-center gap-3"><span class="h-3 w-3 rounded-sm bg-[#16a34a]"></span>Green: active, mouse or keyboard in use</li>
+          <li class="flex items-center gap-3"><span class="h-3 w-3 rounded-sm bg-[#f59e0b]"></span>Amber: idle, a pause of 3 minutes or more</li>
+          <li class="flex items-center gap-3"><span class="h-3 w-3 rounded-sm bg-[#3b82f6]"></span>Blue: time added by hand and approved</li>
+          <li class="flex items-center gap-3"><span class="h-3 w-3 rounded-sm bg-slate-400"></span>Grey: timer off, not tracked</li>
+        </ul>
+      </div>
+      <figure class="lg:col-span-7">
+        <div class="glass-card p-3">
+          <Image
+            src={teamTimeline}
+            alt="Time Tracker dashboard for one employee: worked 4h 00m, active 3h 10m, idle 0h 50m, a week bar chart, and a timeline of 10-minute blocks with green active and amber idle minutes."
+            widths={[600, 900, 1200]}
+            sizes="(min-width: 1024px) 700px, 100vw"
+            class="h-auto w-full rounded-2xl"
+            loading="lazy"
+          />
+        </div>
+        <figcaption class="mt-3 text-center text-xs text-slate-500">Person view with demo data.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. FROM USER TO CLIENT -->
+  <section class="tt-section relative isolate overflow-hidden py-24 text-white" aria-labelledby="tt-journey">
+    <div class="tt-grid" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100">From employee to owner</p>
+      <h2 id="tt-journey" class="mt-3 text-center text-3xl font-semibold tracking-[-0.045em] md:text-5xl">
+        How it helps everyone in the company
+      </h2>
+      <div class="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        {journey.map((j) => (
+          <article class="glass-card flex flex-col p-8">
+            <div class="flex items-center justify-between">
+              <h3 class="text-2xl font-semibold tracking-tight text-white">{j.who}</h3>
+              <span class="rounded-full border border-white/12 bg-white/5 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-cyan-100">{j.tag}</span>
+            </div>
+            <ul class="mt-6 space-y-3.5 text-sm leading-6 text-slate-300">
+              {j.points.map((pt) => (
+                <li class="flex gap-3"><span class="text-[#a3ff12]" aria-hidden="true">✓</span><span>{pt}</span></li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SETUP + PRICING -->
+  <section class="tt-section tt-section--alt relative isolate overflow-hidden py-24 text-white" aria-labelledby="tt-setup">
+    <div class="relative mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div class="glass-card p-8 lg:col-span-7">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100">Getting started</p>
+        <h2 id="tt-setup" class="mt-3 text-3xl font-semibold tracking-[-0.04em]">How setup works</h2>
+        <ol class="mt-8 space-y-6">
+          {setup.map((step, i) => (
+            <li class="flex gap-5">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cyan-300/15 text-sm font-bold text-cyan-100 ring-1 ring-cyan-200/20">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 class="font-semibold text-white">{step.title}</h3>
+                <p class="mt-1 text-sm leading-7 text-slate-300">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="glass-card tt-price flex flex-col p-8 lg:col-span-5" aria-labelledby="tt-price">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100">Pricing</p>
+        <h2 id="tt-price" class="mt-3 text-3xl font-semibold tracking-[-0.04em]">One-time setup</h2>
+        <p class="mt-6 flex items-end gap-2">
+          <span class="text-7xl font-semibold tracking-[-0.06em] text-[#c4ff69]">$50</span>
+          <span class="pb-3 text-sm text-slate-400">once</span>
+        </p>
+        <ul class="mt-6 space-y-3 text-sm text-slate-200">
+          {included.map((item) => (
+            <li class="flex gap-3"><span class="text-[#a3ff12]" aria-hidden="true">✓</span>{item}</li>
+          ))}
+        </ul>
+        <div class="mt-7 rounded-2xl border border-amber-300/25 bg-amber-300/5 p-5 text-sm leading-6 text-amber-50">
+          <p class="font-semibold">You provide, and pay for separately:</p>
+          <ul class="mt-2 list-disc space-y-1 pl-5 text-amber-100/90">
+            <li>Web hosting that runs Node.js with a MySQL or MariaDB database</li>
+            <li>A domain or subdomain for the website</li>
+          </ul>
+        </div>
+        <a
+          href="/contact/"
+          class="mt-8 inline-flex items-center justify-center gap-3 rounded-xl bg-[#a3ff12] px-6 py-3.5 text-sm font-bold text-[#071225] shadow-[0_10px_35px_rgba(163,255,18,.24)] transition hover:-translate-y-1"
+        >
+          Book my $50 setup <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SOCIAL PROOF + COMPARISON -->
+  <section class="tt-section relative isolate overflow-hidden py-24 text-white" aria-labelledby="tt-compare">
+    <div class="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <figure class="glass-card mx-auto max-w-3xl p-8 text-center sm:p-10">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100">Already in use</p>
+        <p class="mt-4 text-2xl font-semibold leading-snug tracking-[-0.03em] text-white md:text-3xl">
+          A 22-person company has run its time tracking on it smoothly for
+          about three months, with no complaints.
+        </p>
+      </figure>
+
+      <h2 id="tt-compare" class="mt-20 text-center text-3xl font-semibold tracking-[-0.045em] md:text-5xl">
+        Self-hosted vs. a per-seat subscription
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl text-center text-sm leading-7 text-slate-400">
+        Most time tracking tools charge per user, per month. This one is set
+        up once on hosting you own.
+      </p>
+      <div class="glass-card mt-12 overflow-x-auto p-2">
+        <table class="w-full min-w-[560px] border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-white/10 text-xs uppercase tracking-[0.12em]">
+              <th scope="col" class="p-5 font-semibold text-slate-400"><span class="sr-only">Topic</span></th>
+              <th scope="col" class="p-5 font-semibold text-slate-400">Typical per-seat tool</th>
+              <th scope="col" class="p-5 font-semibold text-[#c4ff69]">This time tracker</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 text-slate-300">
+            {compare.map(([topic, them, us]) => (
+              <tr>
+                <th scope="row" class="p-5 font-semibold text-white">{topic}</th>
+                <td class="p-5">{them}</td>
+                <td class="p-5 text-slate-100">{us}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section class="tt-section tt-section--alt relative isolate overflow-hidden py-24 text-white" aria-labelledby="tt-faq">
+    <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <p class="text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100">Time tracker FAQ</p>
+      <h2 id="tt-faq" class="mt-3 text-center text-3xl font-semibold tracking-[-0.045em] md:text-5xl">
+        Common questions
+      </h2>
+      <div class="glass-card mt-12 divide-y divide-white/10">
+        {faqs.map((faq, i) => (
+          <details class="group" name="tt-faq" open={i === 0}>
+            <summary class="flex cursor-pointer list-none items-start gap-4 p-6 [&::-webkit-details-marker]:hidden">
+              <span class="mt-0.5 text-xs font-semibold text-slate-500" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h3 class="grow text-base font-semibold leading-snug text-white group-hover:text-cyan-100">{faq.question}</h3>
+              <span class="mt-1 text-cyan-100 transition group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="px-6 pb-6 pl-14 text-sm leading-7 text-slate-300">{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CTA -->
+  <section class="relative isolate overflow-hidden bg-[#071225] py-24 text-white">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div class="absolute left-1/2 top-0 h-80 w-80 -translate-x-1/2 rounded-full bg-violet-500/25 blur-[110px]"></div>
+      <div class="absolute bottom-0 right-10 h-64 w-64 rounded-full bg-[#a3ff12]/12 blur-[100px]"></div>
+    </div>
+    <div class="relative mx-auto max-w-4xl px-4 sm:px-6">
+      <div class="glass-card px-6 py-14 text-center sm:px-12">
+        <h2 class="text-4xl font-semibold tracking-[-0.05em] md:text-5xl">
+          Ready to see where the hours go?
+        </h2>
+        <p class="mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-300">
+          Tell me your team size and where your website is hosted. I'll check
+          your hosting can run it and set it up for a one-time $50.
+        </p>
+        <div class="mt-9 flex flex-wrap justify-center gap-4">
+          <a
+            href="/contact/"
+            class="inline-flex items-center gap-3 rounded-xl bg-[#a3ff12] px-7 py-4 text-sm font-bold text-[#071225] shadow-[0_10px_35px_rgba(163,255,18,.24)] transition hover:-translate-y-1"
+          >
+            Get my time tracker <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="mailto:hello@itsupportbee.com?subject=Time%20tracker%20setup"
+            class="inline-flex items-center rounded-xl border border-white/18 bg-white/5 px-7 py-4 text-sm font-semibold text-white backdrop-blur-md transition hover:border-cyan-200/60 hover:bg-white/10"
+          >
+            Email hello@itsupportbee.com
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tt-section {
+    background:
+      radial-gradient(ellipse at 5% 30%, #12354580, transparent 48%),
+      radial-gradient(ellipse at 95% 20%, #37226560, transparent 45%), #071225;
+    border-top: 1px solid #ffffff0d;
+  }
+  .tt-section--alt {
+    background:
+      radial-gradient(ellipse at 95% 70%, #12354570, transparent 48%),
+      radial-gradient(ellipse at 0% 10%, #37226555, transparent 45%),
+      radial-gradient(ellipse at 50% 100%, #a3ff120d, transparent 50%), #081429;
+  }
+  .tt-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(#a5c9ed06 1px, transparent 1px),
+      linear-gradient(90deg, #a5c9ed06 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(black, transparent 85%);
+  }
+  .glass-card {
+    position: relative;
+    border: 1px solid #d4e6ff24;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #ffffff0c, #ffffff03), #0c1b30b3;
+    box-shadow:
+      inset 0 1px 0 #ffffff0a,
+      0 20px 70px #00000020;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition:
+      border-color 0.3s,
+      transform 0.3s;
+  }
+  .glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 24px auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #bef3f16b, transparent);
+    pointer-events: none;
+  }
+  .tt-price {
+    border-color: #a3ff1240;
+  }
+  article.glass-card:hover {
+    border-color: #bef3f150;
+    transform: translateY(-3px);
+  }
+  @media (forced-colors: active) {
+    .glass-card {
+      background: Canvas;
+      border-color: CanvasText;
+    }
+  }
+</style>
