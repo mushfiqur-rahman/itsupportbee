@@ -13,7 +13,7 @@ const xmlEscape = (value: string) =>
     .replace(/'/g, "&apos;");
 
 export const GET: APIRoute = async ({ site }) => {
-  const sections = await getSitemapSections(site?.origin);
+  const sections = await getSitemapSections(site?.origin, { includeUnlisted: true });
   const body = sections
     .map(({ label, entries }) =>
       [

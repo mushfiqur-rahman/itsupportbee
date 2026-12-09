@@ -5,6 +5,9 @@ import { sitemapLastmod } from "../../scripts/sitemap-lastmod.mjs";
 // indexable URL, grouped by section. New .astro pages and new posts are picked
 // up automatically; pages that send `noindex` must be listed in NOINDEX.
 const NOINDEX = new Set(["/404/", "/testimonials/"]);
+// Indexable but deliberately unlinked pages (e.g. the time tracker sales page):
+// listed in /sitemap.xml for crawlers, left off the human /sitemap/ page.
+const UNLISTED = new Set(["/employee-time-tracker/"]);
 const CORE_ORDER = ["/", "/about/", "/contact/", "/case-studies/", "/blog/"];
 const LEGAL = ["/privacy-policy/", "/terms/"];
 // Local landing pages (e.g. /remote-it-support-california/, /remote-it-support-london/).
@@ -55,7 +58,9 @@ const titleCase = (slug: string) =>
 
 export async function getSitemapSections(
   origin = "https://itsupportbee.com",
+  { includeUnlisted = false } = {},
 ): Promise<SitemapSection[]> {
+  const listed = (path: string) => includeUnlisted || !UNLISTED.has(path);
   const abs = (path: string) => new URL(path, origin).href;
   // W3C datetime, whole seconds. Omitted when no trustworthy date exists.
   const lastmod = (url: string) =>
@@ -118,7 +123,8 @@ export async function getSitemapSections(
             !CORE_ORDER.includes(p) &&
             !p.startsWith("/services/") &&
             !isServiceArea(p) &&
-            !LEGAL.includes(p),
+            !LEGAL.includes(p) &&
+            listed(p),
         )
         .sort()
         .map(page),
