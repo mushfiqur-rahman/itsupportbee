@@ -1,0 +1,606 @@
+---
+// Shared layout for every /services/ page. It mirrors the home page: the
+// navy glass hero with a support console, purple glass sections, Poppins
+// set tight and in sentence case, and lime for the main action.
+//
+// Search and answer engines get: one H1, question-led H2s, a short direct
+// answer near the top, a key-facts list, a real <table>, FAQ rows that match
+// the FAQPage schema word for word, a visible breadcrumb that matches the
+// BreadcrumbList schema, and links to every other service.
+import { Icon } from "astro-icon/components";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ServiceProof from "./ServiceProof.astro";
+import services from "../data/services.json";
+import { site } from "../data/site";
+import type { ServiceKey } from "../data/testimonials";
+
+type Faq = { question: string; answer: string };
+type ConsoleRow = {
+  label: string;
+  detail: string;
+  state: "done" | "live" | "next";
+};
+
+interface Props {
+  title: string;
+  description: string;
+  /** Short page name for the breadcrumb, e.g. "Email migration". */
+  crumb: string;
+  /** The same name as it reads mid-sentence, e.g. "email migration". */
+  topic: string;
+  service: ServiceKey;
+  reviewed: string;
+  caseStudies?: string[];
+  schema: {
+    name: string;
+    serviceType: string;
+    audience?: string;
+  };
+  hero: {
+    lines: [string, string];
+    lead: string;
+    /** Optional extra paragraph; may hold links (trusted, written here). */
+    noteHtml?: string;
+    cta: string;
+    secondary?: { label: string; href: string };
+    ticks: string[];
+  };
+  console: {
+    heading: string;
+    rows: ConsoleRow[];
+  };
+  answer: {
+    question: string;
+    text: string;
+    facts: { term: string; detail: string }[];
+  };
+  problems: {
+    heading: string;
+    intro: string[];
+    items: { title: string; text: string }[];
+  };
+  comparison: {
+    heading: string;
+    columns: [string, string, string];
+    rows: [string, string, string][];
+  };
+  capabilities: {
+    heading: string;
+    intro?: string;
+    items: { icon: string; title: string; text: string }[];
+  };
+  faqs: Faq[];
+  cta: { heading: string; text: string; button: string };
+}
+
+const {
+  title,
+  description,
+  crumb,
+  topic,
+  service,
+  reviewed,
+  caseStudies = [],
+  schema,
+  hero,
+  console: panel,
+  answer,
+  problems,
+  comparison,
+  capabilities,
+  faqs,
+  cta,
+} = Astro.props;
+
+const origin = "https://itsupportbee.com";
+const currentUrl = new URL(Astro.url.pathname, Astro.site || origin).href;
+const path = Astro.url.pathname;
+const current = services.find((s) => s.href === path);
+const related = services.filter((s) => s.href !== path);
+
+// Long two-line headlines step down a size so they stay within four lines.
+const longHeadline = hero.lines.join(" ").length > 46;
+
+const stateLabel = {
+  done: "Done",
+  live: "In progress",
+  next: "Next",
+} as const;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": currentUrl + "#service",
+      name: schema.name,
+      serviceType: schema.serviceType,
+      description,
+      url: currentUrl,
+      mainEntityOfPage: { "@id": currentUrl + "#webpage" },
+      areaServed: site.areaServed,
+      availableChannel: {
+        "@type": "ServiceChannel",
+        serviceUrl: origin + "/contact/",
+        availableLanguage: "English",
+      },
+      ...(schema.audience
+        ? {
+            audience: {
+              "@type": "BusinessAudience",
+              audienceType: schema.audience,
+            },
+          }
+        : {}),
+      provider: {
+        "@type": "Organization",
+        "@id": origin + "/#organization",
+        name: "IT Support Bee",
+      },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: capabilities.heading,
+        itemListElement: capabilities.items.map((item) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: item.title,
+            description: item.text,
+          },
+        })),
+      },
+      subjectOf: { "@id": currentUrl + "#faq" },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": currentUrl + "#faq",
+      url: currentUrl,
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} type="WebSite">
+  <script
+    type="application/ld+json"
+    slot="head"
+    is:inline
+    set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")}
+  />
+
+  <!-- Hero: same navy light field and glass console as the home page -->
+  <section class="sp-hero relative isolate overflow-hidden bg-[#071225] pt-30 pb-20 text-white sm:pt-36 sm:pb-24">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute -left-32 top-10 h-96 w-96 rounded-full bg-cyan-400/20 blur-[110px]"></div>
+      <div class="absolute -right-32 -top-28 h-136 w-136 rounded-full bg-violet-500/25 blur-[120px]"></div>
+      <div class="absolute -bottom-64 left-[30%] h-96 w-96 rounded-full bg-[#a3ff12]/12 blur-[120px]"></div>
+      <div class="absolute inset-0 opacity-[0.16] bg-[linear-gradient(rgba(148,163,184,.18)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,.18)_1px,transparent_1px)] bg-size-[64px_64px]"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-8">
+        <ol class="flex flex-wrap items-center gap-2 text-sm text-slate-400">
+          <li><a href="/" class="hover:text-white underline-offset-4 hover:underline">Home</a></li>
+          <li aria-hidden="true" class="text-slate-600">/</li>
+          <li><a href="/#services" class="hover:text-white underline-offset-4 hover:underline">Services</a></li>
+          <li aria-hidden="true" class="text-slate-600">/</li>
+          <li aria-current="page" class="text-slate-200">{crumb}</li>
+        </ol>
+      </nav>
+
+      <div class="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-7">
+          <h1 class:list={["max-w-4xl font-semibold leading-[1.02] tracking-[-0.05em] text-white", longHeadline ? "text-[2.3rem] sm:text-5xl xl:text-[3.6rem]" : "text-[2.6rem] sm:text-6xl xl:text-[4.4rem]"]}>
+            {hero.lines[0]}
+            <br />
+            <span class="bg-linear-to-r from-cyan-200 via-white to-[#a3ff12] bg-clip-text text-transparent">
+              {hero.lines[1]}
+            </span>
+          </h1>
+
+          <p class="mt-7 max-w-2xl text-lg leading-8 text-slate-300">
+            {hero.lead}
+          </p>
+          {hero.noteHtml && (
+            <p class="sp-note mt-4 max-w-2xl text-base leading-7 text-slate-400" set:html={hero.noteHtml} />
+          )}
+
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a
+              href="/contact/"
+              class="group inline-flex items-center gap-3 rounded-xl bg-[#a3ff12] px-6 py-3.5 text-sm font-bold text-[#071225] shadow-[0_10px_35px_rgba(163,255,18,.24)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_42px_rgba(163,255,18,.34)]"
+            >
+              {hero.cta}
+            </a>
+            <a
+              href={hero.secondary?.href ?? "#answer"}
+              class="inline-flex items-center gap-2 rounded-xl border border-white/18 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:border-cyan-200/60 hover:bg-white/10"
+            >
+              {hero.secondary?.label ?? "Read the short answer"}
+            </a>
+          </div>
+
+          <ul class="mt-11 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/10 pt-6">
+            {hero.ticks.map((tick) => (
+              <li class="flex items-center gap-2 text-sm text-slate-300">
+                <span class="text-[#a3ff12]" aria-hidden="true">✓</span>
+                {tick}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Service console: what this kind of engagement checks -->
+        <div class="relative lg:col-span-5">
+          <div class="relative mx-auto max-w-md lg:max-w-none">
+            <div class="absolute -inset-5 rounded-4xl bg-linear-to-br from-cyan-300/30 via-transparent to-[#a3ff12]/18 blur-2xl" aria-hidden="true"></div>
+            <figure class="relative overflow-hidden rounded-[1.65rem] border border-white/15 bg-white/9 p-3 shadow-2xl shadow-black/30 backdrop-blur-2xl">
+              <div class="absolute inset-x-4 top-0 z-10 h-px bg-linear-to-r from-transparent via-cyan-100/75 to-transparent" aria-hidden="true"></div>
+              <div class="relative overflow-hidden rounded-[1.2rem] border border-white/10 bg-[#0b1a32]/85">
+                <div class="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="grid h-9 w-9 place-items-center rounded-xl bg-cyan-300/15 text-cyan-100 ring-1 ring-cyan-200/20">
+                      <Icon name={current?.icon ?? "lucide:mail"} class="h-4.5 w-4.5" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <p class="text-sm font-semibold text-white">IT Support Bee</p>
+                      <p class="text-xs text-slate-400">{crumb}</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-[#a3ff12]/10 px-2.5 py-1 text-[11px] font-semibold text-[#c4ff69] ring-1 ring-[#a3ff12]/20">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[#a3ff12]" aria-hidden="true"></span>
+                    Remote
+                  </span>
+                </div>
+
+                <figcaption class="px-5 pt-5 text-[1.35rem] font-semibold leading-snug tracking-[-0.03em] text-white">
+                  {panel.heading}
+                </figcaption>
+
+                <ol class="space-y-2 p-4 pt-4">
+                  {panel.rows.map((row) => (
+                    <li class="sp-row flex items-start gap-3 rounded-xl border border-white/10 bg-white/4 px-4 py-3">
+                      <span class:list={["sp-dot mt-1.5", `sp-dot--${row.state}`]} aria-hidden="true"></span>
+                      <span class="min-w-0 grow">
+                        <span class="block text-sm font-semibold text-white">{row.label}</span>
+                        <span class="block text-xs leading-5 text-slate-400">{row.detail}</span>
+                      </span>
+                      <span class:list={["shrink-0 text-[11px] font-medium", row.state === "done" ? "text-[#c4ff69]" : row.state === "live" ? "text-cyan-200" : "text-slate-400"]}>
+                        {stateLabel[row.state]}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Short answer and key facts, written to be quoted -->
+  <section id="answer" class="site-background site-background--accent border-t border-white/10 py-20 sm:py-24" aria-labelledby="answer-heading">
+    <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div class="lg:col-span-7">
+        <h2 id="answer-heading" class="text-3xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-4xl">
+          {answer.question}
+        </h2>
+        <p class="sp-answer mt-6 max-w-2xl border-l-2 border-[#a3ff12] pl-5 text-lg leading-8 text-slate-200">
+          {answer.text}
+        </p>
+      </div>
+      <dl class="site-surface grid content-start gap-px overflow-hidden rounded-2xl lg:col-span-5">
+        {answer.facts.map((fact) => (
+          <div class="grid grid-cols-[8.5rem_1fr] gap-4 border-b border-white/8 px-5 py-4 last:border-b-0">
+            <dt class="text-sm text-slate-400">{fact.term}</dt>
+            <dd class="text-sm font-medium text-slate-100">{fact.detail}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Problems -->
+  <section class="site-background border-t border-white/10 py-20 sm:py-28" aria-labelledby="problems-heading">
+    <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div class="lg:col-span-5">
+        <div class="lg:sticky lg:top-32">
+          <h2 id="problems-heading" class="text-3xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-5xl">
+            {problems.heading}
+          </h2>
+          {problems.intro.map((p) => (
+            <p class="mt-5 max-w-md text-base leading-7 text-slate-400">{p}</p>
+          ))}
+        </div>
+      </div>
+      <div class="space-y-4 lg:col-span-7">
+        {problems.items.map((item) => (
+          <article class="sp-glass relative overflow-hidden rounded-2xl p-6 sm:p-7">
+            <span class="absolute inset-y-6 left-0 w-0.75 rounded-r bg-cyan-200/70" aria-hidden="true"></span>
+            <h3 class="text-xl font-semibold tracking-[-0.03em] text-white">{item.title}</h3>
+            <p class="mt-3 text-[0.95rem] leading-7 text-slate-300">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison -->
+  <section class="site-background site-background--soft border-t border-white/10 py-20 sm:py-28" aria-labelledby="compare-heading">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 id="compare-heading" class="max-w-2xl text-3xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-5xl">
+        {comparison.heading}
+      </h2>
+      <div class="sp-glass mt-12 overflow-hidden rounded-2xl">
+        <table class="sp-table w-full border-collapse text-left text-sm">
+          <caption class="sr-only">{comparison.heading}: {comparison.columns[1]} compared with {comparison.columns[2]}</caption>
+          <thead>
+            <tr class="border-b border-white/10">
+              <th scope="col" class="w-1/3 px-6 py-5 font-semibold text-slate-400">{comparison.columns[0]}</th>
+              <th scope="col" class="w-1/3 px-6 py-5 font-semibold text-slate-400">{comparison.columns[1]}</th>
+              <th scope="col" class="w-1/3 bg-[#a3ff12]/8 px-6 py-5 font-semibold text-[#c4ff69]">{comparison.columns[2]}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparison.rows.map((row) => (
+              <tr class="border-b border-white/8 last:border-b-0">
+                <th scope="row" class="px-6 py-5 font-semibold text-white">{row[0]}</th>
+                <td data-label={comparison.columns[1]} class="px-6 py-5 leading-6 text-slate-400">{row[1]}</td>
+                <td data-label={comparison.columns[2]} class="bg-[#a3ff12]/5 px-6 py-5 leading-6 text-slate-100">{row[2]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities -->
+  <section class="site-background border-t border-white/10 py-20 sm:py-28" aria-labelledby="capabilities-heading">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <h2 id="capabilities-heading" class="max-w-2xl text-3xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-5xl">
+          {capabilities.heading}
+        </h2>
+        {capabilities.intro && (
+          <p class="max-w-sm text-sm leading-6 text-slate-400">{capabilities.intro}</p>
+        )}
+      </div>
+      <div class="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
+        {capabilities.items.map((item) => (
+          <article class="sp-glass flex flex-col rounded-2xl p-7 sm:p-8">
+            <div class="mb-6 grid h-12 w-12 place-items-center rounded-xl border border-white/10 bg-linear-to-br from-[#2D058A] to-[#150734]">
+              <Icon name={item.icon} class="h-6 w-6 text-[#a3ff12]" aria-hidden="true" />
+            </div>
+            <h3 class="text-xl font-semibold tracking-[-0.03em] text-white sm:text-2xl">{item.title}</h3>
+            <p class="mt-3 text-[0.95rem] leading-7 text-slate-300">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ: same desk layout as the home page FAQ -->
+  <section class="sp-faq border-t border-white/10 py-20 sm:py-28" aria-labelledby="faq-heading">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <h2 id="faq-heading" class="text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-white sm:text-5xl">
+          Common questions about {topic}
+        </h2>
+        <p class="max-w-sm text-sm leading-6 text-slate-400">
+          Straight answers before we talk. Anything not covered here, ask me
+          directly.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-5 lg:grid-cols-12">
+        <aside class="sp-glass flex flex-col justify-between rounded-2xl p-7 lg:col-span-4" aria-labelledby="ask-heading">
+          <div class="grid h-14 w-14 place-items-center rounded-2xl border border-cyan-200/20 bg-cyan-300/10 text-cyan-100">
+            <Icon name="lucide:headset" class="h-6 w-6" aria-hidden="true" />
+          </div>
+          <div class="mt-16">
+            <h3 id="ask-heading" class="text-2xl font-semibold leading-tight tracking-[-0.03em] text-white">
+              Your setup is unique.
+            </h3>
+            <p class="mt-3 text-sm leading-6 text-slate-400">
+              Tell me what is going on and I will reply with the practical next
+              step for your setup.
+            </p>
+            <a
+              href="/contact/"
+              class="mt-6 flex items-center justify-between rounded-xl bg-[#a3ff12] px-5 py-3.5 text-sm font-bold text-[#071225] transition hover:-translate-y-0.5"
+            >
+              Ask a question
+              <Icon name="lucide:arrow-up-right" class="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </aside>
+
+        <div class="sp-glass rounded-2xl px-6 py-2 sm:px-8 lg:col-span-8">
+          {faqs.map((faq, i) => (
+            <details class="sp-faq-item group border-b border-white/8 last:border-b-0" open={i === 0}>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5">
+                <h3 class="text-base font-medium leading-snug text-white sm:text-lg">{faq.question}</h3>
+                <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/15 text-slate-300 transition group-open:rotate-45 group-open:border-[#a3ff12]/50 group-open:text-[#a3ff12]" aria-hidden="true">
+                  <Icon name="lucide:plus" class="h-3.5 w-3.5" />
+                </span>
+              </summary>
+              <p class="max-w-2xl pb-6 text-[0.95rem] leading-7 text-slate-300">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ServiceProof service={service} reviewed={reviewed} caseStudies={caseStudies} />
+
+  <!-- Other services: internal links for readers and crawlers -->
+  <section class="site-background site-background--soft border-t border-white/10 py-20" aria-labelledby="related-heading">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 id="related-heading" class="text-2xl font-semibold tracking-[-0.035em] text-white sm:text-3xl">
+        Other services from IT Support Bee
+      </h2>
+      <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {related.map((s) => (
+          <li>
+            <a href={s.href} class="group flex h-full items-start gap-4 rounded-xl border border-white/10 bg-white/3 p-5 transition hover:border-[#a3ff12]/40 hover:bg-white/6">
+              <Icon name={s.icon} class="mt-0.5 h-5 w-5 shrink-0 text-[#a3ff12]" aria-hidden="true" />
+              <span>
+                <span class="block font-semibold text-white group-hover:text-[#c4ff69]">{s.title}</span>
+                <span class="mt-1 block text-sm leading-6 text-slate-400">{s.desc}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Closing call to action -->
+  <section class="site-background site-background--accent border-t border-white/10 py-20 sm:py-28" aria-labelledby="cta-heading">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="sp-cta relative overflow-hidden rounded-[1.75rem] border border-white/12 px-6 py-14 text-center sm:px-14">
+        <h2 id="cta-heading" class="mx-auto max-w-2xl text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-white sm:text-5xl">
+          {cta.heading}
+        </h2>
+        <p class="mx-auto mt-5 max-w-xl text-base leading-7 text-slate-300">{cta.text}</p>
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <a
+            href="/contact/"
+            class="inline-flex items-center gap-3 rounded-xl bg-[#a3ff12] px-7 py-4 text-sm font-bold text-[#071225] shadow-[0_10px_35px_rgba(163,255,18,.24)] transition duration-300 hover:-translate-y-1"
+          >
+            {cta.button}
+          </a>
+          <a href={`mailto:${site.email}`} class="text-sm font-semibold text-slate-200 underline decoration-white/30 underline-offset-4 hover:decoration-[#a3ff12]">
+            Or email {site.email}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sp-glass {
+    border: 1px solid #ffffff1a;
+    background: linear-gradient(135deg, #ffffff0c, #ffffff03);
+    box-shadow: inset 0 1px 0 #ffffff0d;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .sp-faq {
+    background:
+      radial-gradient(ellipse at 10% 0%, #22d3ee14, transparent 45%),
+      radial-gradient(ellipse at 90% 100%, #7236da30, transparent 50%),
+      #071225;
+  }
+
+  .sp-faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sp-cta {
+    background:
+      radial-gradient(ellipse at 50% 120%, #a3ff1226, transparent 60%),
+      radial-gradient(ellipse at 0% 0%, #22d3ee1c, transparent 45%),
+      linear-gradient(135deg, #ffffff0d, #ffffff03);
+  }
+
+  .sp-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+  }
+  .sp-dot--done {
+    background: #a3ff12;
+    box-shadow: 0 0 10px #a3ff1299;
+  }
+  .sp-dot--live {
+    background: #a5f3fc;
+    box-shadow: 0 0 10px #a5f3fc99;
+    animation: sp-pulse 2.4s ease-in-out infinite;
+  }
+  .sp-dot--next {
+    border: 1px solid #94a3b8;
+  }
+
+  /* One orchestrated moment: console rows settle in on load. */
+  .sp-row {
+    animation: sp-in 0.5s ease-out both;
+  }
+  .sp-row:nth-child(2) { animation-delay: 0.08s; }
+  .sp-row:nth-child(3) { animation-delay: 0.16s; }
+  .sp-row:nth-child(4) { animation-delay: 0.24s; }
+  .sp-row:nth-child(5) { animation-delay: 0.32s; }
+
+  @keyframes sp-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes sp-pulse {
+    50% { opacity: 0.45; }
+  }
+
+  .sp-note :global(a) {
+    color: #e2e8f0;
+    text-decoration: underline;
+    text-decoration-color: #a3ff12;
+    text-underline-offset: 4px;
+  }
+  .sp-note :global(a:hover) {
+    color: #c4ff69;
+  }
+
+  /* Small screens: each comparison row becomes a labelled card, so the
+     IT Support Bee column never scrolls out of view. */
+  @media (max-width: 639px) {
+    .sp-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .sp-table,
+    .sp-table tbody,
+    .sp-table tr,
+    .sp-table th,
+    .sp-table td {
+      display: block;
+      width: 100%;
+    }
+    .sp-table th[scope="row"] {
+      padding: 1.25rem 1.25rem 0.5rem;
+    }
+    .sp-table td {
+      padding: 0.6rem 1.25rem;
+    }
+    .sp-table td:last-child {
+      margin-bottom: 0;
+      padding-bottom: 1.1rem;
+    }
+    .sp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+    .sp-table td:last-child::before {
+      color: #c4ff69;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .sp-glass, .sp-cta { border-color: CanvasText; }
+    .sp-dot--done, .sp-dot--live { background: CanvasText; }
+  }
+</style>
