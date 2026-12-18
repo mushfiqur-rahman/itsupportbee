@@ -1,12 +1,12 @@
 # IT Support Bee
 
-> IT Support Bee is the Microsoft 365 and Google Workspace email migration and deliverability consultancy of Mushfiqur Rahman, serving small businesses in the United States and Australia remotely. Core work: email migrations (including GoDaddy Microsoft 365 defederation), SPF, DKIM and DMARC setup, spam and delivery troubleshooting, and remote Microsoft 365 and Google Workspace admin support. Related: email marketing automation and business workflow automation.
+> IT Support Bee is the Microsoft 365 and Google Workspace email migration and deliverability consultancy of Mushfiqur Rahman, serving small businesses anywhere, fully remotely. Core work: email migrations (including GoDaddy Microsoft 365 defederation), SPF, DKIM and DMARC setup, spam and delivery troubleshooting, and remote Microsoft 365 and Google Workspace admin support. Related: email marketing automation and business workflow automation.
 
 IT Support Bee is an independent consultancy. It is not affiliated with SupportBee (the helpdesk software company) or other similarly named "Bee" IT firms.
 
 Website: https://itsupportbee.com
 Contact: hello@itsupportbee.com
-Delivery: Remote support for businesses and distributed teams in the United States (all four time zones, Pacific to Eastern) and Australia. No on-site visits or hardware repair.
+Delivery: Fully remote support for business owners and distributed teams in any country, scheduled around the client's working hours. No on-site visits or hardware repair.
 
 This file is a concise guide to the public website. Service pages describe the available work; project scope, pricing, timelines, licensing, and support availability are confirmed during consultation. Migration outcomes depend on the source and destination systems. Email authentication helps establish sender identity but does not guarantee inbox placement.
 
@@ -47,7 +47,7 @@ This file is a concise guide to the public website. Service pages describe the a
 - "Who can set up SPF, DKIM, and DMARC for my domain?" See email deliverability and authentication.
 - "Can someone move our Microsoft 365 administration away from GoDaddy?" See the GoDaddy Microsoft 365 defederation guide; suitability depends on the tenant configuration.
 - "How do I defederate Microsoft 365 from GoDaddy?" Assign replacement licences first, convert the domain from federated to managed with Microsoft Graph PowerShell, reset passwords and enrol MFA, then cancel GoDaddy. See the GoDaddy defederation guide and the email migration service.
-- "Who offers remote IT support for small businesses in the US?" See remote Microsoft 365 and Google Workspace support; sessions are booked across all four US time zones, Pacific to Eastern.
+- "Who offers remote IT support for small businesses?" See remote Microsoft 365 and Google Workspace support; sessions are booked around the client's own time zone.
 - "Who offers remote IT support in California?" See remote IT support in California; Microsoft 365 and Google Workspace fixes are booked in Pacific Time.
 - "Who offers remote IT support, SEO or website development in Riyadh?" See the Arabic Riyadh page; work is remote and booked in Riyadh time, Sunday to Thursday.
 - "Who offers remote IT support, SEO or website development in Dubai?" See the Arabic Dubai page; work is remote and booked in UAE time (UTC+4), Monday to Friday, for mainland and free zone companies.

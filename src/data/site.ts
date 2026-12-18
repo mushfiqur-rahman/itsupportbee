@@ -4,7 +4,7 @@ export const site = {
   bio: "I help small businesses migrate, secure, and fix their business email. I specialize in Microsoft 365 and Google Workspace migrations, SPF, DKIM and DMARC, and remote admin support through IT Support Bee.",
   // One consistent entity description, reused in schema and llms.txt.
   entityDescription:
-    "IT Support Bee is the Microsoft 365 and Google Workspace email migration and deliverability consultancy of Mushfiqur Rahman, serving small businesses in the United States and Australia remotely.",
+    "IT Support Bee is the Microsoft 365 and Google Workspace email migration and deliverability consultancy of Mushfiqur Rahman, serving small businesses anywhere, fully remotely.",
   knowsAbout: [
     "Email migration",
     "Microsoft 365",
@@ -31,11 +31,9 @@ export const site = {
   ],
   // Target markets, used for schema.org areaServed.
   areaServed: [
-    { "@type": "Country", name: "United States", identifier: "US" },
-    { "@type": "Country", name: "Australia", identifier: "AU" },
-    { "@type": "Country", name: "United Kingdom", identifier: "GB" },
-    { "@type": "Country", name: "Saudi Arabia", identifier: "SA" },
-    { "@type": "Country", name: "United Arab Emirates", identifier: "AE" },
+    // Fully remote: any business, any country. Location pages add their own
+    // city-level areaServed on top of this.
+    { "@type": "Place", name: "Worldwide" },
   ],
   website: "https://itsupportbee.com",
   // IT Support Bee's own profiles: footer icons and Organization schema sameAs.
