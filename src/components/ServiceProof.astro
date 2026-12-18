@@ -35,21 +35,21 @@ const reviewedLabel = new Date(reviewed).toLocaleDateString("en-US", {
   class="py-20 site-background border-t border-white/10"
   aria-labelledby="proof-title"
 >
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col sm:flex-row sm:items-center gap-5 p-6 rounded-2xl border border-white/10 bg-white/5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-center gap-5 p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md">
       <img
         src="/mushfiqur.jpg"
         alt={site.name}
         width="72"
         height="72"
         loading="lazy"
-        class="w-18 h-18 rounded-full object-cover border-2 border-[#90ee02]"
+        class="w-18 h-18 rounded-full object-cover border-2 border-[#a3ff12]"
       />
       <div>
-        <p class="text-sm uppercase tracking-widest text-[#90ee02] font-bold">
+        <p class="text-sm text-[#c4ff69] font-medium">
           Who does the work
         </p>
-        <p class="text-lg text-white font-bold">
+        <p class="text-lg text-white font-semibold tracking-[-0.02em]">
           <a href="/about/" class="underline underline-offset-4">
             {site.name}
           </a>
@@ -66,13 +66,13 @@ const reviewedLabel = new Date(reviewed).toLocaleDateString("en-US", {
       <>
         <h2
           id="proof-title"
-          class="mt-14 mb-8 text-3xl font-black text-white tracking-tight"
+          class="mt-16 mb-8 text-3xl font-semibold text-white tracking-[-0.04em] sm:text-4xl"
         >
           What clients say about this work
         </h2>
-        <div class="grid gap-6 md:grid-cols-3">
+        <div class="grid items-start gap-5 md:grid-cols-3">
           {reviews.map((r) => (
-            <figure class="flex flex-col p-6 rounded-2xl border border-white/10 bg-white/5">
+            <figure class="flex flex-col p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md">
               <blockquote class="text-slate-200 text-sm leading-relaxed grow">
                 “{r.feedback}”
               </blockquote>
@@ -96,7 +96,7 @@ const reviewedLabel = new Date(reviewed).toLocaleDateString("en-US", {
     {linked.length > 0 && (
       <div class="mt-12">
         <h2
-          class="mb-4 text-2xl font-black text-white tracking-tight"
+          class="mb-4 text-2xl font-semibold text-white tracking-[-0.035em]"
           id={reviews.length ? undefined : "proof-title"}
         >
           Related case studies and guides
@@ -106,7 +106,7 @@ const reviewedLabel = new Date(reviewed).toLocaleDateString("en-US", {
             <li>
               <a
                 href={`/blog/${p!.id}/`}
-                class="text-[#90ee02] font-semibold underline underline-offset-4"
+                class="text-slate-100 font-medium underline decoration-[#a3ff12] underline-offset-4 hover:text-[#c4ff69]"
               >
                 {p!.data.title}
               </a>
@@ -116,7 +116,7 @@ const reviewedLabel = new Date(reviewed).toLocaleDateString("en-US", {
         <p class="mt-5">
           <a
             href="/case-studies/"
-            class="text-sm font-semibold text-white underline underline-offset-4 hover:text-[#90ee02]"
+            class="text-sm font-semibold text-white underline underline-offset-4 hover:text-[#c4ff69]"
           >
             See all client case studies →
           </a>
