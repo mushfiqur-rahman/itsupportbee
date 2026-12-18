@@ -1,0 +1,132 @@
+---
+import ServicePage from "../../components/ServicePage.astro";
+
+const title = "Graphic Design Services for Businesses | IT Support Bee";
+const description =
+  "On-brand graphic design for social posts, ad creatives, flyers, presentations, menus and print, delivered in the exact sizes each channel needs. Remote graphic designer for small businesses.";
+
+const faqs = [
+  {
+    question: "What kind of graphic design work do you do?",
+    answer:
+      "Social media posts and carousels, ad creatives for Google, Meta and TikTok, website banners, flyers, brochures, menus, presentations, business cards, signage and email headers. If it's a business graphic, we can most likely design it.",
+  },
+  {
+    question: "Can I get graphic design on a monthly plan?",
+    answer:
+      "Yes. Many clients use a monthly plan with a set number of designs, which is cheaper and faster than briefing a new freelancer for every job. One-off projects are also fine.",
+  },
+  {
+    question: "How quickly will I get my designs?",
+    answer:
+      "Simple items such as social posts usually come back within two to three working days. Larger pieces like brochures or pitch decks are scheduled when you send the brief. The timeline is agreed before work starts.",
+  },
+  {
+    question: "Do I get the source files?",
+    answer:
+      "Yes. You get print-ready and web-ready exports plus the editable source files, so your team can make small changes later.",
+  },
+];
+
+const page = {
+  crumb: "Graphic design",
+  topic: "graphic design",
+  service: "design" as const,
+  reviewed: "2026-12-18",
+  schema: {
+    name: "Graphic Design",
+    serviceType: "Graphic design for social media, advertising, print and presentations",
+    audience: "Small and growing businesses",
+  },
+  hero: {
+    lines: ["Designs that stop the scroll", "and still look like you."],
+    lead: "People scroll past most business posts in under a second. Clear, on-brand graphics make them stop, read and remember you. We design the posts, ads, flyers and decks your business needs, in every size each channel wants.",
+    cta: "Get a design quote",
+    secondary: { label: "See who it's for", href: "#audience-heading" },
+    ticks: ["Social, ads, print and decks", "On-brand every time", "Editable source files included"],
+  },
+  console: {
+    heading: "This week's design queue",
+    rows: [
+      { label: "Instagram carousel", detail: "7 slides, 1080 × 1350", state: "done" as const },
+      { label: "Meta ad set", detail: "Square, story and feed sizes", state: "done" as const },
+      { label: "Event flyer", detail: "A5 print-ready PDF", state: "live" as const },
+      { label: "Sales deck refresh", detail: "12 slides, your brand template", state: "next" as const },
+    ],
+  },
+  answer: {
+    question: "What does a graphic designer do for a small business?",
+    text: "A graphic designer turns your message into visuals people notice and understand: social posts, ad creatives, flyers, menus, brochures, presentations and signage. For a small business, the value is consistency and speed, getting professional, on-brand designs in the right sizes for each platform without you spending evenings in a design app.",
+    facts: [
+      { term: "Designs", detail: "Social, ads, print, decks, web" },
+      { term: "Turnaround", detail: "Social posts in 2 to 3 working days" },
+      { term: "Plans", detail: "One-off or monthly" },
+      { term: "You get", detail: "Exports plus editable files" },
+      { term: "Delivered", detail: "Remotely, for businesses anywhere" },
+    ],
+  },
+  audience: {
+    heading: "Who needs a graphic designer?",
+    intro: "If design is something you squeeze in late at night, it's already costing you more than a designer would.",
+    items: [
+      { who: "Owners doing it themselves", sign: "You spend hours in Canva, and the result still looks like everyone else's template." },
+      { who: "Businesses posting on social", sign: "Your feed is a mix of styles, and engagement has flattened." },
+      { who: "Businesses running ads", sign: "You test the same tired creative because making new versions takes too long." },
+      { who: "Teams pitching to clients", sign: "Your proposals and decks don't look as good as the work you deliver." },
+    ],
+  },
+  problems: {
+    heading: "Why do-it-yourself design holds a business back",
+    intro: [
+      "Your time is the most expensive thing in the business. Every hour spent nudging text boxes is an hour not spent selling or serving customers.",
+      "And customers notice. Rushed, inconsistent graphics make a good business look average.",
+    ],
+    items: [
+      { title: "It takes far too long", text: "Finding the template, resizing for each platform, fixing the colours. A five-minute job becomes an evening." },
+      { title: "It looks like everyone else", text: "Popular templates are used by thousands of businesses, including your competitors. Nobody remembers a design they've seen a hundred times." },
+      { title: "Ads fatigue and stop working", text: "Ad performance drops when people keep seeing the same creative. Without a steady supply of fresh designs, your cost per enquiry creeps up." },
+    ],
+  },
+  comparison: {
+    heading: "Doing it yourself versus having a designer",
+    columns: ["Area", "Doing it yourself", "With IT Support Bee"],
+    rows: [
+      ["Your time", "Evenings and weekends in design apps", "A short brief, then approve"],
+      ["Consistency", "Different style every week", "Same brand look across every piece"],
+      ["Sizes and formats", "Resized by hand, often cropped", "Every platform size delivered"],
+      ["Ad creative", "Same image until it stops working", "Fresh variations to test regularly"],
+    ],
+  },
+  capabilities: {
+    heading: "How we keep your designs coming",
+    intro: "A designer who already knows your brand, your website and your ad accounts, so briefs stay short.",
+    items: [
+      { icon: "lucide:layout-grid", title: "Social media graphics", text: "Single posts, carousels, stories and highlight covers, designed as a set so your feed looks planned, not random." },
+      { icon: "lucide:megaphone", title: "Ad creatives", text: "Static and animated ads in every size Google, Meta, TikTok and LinkedIn ask for, with variations so your campaigns can test what works." },
+      { icon: "lucide:printer", title: "Print and marketing materials", text: "Flyers, brochures, menus, business cards, banners and signage, delivered as print-ready files with the right bleed and colour settings." },
+      { icon: "lucide:presentation", title: "Presentations and documents", text: "Pitch decks, proposals, reports and templates that make your business look as capable on paper as it is in person." },
+    ],
+  },
+  process: {
+    heading: "How design work runs",
+    steps: [
+      { title: "Free video call", text: "Show us what you use today and what you need. We'll suggest a one-off job or a monthly plan." },
+      { title: "Brief and quote", text: "A short brief per job, a fixed price and an agreed turnaround before we start." },
+      { title: "Design and revise", text: "You get the first version, ask for changes, and approve when it's right." },
+      { title: "Files delivered", text: "Every size and format you need, plus editable source files, in one shared folder." },
+    ],
+  },
+  cta: {
+    heading: "Stop designing at midnight",
+    text: "Send a few examples of what you're making now and where they're used. We'll reply with how we'd improve them and what a monthly plan could look like.",
+    button: "Get a design quote",
+    reassure: ["Free video call to start", "Written quote before any work", "Editable files included"],
+  },
+  byline: {
+    role: "founder of IT Support Bee",
+    note: "You deal with Mushfiqur directly for every brief and approval.",
+  },
+};
+---
+
+<ServicePage title={title} description={description} faqs={faqs} caseStudies={[]} {...page} />

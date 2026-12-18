@@ -1,0 +1,137 @@
+---
+import ServicePage from "../../components/ServicePage.astro";
+
+const title = "Digital Marketing Services for Small Businesses | IT Support Bee";
+const description =
+  "A joined-up digital marketing plan for small businesses: SEO and AI search visibility, content, social media, paid ads and email, with tracking set up first so you can see which channel brings customers.";
+
+const faqs = [
+  {
+    question: "What do digital marketing services include?",
+    answer:
+      "Digital marketing covers the ways customers find and choose you online: search engine optimisation (SEO) and visibility in AI answers, your Google Business Profile, content and blog posts, social media, paid ads and email marketing. We start with a plan that picks the two or three channels most likely to work for your business, rather than doing everything at once.",
+  },
+  {
+    question: "How long does digital marketing take to work?",
+    answer:
+      "Paid ads can bring enquiries within weeks. SEO and content usually take three to six months to build momentum, but keep working after you stop paying for each click. Most plans combine a fast channel with a lasting one.",
+  },
+  {
+    question: "What is GEO or AEO, and do I need it?",
+    answer:
+      "Generative engine optimisation (GEO) and answer engine optimisation (AEO) mean making your business easy for AI assistants such as ChatGPT, Gemini and Google AI Overviews to understand and recommend. It uses clear answers, structured data and consistent business information. More people now ask AI before they search, so it's worth building in from the start.",
+  },
+  {
+    question: "How will I know if marketing is working?",
+    answer:
+      "We set up tracking for calls, form enquiries, bookings and sales before any campaign starts, and report each month on what each channel brought in. You see enquiries and cost, not just traffic and likes.",
+  },
+  {
+    question: "Do I have to sign a long contract?",
+    answer:
+      "No long lock-in is required. We agree a scope and a monthly fee in writing, and recommend giving SEO at least a few months because it takes time to build.",
+  },
+];
+
+const page = {
+  crumb: "Digital marketing",
+  topic: "digital marketing",
+  service: "digital" as const,
+  reviewed: "2026-12-18",
+  schema: {
+    name: "Digital Marketing",
+    serviceType: "Digital marketing strategy, SEO, AI search visibility, content and paid media",
+    audience: "Small and growing businesses",
+  },
+  hero: {
+    lines: ["Marketing you can measure,", "not marketing you hope works."],
+    lead: "Most small businesses try a bit of everything, see a bit of nothing, and can't tell which part brought a customer. We build one joined-up plan across search, AI answers, social, ads and email, track every enquiry, and put your money where the results are.",
+    cta: "Get my marketing plan",
+    secondary: { label: "See who it's for", href: "#audience-heading" },
+    ticks: ["SEO, GEO and AEO", "Ads, social and email", "Enquiries tracked from day one"],
+  },
+  console: {
+    heading: "This month's marketing plan",
+    rows: [
+      { label: "Tracking in place", detail: "Calls, forms and bookings counted", state: "done" as const },
+      { label: "Google Business Profile", detail: "Services, photos and reviews updated", state: "done" as const },
+      { label: "Two answer-led articles", detail: "Questions buyers ask AI and Google", state: "live" as const },
+      { label: "Ads and email follow-up", detail: "Retarget visitors, nurture leads", state: "next" as const },
+    ],
+  },
+  answer: {
+    question: "What is digital marketing for a small business?",
+    text: "Digital marketing for a small business is the planned use of online channels, including search engines, AI assistants, Google Business Profile, social media, paid ads and email, to bring in customers. Good digital marketing starts with who your buyers are and how they search, measures enquiries rather than likes, and puts the budget into the few channels that produce customers.",
+    facts: [
+      { term: "Channels", detail: "SEO, AI search, social, ads, email" },
+      { term: "Measured by", detail: "Tracked enquiries and sales" },
+      { term: "Reporting", detail: "Monthly, in plain language" },
+      { term: "Contract", detail: "Monthly scope, no long lock-in" },
+      { term: "Delivered", detail: "Remotely, for businesses anywhere" },
+    ],
+  },
+  audience: {
+    heading: "Who needs digital marketing?",
+    intro: "If growth depends on luck, referrals or your own spare evenings, it's time for a plan.",
+    items: [
+      { who: "Businesses that rely on referrals", sign: "Some months are full, others are empty, and you can't control which." },
+      { who: "Owners doing marketing themselves", sign: "You post, boost and write when you can, and have no idea what's working." },
+      { who: "Businesses paying an agency", sign: "You get reports full of impressions and clicks, but the phone isn't ringing more." },
+      { who: "Businesses that want to be found by AI", sign: "You ask ChatGPT or Google for a business like yours, and your competitors appear instead." },
+    ],
+  },
+  problems: {
+    heading: "Why scattered marketing doesn't bring customers",
+    intro: [
+      "Marketing fails quietly. A bit of social here, an ad there, a blog post when there's time. None of it builds on the rest, and none of it is measured.",
+      "Meanwhile, competitors who show up consistently in search, AI answers and social feeds take the customers who were ready to buy.",
+    ],
+    items: [
+      { title: "Too many channels, no plan", text: "Trying everything at once spreads time and money too thin. Nothing gets enough attention to start working." },
+      { title: "Nothing is tracked", text: "Without tracking, you can't tell which channel brought a customer, so every budget decision is a guess." },
+      { title: "Invisible in search and AI answers", text: "If your business details, website content and reviews don't clearly answer customer questions, Google and AI assistants recommend someone else." },
+    ],
+  },
+  comparison: {
+    heading: "Random marketing versus a joined-up plan",
+    columns: ["Area", "Doing a bit of everything", "With IT Support Bee"],
+    rows: [
+      ["Strategy", "Whatever there's time for this week", "Two or three channels chosen for your buyers"],
+      ["Measurement", "Likes, followers, traffic", "Enquiries, bookings and cost per customer"],
+      ["Search and AI", "Site and listings never optimised", "SEO, GEO and AEO built in"],
+      ["Follow-up", "Leads forgotten after first contact", "Email and automation follow up for you"],
+    ],
+  },
+  capabilities: {
+    heading: "How we grow your business online",
+    intro: "One plan across every channel, run by a team that can also fix the website, email and automations behind it.",
+    items: [
+      { icon: "lucide:search-check", title: "SEO, GEO and AEO", text: "Technical fixes, Google Business Profile, local listings and content that directly answers customer questions, so you appear in search results and in AI answers from ChatGPT, Gemini and Google." },
+      { icon: "lucide:target", title: "Paid ads that are tracked", text: "Google, Meta, TikTok and LinkedIn campaigns built around conversion tracking, so the budget follows real enquiries, not clicks." },
+      { icon: "lucide:messages-square", title: "Social media and content", text: "A content calendar, designed posts and short videos that build trust and keep you in front of people until they're ready to buy." },
+      { icon: "lucide:mail", title: "Email and follow-up", text: "Welcome emails, nurture sequences and automations that follow up every lead, built on email that's properly authenticated so it reaches the inbox." },
+    ],
+  },
+  process: {
+    heading: "How digital marketing starts",
+    steps: [
+      { title: "Free marketing review", text: "We look at your website, listings, social and ads, and tell you the quickest wins, whether or not you hire us." },
+      { title: "Plan and monthly fee", text: "A written plan with the channels, goals, budget and a fixed monthly fee." },
+      { title: "Tracking and foundations", text: "Tracking, Google Business Profile, website fixes and the first content go in first." },
+      { title: "Run, measure, adjust", text: "Campaigns run, results are reviewed every month, and budget moves to what works." },
+    ],
+  },
+  cta: {
+    heading: "Ready to know what your marketing brings in?",
+    text: "Send your website and tell us where customers come from today. We'll reply with the first three things we'd change and why.",
+    button: "Get my marketing plan",
+    reassure: ["Free marketing review", "Fixed monthly fee, agreed upfront", "No long lock-in"],
+  },
+  byline: {
+    role: "founder of IT Support Bee",
+    note: "You deal with Mushfiqur directly for plans, budgets and reports.",
+  },
+};
+---
+
+<ServicePage title={title} description={description} faqs={faqs} caseStudies={[]} {...page} />

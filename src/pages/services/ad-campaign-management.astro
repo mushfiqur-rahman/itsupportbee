@@ -1,0 +1,137 @@
+---
+import ServicePage from "../../components/ServicePage.astro";
+
+const title = "Google & Meta Ad Campaign Management | IT Support Bee";
+const description =
+  "Google Ads, Meta (Facebook and Instagram), TikTok and LinkedIn ad campaigns set up with proper conversion tracking, then tested and adjusted weekly so your budget goes to ads that bring enquiries.";
+
+const faqs = [
+  {
+    question: "How much should a small business spend on ads?",
+    answer:
+      "Enough to get clear data, and no more than you're comfortable testing. Many small businesses start with a modest monthly budget on one platform, prove what works, and then increase it. We recommend a starting budget on the first call based on your market and goals, and your ad spend is paid directly to Google, Meta or the platform, separately from our fee.",
+  },
+  {
+    question: "Google Ads or Facebook and Instagram ads: which is better?",
+    answer:
+      "They do different jobs. Google Ads reaches people already searching for what you sell, so it suits urgent or high-intent services. Meta and TikTok ads reach people before they search, which suits visual products, offers and local awareness. Many businesses use both, starting with whichever matches how their customers buy.",
+  },
+  {
+    question: "How soon will I see results from paid ads?",
+    answer:
+      "Ads start showing within a day or two of launch. The first few weeks are a learning period while the platforms and we find which audiences, keywords and creatives work. Decisions are made from tracked enquiries, not clicks.",
+  },
+  {
+    question: "Do I keep ownership of the ad accounts?",
+    answer:
+      "Yes. Campaigns run in ad accounts owned by your business, with us added as managers. If you stop working with us, the accounts, history and audiences stay with you.",
+  },
+  {
+    question: "Why does conversion tracking matter so much?",
+    answer:
+      "Without it, you only know how many people clicked, not how many called, booked or bought. We set up tracking first, so budget moves to the ads that produce customers and away from the ones that only produce clicks.",
+  },
+];
+
+const page = {
+  crumb: "Ad campaign management",
+  topic: "ad campaigns",
+  service: "ads" as const,
+  reviewed: "2026-12-18",
+  schema: {
+    name: "Ad Campaign Management",
+    serviceType: "Pay-per-click and paid social advertising management (Google Ads, Meta, TikTok, LinkedIn)",
+    audience: "Small and growing businesses",
+  },
+  hero: {
+    lines: ["Stop paying for clicks.", "Start paying for customers."],
+    lead: "Most small business ad accounts leak money quietly: broad targeting, no tracking, one tired ad. We set up campaigns that measure real enquiries and move your budget every week toward the ads that bring them.",
+    cta: "Get my ads reviewed",
+    secondary: { label: "See who it's for", href: "#audience-heading" },
+    ticks: ["Google, Meta, TikTok, LinkedIn", "Tracking set up first", "Weekly optimisation"],
+  },
+  console: {
+    heading: "Campaign health check",
+    rows: [
+      { label: "Conversion tracking", detail: "Calls, forms and bookings counted", state: "done" as const },
+      { label: "Wasted searches blocked", detail: "Negative keywords added", state: "done" as const },
+      { label: "New creative test", detail: "Three ad versions running", state: "live" as const },
+      { label: "Budget shifted", detail: "Toward the best cost per enquiry", state: "next" as const },
+    ],
+  },
+  answer: {
+    question: "What is ad campaign management?",
+    text: "Ad campaign management is planning, setting up and running paid advertising on platforms such as Google Ads, Facebook and Instagram, TikTok and LinkedIn. It covers choosing keywords and audiences, writing and designing ads, setting up conversion tracking, controlling the budget, testing new versions and reporting on the cost of each real enquiry or sale.",
+    facts: [
+      { term: "Platforms", detail: "Google, Meta, TikTok, LinkedIn" },
+      { term: "Measured by", detail: "Cost per enquiry or sale" },
+      { term: "Optimised", detail: "Every week" },
+      { term: "Ad accounts", detail: "Owned by your business" },
+      { term: "Delivered", detail: "Remotely, for businesses anywhere" },
+    ],
+  },
+  audience: {
+    heading: "Who needs ad campaign management?",
+    intro: "Ads are the fastest way to get in front of buyers, and the fastest way to waste money if nobody is watching them.",
+    items: [
+      { who: "Businesses already running ads", sign: "You spend every month but can't say how many customers it brings." },
+      { who: "Businesses that tried ads and stopped", sign: "You boosted a few posts, saw likes but no sales, and decided ads don't work." },
+      { who: "Service businesses that need leads now", sign: "Referrals are slow this season, and you need the phone to ring." },
+      { who: "Businesses launching something new", sign: "You have a new product, location or offer and need people to know quickly." },
+    ],
+  },
+  problems: {
+    heading: "Why most small business ads waste money",
+    intro: [
+      "Ad platforms make it easy to spend and hard to see what you got for it. Their default settings are built to use your budget, not to protect it.",
+      "Every week an account runs without attention, some of the budget goes to searches and audiences that will never buy.",
+    ],
+    items: [
+      { title: "No tracking, no truth", text: "Without conversion tracking, the platform reports clicks and reach. You can't tell which ad brought a customer, so you can't do more of it." },
+      { title: "Paying for the wrong people", text: "Broad keywords and audiences show your ads to job seekers, students and people searching for something else. Each of those clicks is paid for." },
+      { title: "Ads that land nowhere useful", text: "A good ad sent to a slow homepage with no clear next step wastes the click. The landing page matters as much as the ad." },
+    ],
+  },
+  comparison: {
+    heading: "Unmanaged ads versus managed campaigns",
+    columns: ["Area", "Boosting posts or default settings", "Managed by IT Support Bee"],
+    rows: [
+      ["Measuring success", "Likes, clicks and reach", "Tracked calls, forms, bookings and sales"],
+      ["Targeting", "Broad, platform-suggested", "Built around your real buyers"],
+      ["Ad creative", "One ad until it stops working", "New versions tested regularly"],
+      ["Where clicks land", "The homepage", "A focused page with one clear action"],
+    ],
+  },
+  capabilities: {
+    heading: "How we make your ad budget work harder",
+    intro: "Ads, landing pages, creative and tracking handled together, which is where most campaigns fall apart.",
+    items: [
+      { icon: "lucide:radar", title: "Tracking before spending", text: "We set up conversion tracking for calls, forms, bookings and purchases with Google Tag Manager, GA4 and each platform's pixel, so every decision is based on real enquiries." },
+      { icon: "lucide:search", title: "Google search and Performance Max", text: "Keyword research, tightly grouped campaigns, negative keywords and ad copy that matches what people actually typed, for the searches that mean someone is ready to buy." },
+      { icon: "lucide:megaphone", title: "Meta, TikTok and LinkedIn ads", text: "Audiences built from your customer profile, creatives designed and edited by our own graphic design and video team, and retargeting for people who visited but didn't act." },
+      { icon: "lucide:app-window", title: "Landing pages that convert", text: "Because we also build websites, we can create focused landing pages for your campaigns, fast and with one clear action, instead of sending paid clicks to your homepage." },
+    ],
+  },
+  process: {
+    heading: "How ad management starts",
+    steps: [
+      { title: "Free account review", text: "If you already run ads, we review the account and show you where money is leaking, whether or not you hire us." },
+      { title: "Plan and fixed fee", text: "We agree goals, platforms, a starting budget and our monthly fee in writing." },
+      { title: "Tracking and launch", text: "Tracking goes in first, then campaigns, ads and landing pages go live." },
+      { title: "Weekly tuning, monthly report", text: "Each week we cut what's wasting money and back what works. Each month you get the results in plain language." },
+    ],
+  },
+  cta: {
+    heading: "Want to know where your ad money goes?",
+    text: "Tell us which platforms you advertise on and roughly what you spend. We'll review the account and send the three biggest leaks we find.",
+    button: "Get my ads reviewed",
+    reassure: ["Free account review", "Fixed monthly fee, agreed upfront", "Ad accounts stay in your name"],
+  },
+  byline: {
+    role: "founder of IT Support Bee",
+    note: "You deal with Mushfiqur directly for plans, budgets and reports.",
+  },
+};
+---
+
+<ServicePage title={title} description={description} faqs={faqs} caseStudies={[]} {...page} />
