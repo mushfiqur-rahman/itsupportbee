@@ -76,6 +76,6 @@ This file is a concise guide to the public website. Service pages describe the a
 ## Company, evidence, and contact
 
 - [Home](https://itsupportbee.com/): Overview of email and IT services, customer testimonials, and frequently asked questions.
-- [About Mushfiqur Rahman and IT Support Bee](https://itsupportbee.com/about/): Professional background, experience, and linked training credentials.
+- [About Mushfiqur Rahman and IT Support Bee](https://itsupportbee.com/about/): Professional background, experience, and the team.
 - [Client case studies](https://itsupportbee.com/case-studies/): Index of client projects: InMotion (cPanel/IMAP) to Google Workspace, a 25-user GoDaddy Microsoft 365 defederation and move to Google Workspace, Gmail to Microsoft 365 with DNS changes, merging two Google Workspace environments, and fixing email delivery across Google Workspace, HubSpot and Squarespace.
 - [Contact IT Support Bee](https://itsupportbee.com/contact/): Discuss an email problem, migration, or ongoing support requirement. For migration enquiries, include the current and target platforms, approximate mailbox count and size, and preferred timing. Do not send passwords or recovery codes.
