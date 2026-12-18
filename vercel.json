@@ -1,0 +1,130 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/migrate-from-godaddy-to-office-365{/}?",
+      "destination": "/blog/godaddy-microsoft-365-defederation/",
+      "permanent": true
+    },
+    {
+      "source": "/godaddy-defederation-seamlessly{/}?",
+      "destination": "/blog/godaddy-microsoft-365-defederation/",
+      "permanent": true
+    },
+    {
+      "source": "/godaddy-to-microsoft-365-migration{/}?",
+      "destination": "/blog/godaddy-microsoft-365-defederation/",
+      "permanent": true
+    },
+    {
+      "source": "/godaddy-to-microsoft-365-migration-us{/}?",
+      "destination": "/blog/godaddy-microsoft-365-defederation/",
+      "permanent": true
+    },
+    {
+      "source": "/category/godaddy{/}?",
+      "destination": "/blog/godaddy-microsoft-365-defederation/",
+      "permanent": true
+    },
+    {
+      "source": "/services-2{/}?",
+      "destination": "/services/remote-it-support/",
+      "permanent": true
+    },
+    {
+      "source": "/services{/}?",
+      "destination": "/services/remote-it-support/",
+      "permanent": true
+    },
+    {
+      "source": "/fix-html-email-signature{/}?",
+      "destination": "/blog/fix-html-email-signature-outlook-gmail/",
+      "permanent": true
+    },
+    {
+      "source": "/fix-html-email-signature-issues{/}?",
+      "destination": "/blog/fix-html-email-signature-outlook-gmail/",
+      "permanent": true
+    },
+    {
+      "source": "/google-workspace-migration-case-study{/}?",
+      "destination": "/blog/restructure-and-setup-google-workspace/",
+      "permanent": true
+    },
+    {
+      "source": "/dream-host-to-google-workspace-email-migration{/}?",
+      "destination": "/services/email-migration/",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/case-study-dns-porkbun-hostinger-google-workspace-migration{/}?",
+      "destination": "/blog/dns-porkbun-hostinger-google-workspace-migration/",
+      "permanent": true
+    },
+    {
+      "source": "/porfolio{/}?",
+      "destination": "/case-studies/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio{/}?",
+      "destination": "/case-studies/",
+      "permanent": true
+    },
+    {
+      "source": "/all-project{/}?",
+      "destination": "/case-studies/",
+      "permanent": true
+    },
+    {
+      "source": "/the-importance-of-encryption-in-safeguarding-your-data-online{/}?",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/transforming-business-through-generative-ai-in-design-content-and-strategy{/}?",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/terms-conditions{/}?",
+      "destination": "/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/feed{/}?",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/category/:path*",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/all-project/:path*",
+      "destination": "/case-studies/",
+      "permanent": true
+    },
+    {
+      "source": "/wp-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap_index.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/post-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/page-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    }
+  ]
+}
