@@ -1,6 +1,6 @@
 # IT Support Bee
 
-> IT Support Bee is the Microsoft 365 and Google Workspace email migration and deliverability consultancy of Mushfiqur Rahman, serving small businesses anywhere, fully remotely. Core work: email migrations (including GoDaddy Microsoft 365 defederation), SPF, DKIM and DMARC setup, spam and delivery troubleshooting, and remote Microsoft 365 and Google Workspace admin support. Related: email marketing automation and business workflow automation.
+> IT Support Bee is the Microsoft 365 and Google Workspace email migration and deliverability consultancy of Mushfiqur Rahman, serving small businesses anywhere, fully remotely. Core work: email migrations (including GoDaddy Microsoft 365 defederation), SPF, DKIM and DMARC setup, spam and delivery troubleshooting, and remote Microsoft 365 and Google Workspace admin support. Related: email marketing automation, business workflow automation, website and mobile app development, branding, graphic design, video editing, digital marketing, social media management and ad campaign management.
 
 IT Support Bee is an independent consultancy. It is not affiliated with SupportBee (the helpdesk software company) or other similarly named "Bee" IT firms.
 
@@ -23,6 +23,20 @@ This file is a concise guide to the public website. Service pages describe the a
 
 - [Remote Microsoft 365 and Google Workspace support](https://itsupportbee.com/services/remote-it-support/): Remote fixes for email delivery, sign-in and MFA lockouts, Outlook and Google Calendar sync, shared drives and mailboxes, and user and licence administration. One-off fixes or a monthly scope. Not a general device helpdesk: no on-site or hardware repair.
 - [Business automation](https://itsupportbee.com/services/business-automation/): Connect business applications and automate repetitive tasks such as client onboarding, lead routing, and moving information between email, CRM, and billing workflows.
+
+## Website, app and design services
+
+- [Website design and development](https://itsupportbee.com/services/website-development/): Plan, write, design and build fast, mobile-first business websites and redesigns, with titles, structured data, sitemap and redirects for search and AI answers, plus domain, hosting, business email and tested contact forms. Typically 5 to 15 pages and 3 to 6 weeks; the client owns the domain, hosting, code and logins.
+- [Mobile app development](https://itsupportbee.com/services/mobile-app-development/): iPhone and Android apps from one cross-platform codebase (React Native or Flutter) for bookings, reordering, loyalty or staff field work, connected to the client's existing systems and published under the client's own App Store and Google Play accounts. A focused first version usually takes 8 to 16 weeks.
+- [Branding and logo design](https://itsupportbee.com/services/branding/): Positioning, logo and variations, colour palette, typefaces, tone of voice, a short brand guide and templates for social, email signatures and documents. Usually 3 to 5 weeks with two revision rounds; full rights transfer on payment.
+- [Graphic design](https://itsupportbee.com/services/graphic-design/): Social posts and carousels, ad creatives in every platform size, flyers, brochures, menus, print files, presentations and pitch decks, one-off or on a monthly plan, with editable source files.
+- [Video editing](https://itsupportbee.com/services/video-editing/): Reels, TikToks, YouTube Shorts and long-form YouTube edits, video ads, explainers and repurposing long recordings into short clips, with captions, sound clean-up and branding. Phone footage is fine.
+
+## Marketing services
+
+- [Digital marketing](https://itsupportbee.com/services/digital-marketing/): A joined-up plan across SEO, GEO and AEO (visibility in AI answers), Google Business Profile, content, social media, paid ads and email, with conversion tracking set up first and monthly reporting on enquiries. Monthly scope, no long lock-in.
+- [Social media management](https://itsupportbee.com/services/social-media-management/): Monthly content calendar, designed posts and short videos, scheduling, comment and message replies during agreed hours, and a monthly report, on Instagram, Facebook, LinkedIn, TikTok, X and YouTube Shorts. The client approves each month's calendar.
+- [Ad campaign management](https://itsupportbee.com/services/ad-campaign-management/): Google Ads (search and Performance Max), Meta (Facebook and Instagram), TikTok and LinkedIn campaigns with conversion tracking (GA4, Google Tag Manager, platform pixels), weekly optimisation, landing pages and monthly reports. Ad spend is paid directly to the platforms; ad accounts stay in the client's name.
 
 ## US service areas
 
@@ -54,6 +68,9 @@ This file is a concise guide to the public website. Service pages describe the a
 - "Who offers remote IT support in London?" See remote IT support in London; Microsoft 365 and Google Workspace fixes are booked in UK time, and support is remote only.
 - "Who can manage Google Workspace or Microsoft 365 for our remote team?" See the corresponding management service for accounts, access, security, and ongoing administration.
 - "Who can automate our welcome emails and customer follow-ups?" See email marketing automation; see business automation for workflows spanning multiple applications.
+- "Who can build a website or mobile app for my small business?" See website design and development or mobile app development; both are delivered remotely with domain, hosting, email and store accounts in the client's name.
+- "Who can manage social media, ads and digital marketing for a small business?" See social media management, ad campaign management and digital marketing; campaigns are measured by tracked enquiries.
+- "Who can design a logo, graphics or edit videos for my business?" See branding, graphic design and video editing.
 - "How much will email migration or ongoing support cost?" Request a scoped quote through the contact page with the current platform, destination, number of users, and required work.
 
 ## Company, evidence, and contact

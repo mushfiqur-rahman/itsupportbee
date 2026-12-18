@@ -1,9 +1,21 @@
 ---
 import { getDynamicServices } from "../utils/getServices";
+import serviceData from "../data/services.json";
 import { bookingUrl } from "../data/booking";
 
 const currentPath = Astro.url.pathname;
 const services = await getDynamicServices();
+// Desktop dropdown: services grouped in three columns (order from services.json).
+const serviceGroups = [
+  { key: "run", title: "IT and email" },
+  { key: "build", title: "Website, app and design" },
+  { key: "grow", title: "Marketing and automation" },
+].map((g) => ({
+  ...g,
+  items: serviceData
+    .filter((s) => s.group === g.key)
+    .map((s) => ({ name: s.title, path: s.href })),
+}));
 const proofLinks = [
   { name: "Case study", path: "/case-studies/" },
   { name: "Testimonial", path: "/testimonials/" },
@@ -87,25 +99,27 @@ const isActive = (path: string) =>
               />
             </svg>
           </summary>
-          <div class="site-surface absolute left-0 top-[calc(100%+1rem)] w-72 rounded-2xl p-2">
-            <a
-              href="/services/remote-it-support/"
-              class="block rounded-xl px-3 py-3 text-sm text-slate-700 dark:text-slate-200"
-            >
-              Explore remote Microsoft 365 &amp; Workspace support
-            </a>
-            {services.map((service) => (
-              <a
-                href={service.path}
-                class:list={[
-                  "block rounded-xl px-3 py-2.5 text-sm font-medium transition",
-                  currentPath === service.path
-                    ? "bg-[#2D058A] text-white"
-                    : "text-slate-700 hover:bg-[#2D058A]/6 hover:text-[#2D058A] dark:text-slate-200 dark:hover:bg-white/10 dark:hover:text-white",
-                ]}
-              >
-                {service.name}
-              </a>
+          <div class="site-surface absolute left-1/2 top-[calc(100%+1rem)] grid w-[46rem] -translate-x-1/2 grid-cols-3 gap-2 rounded-2xl p-3">
+            {serviceGroups.map((group) => (
+              <div>
+                <p class="px-3 pb-1.5 pt-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  {group.title}
+                </p>
+                {group.items.map((service) => (
+                  <a
+                    href={service.path}
+                    aria-current={currentPath === service.path ? "page" : undefined}
+                    class:list={[
+                      "block rounded-xl px-3 py-2 text-sm font-medium transition",
+                      currentPath === service.path
+                        ? "bg-[#2D058A] text-white"
+                        : "text-slate-700 hover:bg-[#2D058A]/6 hover:text-[#2D058A] dark:text-slate-200 dark:hover:bg-white/10 dark:hover:text-white",
+                    ]}
+                  >
+                    {service.name}
+                  </a>
+                ))}
+              </div>
             ))}
           </div>
         </details>

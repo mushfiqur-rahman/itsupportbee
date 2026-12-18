@@ -10,6 +10,7 @@
 import { Icon } from "astro-icon/components";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ServiceProof from "./ServiceProof.astro";
+import RelatedServices from "./RelatedServices.astro";
 import services from "../data/services.json";
 import { site } from "../data/site";
 import type { ServiceKey } from "../data/testimonials";
@@ -54,6 +55,12 @@ interface Props {
     text: string;
     facts: { term: string; detail: string }[];
   };
+  /** Who the service is for: the business, and the sign it's time. */
+  audience?: {
+    heading: string;
+    intro?: string;
+    items: { who: string; sign: string }[];
+  };
   problems: {
     heading: string;
     intro: string[];
@@ -69,8 +76,20 @@ interface Props {
     intro?: string;
     items: { icon: string; title: string; text: string }[];
   };
+  /** How an engagement runs, in order. Step 1 should be the small, free one. */
+  process?: {
+    heading: string;
+    steps: { title: string; text: string }[];
+  };
   faqs: Faq[];
-  cta: { heading: string; text: string; button: string };
+  cta: {
+    heading: string;
+    text: string;
+    button: string;
+    /** Short risk-reducers shown under the buttons. */
+    reassure?: string[];
+  };
+  byline?: { role: string; note: string };
 }
 
 const {
@@ -88,15 +107,17 @@ const {
   problems,
   comparison,
   capabilities,
+  audience,
+  process,
   faqs,
   cta,
+  byline,
 } = Astro.props;
 
 const origin = "https://itsupportbee.com";
 const currentUrl = new URL(Astro.url.pathname, Astro.site || origin).href;
 const path = Astro.url.pathname;
 const current = services.find((s) => s.href === path);
-const related = services.filter((s) => s.href !== path);
 
 // Long two-line headlines step down a size so they stay within four lines.
 const longHeadline = hero.lines.join(" ").length > 46;
@@ -306,6 +327,35 @@ const jsonLd = {
     </div>
   </section>
 
+  {audience && (
+    <section class="site-background border-t border-white/10 py-20 sm:py-28" aria-labelledby="audience-heading">
+      <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div class="lg:col-span-5">
+          <h2 id="audience-heading" class="text-3xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-5xl">
+            {audience.heading}
+          </h2>
+          {audience.intro && (
+            <p class="mt-5 max-w-md text-base leading-7 text-slate-400">{audience.intro}</p>
+          )}
+        </div>
+        <div class="sp-glass overflow-hidden rounded-2xl lg:col-span-7">
+          <div class="hidden grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-6 border-b border-white/10 px-6 py-4 text-sm text-slate-400 sm:grid">
+            <span>You run</span>
+            <span>And you've noticed</span>
+          </div>
+          <ul>
+            {audience.items.map((item) => (
+              <li class="grid gap-1 border-b border-white/8 px-6 py-5 last:border-b-0 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-6">
+                <span class="font-semibold text-white">{item.who}</span>
+                <span class="text-[0.95rem] leading-7 text-slate-300">{item.sign}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- Problems -->
   <section class="site-background border-t border-white/10 py-20 sm:py-28" aria-labelledby="problems-heading">
     <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
@@ -386,6 +436,27 @@ const jsonLd = {
     </div>
   </section>
 
+  {process && (
+    <section class="site-background site-background--accent border-t border-white/10 py-20 sm:py-28" aria-labelledby="process-heading">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 id="process-heading" class="max-w-2xl text-3xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-5xl">
+          {process.heading}
+        </h2>
+        <ol class="sp-steps mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          {process.steps.map((step, i) => (
+            <li class="sp-step relative">
+              <span class:list={["sp-step-num grid h-11 w-11 place-items-center rounded-full text-sm font-bold", i === 0 ? "bg-[#a3ff12] text-[#071225]" : "border border-white/20 bg-[#0b1a32] text-white"]} aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3 class="mt-6 text-xl font-semibold tracking-[-0.03em] text-white">{step.title}</h3>
+              <p class="mt-3 text-[0.95rem] leading-7 text-slate-300">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
   <!-- FAQ: same desk layout as the home page FAQ -->
   <section class="sp-faq border-t border-white/10 py-20 sm:py-28" aria-labelledby="faq-heading">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -439,29 +510,10 @@ const jsonLd = {
     </div>
   </section>
 
-  <ServiceProof service={service} reviewed={reviewed} caseStudies={caseStudies} />
+  <ServiceProof service={service} reviewed={reviewed} caseStudies={caseStudies} byline={byline} />
 
-  <!-- Other services: internal links for readers and crawlers -->
-  <section class="site-background site-background--soft border-t border-white/10 py-20" aria-labelledby="related-heading">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <h2 id="related-heading" class="text-2xl font-semibold tracking-[-0.035em] text-white sm:text-3xl">
-        Other services from IT Support Bee
-      </h2>
-      <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {related.map((s) => (
-          <li>
-            <a href={s.href} class="group flex h-full items-start gap-4 rounded-xl border border-white/10 bg-white/3 p-5 transition hover:border-[#a3ff12]/40 hover:bg-white/6">
-              <Icon name={s.icon} class="mt-0.5 h-5 w-5 shrink-0 text-[#a3ff12]" aria-hidden="true" />
-              <span>
-                <span class="block font-semibold text-white group-hover:text-[#c4ff69]">{s.title}</span>
-                <span class="mt-1 block text-sm leading-6 text-slate-400">{s.desc}</span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+  <!-- Other services, grouped: internal links for readers and crawlers -->
+  <RelatedServices current={path} />
 
   <!-- Closing call to action -->
   <section class="site-background site-background--accent border-t border-white/10 py-20 sm:py-28" aria-labelledby="cta-heading">
@@ -482,6 +534,16 @@ const jsonLd = {
             Or email {site.email}
           </a>
         </div>
+        {cta.reassure && (
+          <ul class="mt-9 flex flex-wrap justify-center gap-x-7 gap-y-3 border-t border-white/10 pt-6">
+            {cta.reassure.map((line) => (
+              <li class="flex items-center gap-2 text-sm text-slate-300">
+                <span class="text-[#a3ff12]" aria-hidden="true">✓</span>
+                {line}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   </section>
@@ -541,6 +603,19 @@ const jsonLd = {
   .sp-row:nth-child(3) { animation-delay: 0.16s; }
   .sp-row:nth-child(4) { animation-delay: 0.24s; }
   .sp-row:nth-child(5) { animation-delay: 0.32s; }
+
+  /* Steps: a thin rail joins the numbers on wide screens. */
+  @media (min-width: 1024px) {
+    .sp-step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 1.375rem;
+      left: 3.5rem;
+      right: -1.25rem;
+      height: 1px;
+      background: linear-gradient(90deg, #ffffff40, #ffffff10);
+    }
+  }
 
   @keyframes sp-in {
     from { opacity: 0; transform: translateY(6px); }

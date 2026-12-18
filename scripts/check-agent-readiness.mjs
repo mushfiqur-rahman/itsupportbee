@@ -35,7 +35,14 @@ assert(
   schemas.find((s) => [].concat(s["@type"]).includes("Organization")).sameAs
     .length > 0,
 );
-assert.equal(schemas.filter((s) => s["@type"] === "Service").length, 7);
+// One Service entry on the home page for each service in services.json.
+const serviceCount = JSON.parse(
+  readFileSync(new URL("../src/data/services.json", import.meta.url), "utf8"),
+).length;
+assert.equal(
+  schemas.filter((s) => s["@type"] === "Service").length,
+  serviceCount,
+);
 // robots.txt allows all crawlers and lists the sitemap. No Content-Signal line:
 // Bing Webmaster Tools reports it as an error.
 const robots = read("robots.txt");
