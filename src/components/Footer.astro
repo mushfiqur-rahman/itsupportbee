@@ -49,32 +49,8 @@ const organization = {
 };
 ---
 
-<footer class="bee-footer" aria-labelledby="footer-heading">
+<footer class="bee-footer" aria-label="Site footer">
   <div class="footer-shell">
-    <section class="cta-card" aria-labelledby="footer-heading">
-      <div class="cta-copy">
-        <h2 id="footer-heading">
-          Better IT. <span>More room to grow.</span>
-        </h2>
-        <p>
-          From everyday support to your next big migration,
-          <br class="wide-break" /> let’s make technology work for your
-          business.
-        </p>
-      </div>
-      <div class="cta-actions">
-        <a class="primary" href="/contact/">
-          Talk to an IT expert{" "}
-          <Icon name="lucide:arrow-up-right" aria-hidden="true" />
-        </a>
-        <a class="secondary" href="/contact/" data-open-chat>
-          <Icon name="lucide:message-circle" aria-hidden="true" /> Or start a
-          live chat
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <div class="orbital" aria-hidden="true"></div>
-    </section>
     <div class="footer-grid">
       <section class="panel brand-panel" aria-label="About IT Support Bee">
         <a class="brand" href="/" aria-label="IT Support Bee home">
@@ -143,14 +119,6 @@ const organization = {
             <br />
             Jashore, Bangladesh
           </address>
-          <nav class="service-area" aria-labelledby="footer-areas">
-            <span id="footer-areas">Where I work</span>
-            <a href="/services/remote-it-support/">Anywhere, fully remote</a>
-            <a href="/remote-it-support-california/">California</a>
-            <a href="/remote-it-support-london/">London, UK</a>
-            <a href="/remote-it-support-riyad/" hreflang="ar">Riyadh</a>{" · "}
-            <a href="/remote-it-support-dubai/" hreflang="ar">Dubai</a>
-          </nav>
         </div>
       </section>
     </div>
@@ -188,74 +156,10 @@ const organization = {
     max-width: 1180px;
     margin: auto;
   }
-  .cta-card {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding: 24px 28px;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    background: linear-gradient(110deg, #251244, #171022);
-  }
-  .cta-copy h2 {
-    font-size: clamp(1.5rem, 2.4vw, 2rem);
-    font-weight: 500;
-    letter-spacing: -0.035em;
-    line-height: 1.25;
-    margin: 0 0 8px;
-  }
-  .cta-copy h2 span {
-    color: #d9c5fa;
-  }
-  .cta-copy > p {
-    color: var(--muted);
-    font-size: 0.9375rem;
-  }
-  .wide-break,
-  .orbital {
-    display: none;
-  }
-  .cta-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    flex-shrink: 0;
-  }
-  .primary {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    min-height: 48px;
-    padding: 10px 20px;
-    border-radius: 9px;
-    background: var(--lime);
-    color: var(--purple);
-    font-size: 1rem;
-    font-weight: 700;
-  }
-  .primary svg,
-  .secondary svg {
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
-  }
-  .secondary {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    font-size: 0.875rem;
-    color: #e1d7ef;
-  }
   .footer-grid {
     display: grid;
     grid-template-columns: 1.05fr 1.15fr 0.65fr 1.15fr;
     gap: 28px;
-    margin-top: 28px;
   }
   .panel {
     min-width: 0;
@@ -363,22 +267,12 @@ const organization = {
     display: grid;
     gap: 12px;
   }
-  address,
-  .service-area {
+  address {
     font-style: normal;
     font-size: 0.875rem;
     color: var(--muted);
   }
-  .service-area a {
-    display: inline-block;
-    min-height: 24px;
-    padding: 2px 0;
-  }
-  .service-area a:not([hreflang]) {
-    display: block;
-  }
-  address span,
-  .service-area span {
+  address span {
     display: block;
     color: #e1d3f3;
     font-weight: 500;
@@ -418,7 +312,6 @@ const organization = {
     color: var(--lime);
     text-decoration: underline;
   }
-  .bee-footer .primary:hover,
   .bee-footer .social-links a:hover {
     background: #afff37;
     color: var(--purple);
@@ -428,34 +321,15 @@ const organization = {
     outline: 3px solid var(--lime);
     outline-offset: 4px;
   }
-  .bee-footer .primary:focus-visible {
-    outline-color: white;
-  }
   @media (max-width: 1100px) {
     .footer-grid {
       grid-template-columns: 1fr 1fr;
       gap: 24px 32px;
     }
-    .offices {
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
   }
   @media (max-width: 700px) {
     .bee-footer {
       padding: 24px 20px 16px;
-    }
-    .cta-card {
-      flex-direction: column;
-      align-items: stretch;
-      padding: 20px;
-      gap: 16px;
-    }
-    .cta-actions {
-      align-items: stretch;
-    }
-    .secondary {
-      justify-content: center;
     }
     .footer-grid {
       gap: 20px;
@@ -473,19 +347,10 @@ const organization = {
     .footer-grid {
       grid-template-columns: 1fr;
     }
-    .offices {
-      grid-template-columns: 1fr;
-    }
   }
   @media (forced-colors: active) {
-    .cta-card,
-    .primary,
     .social-links a {
       border: 1px solid CanvasText;
-    }
-    .primary {
-      background: ButtonFace;
-      color: ButtonText;
     }
     .bee-footer a:focus-visible {
       outline-color: Highlight;
