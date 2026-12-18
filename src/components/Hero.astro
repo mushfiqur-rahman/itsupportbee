@@ -1,3 +1,6 @@
+---
+import { Icon } from "astro-icon/components";
+---
 <!-- Modern Remote IT Hero -->
 <section class="relative isolate overflow-hidden bg-[#071225] pt-32 pb-24 text-white sm:pt-40 sm:pb-30">
   <!-- Atmospheric light field -->
@@ -95,25 +98,32 @@
                   REMOTE SUPPORT
                 </span>
               </div>
-              <img
-                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80"
-                alt="Office towers in a city business district"
-                width="900"
-                height="600"
-                class="h-72 w-full object-cover opacity-45 mix-blend-luminosity transition duration-700 hover:scale-105"
-                loading="eager"
-                fetchpriority="high"
-              />
-              <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#071225] via-[#071225]/90 to-transparent p-6">
-                <p class="mb-1 text-xs font-bold uppercase tracking-[0.16em] text-[#c4ff69]">
+              <div class="px-5 pt-5">
+                <p class="text-sm font-medium text-[#c4ff69]">
                   Your email systems
                 </p>
-                <p class="text-3xl font-semibold tracking-tight text-white">
-                  Setup to support{" "}
-                  <span class="text-sm font-medium text-slate-300">
-                    Microsoft 365 &amp; Google Workspace
-                  </span>
+                <p class="mt-1 text-3xl font-semibold tracking-tight text-white">
+                  Setup to support
                 </p>
+                <p class="mt-1 text-sm text-slate-300">
+                  Microsoft 365 &amp; Google Workspace, handled remotely
+                  wherever your business is.
+                </p>
+                <ul class="mt-5 divide-y divide-white/10 rounded-xl border border-white/10 bg-white/[0.03]">
+                  {[
+                    ["lucide:monitor-smartphone", "Remote sessions", "Screen share or admin access you grant"],
+                    ["lucide:clock", "Your working hours", "Booked in your own time zone"],
+                    ["lucide:user-check", "One specialist", "The same person on every request"],
+                  ].map(([icon, title, text]) => (
+                    <li class="flex items-center gap-3 px-4 py-3">
+                      <Icon name={icon} class="h-5 w-5 shrink-0 text-cyan-200" aria-hidden="true" />
+                      <p class="text-sm">
+                        <span class="block font-semibold text-white">{title}</span>
+                        <span class="text-slate-400">{text}</span>
+                      </p>
+                    </li>
+                  ))}
+                </ul>
               </div>
               <div class="grid grid-cols-2 gap-3 p-4">
                 <div class="rounded-xl border border-white/10 bg-white/5 p-3.5">
