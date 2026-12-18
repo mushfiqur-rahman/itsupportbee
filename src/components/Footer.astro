@@ -135,11 +135,14 @@ const organization = {
             <br />
             Jashore, Bangladesh
           </address>
-          <p class="service-area">
-            <span>Serving</span>United States
-            <br />
-            Australia
-          </p>
+          <nav class="service-area" aria-labelledby="footer-areas">
+            <span id="footer-areas">Service areas (remote)</span>
+            <a href="/remote-it-support-california/">California, USA</a>
+            <a href="/services/remote-it-support/">United States &amp; Australia</a>
+            <a href="/remote-it-support-london/">London, UK</a>
+            <a href="/remote-it-support-riyad/" hreflang="ar">Riyadh</a>{" · "}
+            <a href="/remote-it-support-dubai/" hreflang="ar">Dubai</a>
+          </nav>
         </div>
       </section>
     </div>
@@ -357,6 +360,14 @@ const organization = {
     font-style: normal;
     font-size: 0.875rem;
     color: var(--muted);
+  }
+  .service-area a {
+    display: inline-block;
+    min-height: 24px;
+    padding: 2px 0;
+  }
+  .service-area a:not([hreflang]) {
+    display: block;
   }
   address span,
   .service-area span {
