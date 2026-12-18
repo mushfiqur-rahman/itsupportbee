@@ -8,11 +8,10 @@ import icon from "astro-icon";
 export default defineConfig({
   site: "https://itsupportbee.com",
 
-  // Old WordPress-era URLs that Search Console still reports as 404.
-  // Hostinger does not apply public/.htaccess on this deploy (the file is
-  // served as plain text), so Astro writes a static redirect page for each:
-  // an instant meta refresh plus a canonical to the new URL, which Google
-  // treats like a permanent redirect. Keep public/.htaccess in step with it.
+  // Old WordPress-era URLs that Search Console reports as 404. The site is
+  // hosted on Vercel: vercel.json sends real 301s for these, and Astro also
+  // writes a static redirect page for each (meta refresh + canonical) as a
+  // fallback. Keep this list and vercel.json in step.
   redirects: {
     "/migrate-from-godaddy-to-office-365": "/blog/godaddy-microsoft-365-defederation/",
     "/godaddy-defederation-seamlessly": "/blog/godaddy-microsoft-365-defederation/",
