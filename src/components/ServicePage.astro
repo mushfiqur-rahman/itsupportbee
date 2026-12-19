@@ -10,7 +10,6 @@
 import { Icon } from "astro-icon/components";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ServiceProof from "./ServiceProof.astro";
-import RelatedServices from "./RelatedServices.astro";
 import services from "../data/services.json";
 import { site } from "../data/site";
 import type { ServiceKey } from "../data/testimonials";
@@ -89,7 +88,6 @@ interface Props {
     /** Short risk-reducers shown under the buttons. */
     reassure?: string[];
   };
-  byline?: { role: string; note: string };
 }
 
 const {
@@ -111,13 +109,13 @@ const {
   process,
   faqs,
   cta,
-  byline,
 } = Astro.props;
 
 const origin = "https://itsupportbee.com";
 const currentUrl = new URL(Astro.url.pathname, Astro.site || origin).href;
 const path = Astro.url.pathname;
 const current = services.find((s) => s.href === path);
+const related = services.filter((s) => s.href !== path);
 
 // Long two-line headlines step down a size so they stay within four lines.
 const longHeadline = hero.lines.join(" ").length > 46;
@@ -510,10 +508,29 @@ const jsonLd = {
     </div>
   </section>
 
-  <ServiceProof service={service} reviewed={reviewed} caseStudies={caseStudies} byline={byline} />
+  <ServiceProof service={service} reviewed={reviewed} caseStudies={caseStudies} />
 
-  <!-- Other services, grouped: internal links for readers and crawlers -->
-  <RelatedServices current={path} />
+  <!-- Other services: internal links for readers and crawlers -->
+  <section class="site-background site-background--soft border-t border-white/10 py-20" aria-labelledby="related-heading">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 id="related-heading" class="text-2xl font-semibold tracking-[-0.035em] text-white sm:text-3xl">
+        Other services from IT Support Bee
+      </h2>
+      <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {related.map((s) => (
+          <li>
+            <a href={s.href} class="group flex h-full items-start gap-4 rounded-xl border border-white/10 bg-white/3 p-5 transition hover:border-[#a3ff12]/40 hover:bg-white/6">
+              <Icon name={s.icon} class="mt-0.5 h-5 w-5 shrink-0 text-[#a3ff12]" aria-hidden="true" />
+              <span>
+                <span class="block font-semibold text-white group-hover:text-[#c4ff69]">{s.title}</span>
+                <span class="mt-1 block text-sm leading-6 text-slate-400">{s.desc}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
   <!-- Closing call to action -->
   <section class="site-background site-background--accent border-t border-white/10 py-20 sm:py-28" aria-labelledby="cta-heading">

@@ -6,15 +6,7 @@ export type ServiceKey =
   | "m365"
   | "marketing"
   | "automation"
-  | "remote"
-  | "web"
-  | "app"
-  | "brand"
-  | "design"
-  | "video"
-  | "digital"
-  | "social"
-  | "ads";
+  | "remote";
 
 // Add the client's real 11-character YouTube video ID to enable video playback.
 // Optional thumbnail overrides the YouTube thumbnail or client photo.
