@@ -1,0 +1,137 @@
+---
+import ServicePage from "../../components/ServicePage.astro";
+
+const title = "AI Setup & Training for Small Business | IT Support Bee";
+const description =
+  "Get AI working in your business: the right assistant, safe access to company files, two or three daily tasks set up, and hands-on training for your team.";
+
+const faqs = [
+  {
+    question: "Which AI tool should my small business use?",
+    answer:
+      "Start with the tools you already pay for. A business on Microsoft 365 should look at Copilot first, and a business on Google Workspace should look at Gemini. Claude or ChatGPT can be a better fit for writing, research and long documents. I compare them on your real tasks, then recommend one, so you don't pay for four.",
+  },
+  {
+    question: "Is it safe to put company data into AI tools?",
+    answer:
+      "It depends on the plan and the settings. Free personal accounts are the main risk, because the business can't control them. I move the team to a business plan, check its data and training terms with you, limit which files it can reach, and write a one-page rule on what must never be pasted in.",
+  },
+  {
+    question: "How long does AI setup take?",
+    answer:
+      "A first setup for a small team usually takes two to four weeks: choosing the tool, setting up accounts and permissions, building the first two or three tasks, and training. You get a written timeline with the quote.",
+  },
+  {
+    question: "Will AI replace my staff?",
+    answer:
+      "That isn't the goal. AI is good at first drafts, summaries, sorting and lookups. Your people still check the work, make the decisions and talk to customers. The aim is to take the repetitive parts off their desk.",
+  },
+  {
+    question: "What if we tried AI and nobody used it?",
+    answer:
+      "That usually means people were given a login but not a task. I start with work your team already does every day, set it up so it takes one step, and train people on that task instead of on AI in general.",
+  },
+];
+
+const page = {
+  crumb: "AI setup and training",
+  topic: "AI setup and training",
+  service: "ai" as const,
+  reviewed: "2026-12-22",
+  schema: {
+    name: "AI Setup and Training",
+    serviceType: "AI assistant setup, permissions and staff training for small businesses",
+    audience: "Small and growing businesses",
+  },
+  hero: {
+    lines: ["Stop testing AI.", "Start using it."],
+    lead: "Most teams have tried AI. Few have it doing real work every day. I set up the right assistant for your business, connect it to your files safely, and train your team on the tasks that eat their week.",
+    cta: "Find my first AI task",
+    secondary: { label: "See who it's for", href: "#audience-heading" },
+    ticks: ["One tool, chosen for your work", "Company data kept under control", "Training on your own tasks"],
+  },
+  console: {
+    heading: "AI rollout for a small team",
+    rows: [
+      { label: "Business plan set up", detail: "Personal accounts replaced", state: "done" as const },
+      { label: "File access limited", detail: "Only the folders each role needs", state: "done" as const },
+      { label: "First task live", detail: "Quote drafts from meeting notes", state: "live" as const },
+      { label: "Team training", detail: "One hour, using your real work", state: "next" as const },
+    ],
+  },
+  answer: {
+    question: "What is AI setup for a small business?",
+    text: "AI setup for a small business means choosing one AI assistant, putting it on a business plan with the right security settings, connecting it to the files and apps your team uses, and building a few repeatable tasks such as drafting quotes, summarising meetings or answering common questions. Training then shows each person how to use it for their own work and when to check the result.",
+    facts: [
+      { term: "Tools", detail: "Copilot, Gemini, Claude, ChatGPT" },
+      { term: "First setup", detail: "Usually 2 to 4 weeks" },
+      { term: "You get", detail: "2 or 3 working daily tasks" },
+      { term: "Includes", detail: "Permissions, usage rules, training" },
+      { term: "Delivered", detail: "Remotely, for businesses anywhere" },
+    ],
+  },
+  audience: {
+    heading: "Who needs AI setup and training?",
+    intro: "If AI is something your team talks about more than it uses, start here.",
+    items: [
+      { who: "Owners who tried ChatGPT and stopped", sign: "It was impressive for a week, but it never became part of how the business runs." },
+      { who: "Teams using personal AI accounts", sign: "Staff paste client details into free tools, and you have no idea what has been shared." },
+      { who: "Service firms that write all day", sign: "Quotes, reports and follow-up emails take hours and mostly say the same things." },
+      { who: "Businesses paying for AI nobody opens", sign: "Copilot or Gemini is on the invoice every month, but nobody was shown what to do with it." },
+    ],
+  },
+  problems: {
+    heading: "Why AI stalls in small businesses",
+    intro: [
+      "Buying the tool is the easy part. The value comes from fitting it into the work, and that's the step most businesses never get help with.",
+      "Without a plan, people experiment on their own, get mixed results and go back to the old way.",
+    ],
+    items: [
+      { title: "Too many tools, no decision", text: "New AI products launch every week. Owners try several, pay for some, and never settle on one long enough to see results." },
+      { title: "Nobody knows what's safe to share", text: "Without clear rules, careful staff avoid AI completely and others paste in things they shouldn't." },
+      { title: "Training was a video link", text: "General tutorials don't show your team how to do your work. People need to practise on their own documents." },
+    ],
+  },
+  comparison: {
+    heading: "Trying AI versus having it set up",
+    columns: ["Area", "Everyone experiments", "Set up by IT Support Bee"],
+    rows: [
+      ["Accounts", "Free personal logins", "One business plan you control"],
+      ["Company data", "Pasted in with no rules", "Limited access and a written policy"],
+      ["Daily use", "Depends on who's curious", "Set tasks each role knows how to run"],
+      ["Checking results", "Trusted or ignored", "Clear points where a person reviews"],
+    ],
+  },
+  capabilities: {
+    heading: "What I set up for you",
+    intro: "A small, useful start that your team keeps using after I've gone.",
+    items: [
+      { icon: "lucide:sparkles", title: "Choosing the right assistant", text: "I compare Copilot, Gemini, Claude and ChatGPT on your own tasks, budget and existing subscriptions, then recommend one with the reasons written down." },
+      { icon: "lucide:key-round", title: "Accounts, permissions and rules", text: "Business accounts for the team, sign-in protected with MFA, file access checked before AI can search it, and a one-page usage policy in plain language." },
+      { icon: "lucide:workflow", title: "Your first working tasks", text: "Two or three jobs built and tested with you, such as drafting quotes from notes, summarising meetings into actions, or preparing replies to common questions." },
+      { icon: "lucide:graduation-cap", title: "Hands-on team training", text: "A live session where each person uses AI on their own work, plus a short guide and saved prompts they can reuse the next day." },
+    ],
+  },
+  process: {
+    heading: "How AI setup runs",
+    steps: [
+      { title: "Free video call", text: "Show me what fills your team's week. We'll pick the task where AI would help first, or I'll tell you it wouldn't." },
+      { title: "Plan and fixed quote", text: "You get the recommended tool, its running cost, the first tasks and a written price." },
+      { title: "Set up and test", text: "I configure accounts and permissions, build the tasks and test them on real examples with you." },
+      { title: "Train and check in", text: "Your team practises live. A few weeks later we review what's being used and fix what isn't." },
+    ],
+  },
+  cta: {
+    heading: "Which task would you hand to AI first?",
+    text: "Tell me what your team does over and over. I'll reply with whether AI fits, which tool I'd use, and what a first setup would include.",
+    button: "Find my first AI task",
+    reassure: ["Free video call to start", "Written quote before any work", "Every account stays in your name"],
+  },
+  byline: {
+    role: "founder of IT Support Bee",
+    note: "You work directly with me, from the first call to the training session.",
+  },
+};
+---
+
+<ServicePage title={title} description={description} faqs={faqs} caseStudies={["migrate-personal-claude-account-to-team"]} {...page} />

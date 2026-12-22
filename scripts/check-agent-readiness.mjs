@@ -9,7 +9,7 @@ assert.match(
   /<link[^>]+rel="canonical"[^>]+href="https:\/\/itsupportbee.com\/"/,
 );
 assert.match(home, /<meta[^>]+name="description"/);
-assert.match(home, /<title>Email Migration &amp; Deliverability Consultant/);
+assert.match(home, /<title>Remote IT Support &amp; AI Automation/);
 const schemas = [
   ...home.matchAll(
     /<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
@@ -51,7 +51,7 @@ assert.match(robots, /^Sitemap: https:\/\/itsupportbee\.com\/sitemap\.xml$/m);
 assert.doesNotMatch(robots, /Content-Signal/);
 assert.match(read("llms.txt"), /https:\/\/itsupportbee.com\/contact/);
 const markdown = read("index.md");
-assert.match(markdown, /^# Business Email Support/);
+assert.match(markdown, /^# Remote IT Support & AI Automation/);
 assert.match(markdown, /## Frequently asked questions/);
 assert(
   !readdirSync("dist").some((name) => /^sitemap-.+\.xml$/.test(name)),

@@ -6,7 +6,14 @@ export type ServiceKey =
   | "m365"
   | "marketing"
   | "automation"
-  | "remote";
+  | "remote"
+  | "web"
+  | "app"
+  | "video"
+  | "social"
+  | "seo"
+  | "ai"
+  | "security";
 
 // Add the client's real 11-character YouTube video ID to enable video playback.
 // Optional thumbnail overrides the YouTube thumbnail or client photo.
@@ -42,7 +49,7 @@ export const testimonials: {
     work: "Google Drive and Workspace Assistance for E-commerce Store",
   },
   {
-    services: ["automation"],
+    services: ["automation", "web"],
     feedback:
       "Thank you for your excellent work on the project! Your API Development & implementations were precise, well-documented, and easy to integrate. I really appreciate your problem-solving skills and proactive communication. While we needed more frontend design input, your work fully met the functional requirements and was delivered professionally. Looking forward to collaborating again!",
     rating: 5,
@@ -102,7 +109,7 @@ export const testimonials: {
     work: "Fix Email Deliverability & DNS Records(SPF,DKIM,DMARC).",
   },
   {
-    services: ["workspace", "deliverability"],
+    services: ["workspace", "deliverability", "web"],
     feedback:
       "Mushfiqur is an outstanding IT support engineer and web developer. He helped me get my Google Workspace email fully operational, configured DNS records correctly, and ensured smooth email forwarding for multiple addresses. He is highly knowledgeable, responsive, and communicates clearly throughout the process. Even with complex setups involving GoDaddy, Squarespace, and Google Workspace, he was patient, thorough, and proactive in solving issues. I highly recommend him for anyone needing expert IT support or web development services.",
     rating: 5,

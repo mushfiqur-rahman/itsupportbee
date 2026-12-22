@@ -1,0 +1,82 @@
+---
+// Other services, grouped, for every /services/ page: internal links for
+// readers and crawlers. The current page is marked rather than hidden so the
+// three groups always read the same.
+import { Icon } from "astro-icon/components";
+import services from "../data/services.json";
+
+interface Props {
+  /** Path of the page being viewed, e.g. "/services/seo/". */
+  current: string;
+}
+
+const { current } = Astro.props;
+
+const groups = [
+  {
+    key: "automate",
+    title: "AI and automation",
+    text: "Faster replies to leads and less admin for your team.",
+  },
+  {
+    key: "grow",
+    title: "Website and marketing",
+    text: "The website, app, search results, posts and videos your customers see.",
+  },
+  {
+    key: "run",
+    title: "IT, email and security",
+    text: "The accounts, email and protection your team relies on every day.",
+  },
+].map((g) => ({ ...g, items: services.filter((s) => s.group === g.key) }));
+---
+
+<section class="site-background site-background--soft border-t border-white/10 py-20" aria-labelledby="related-heading">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <h2 id="related-heading" class="text-2xl font-semibold tracking-[-0.035em] text-white sm:text-3xl">
+      Other services from IT Support Bee
+    </h2>
+    <div class="mt-8 grid gap-5 lg:grid-cols-3">
+      {groups.map((g) => (
+        <div class="sp-rel-glass rounded-2xl p-6">
+          <h3 class="text-lg font-semibold tracking-[-0.03em] text-white">{g.title}</h3>
+          <p class="mt-1.5 text-sm leading-6 text-slate-400">{g.text}</p>
+          <ul class="mt-4 space-y-1">
+            {g.items.map((s) => {
+              const here = s.href === current;
+              return (
+                <li>
+                  <a
+                    href={s.href}
+                    aria-current={here ? "page" : undefined}
+                    class:list={[
+                      "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition",
+                      here
+                        ? "bg-white/8 font-semibold text-white"
+                        : "text-slate-200 hover:bg-white/7 hover:text-[#c4ff69]",
+                    ]}
+                  >
+                    <Icon name={s.icon} class="h-4.5 w-4.5 shrink-0 text-[#a3ff12]" aria-hidden="true" />
+                    <span class="grow">{s.title}</span>
+                    {here && <span class="whitespace-nowrap text-xs font-medium text-slate-400">This page</span>}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sp-rel-glass {
+    border: 1px solid #ffffff1a;
+    background: linear-gradient(135deg, #ffffff0c, #ffffff03);
+    box-shadow: inset 0 1px 0 #ffffff0d;
+  }
+  @media (forced-colors: active) {
+    .sp-rel-glass { border-color: CanvasText; }
+  }
+</style>

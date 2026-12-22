@@ -1,0 +1,137 @@
+---
+import ServicePage from "../../components/ServicePage.astro";
+
+const title = "Social Media Management Services | IT Support Bee";
+const description =
+  "Monthly social media management for small businesses: content calendar, designed posts, short videos, scheduling, comment replies and a clear report.";
+
+const faqs = [
+  {
+    question: "What does social media management include?",
+    answer:
+      "A monthly content plan, designed posts and short videos, captions and hashtags, scheduling, replies to comments and messages during agreed hours, profile upkeep and a simple monthly report showing what worked and what we'll change.",
+  },
+  {
+    question: "Which social media platforms do you manage?",
+    answer:
+      "Instagram, Facebook, LinkedIn, TikTok, X and YouTube Shorts. We usually recommend focusing on two platforms where your customers actually spend time, rather than posting everywhere badly.",
+  },
+  {
+    question: "How often should a small business post on social media?",
+    answer:
+      "Consistency matters more than volume. Three good posts a week on the right platform usually beats daily posts nobody engages with. We set a rhythm you can sustain and adjust it from the monthly results.",
+  },
+  {
+    question: "Do I have to approve every post?",
+    answer:
+      "You can. The simplest way is to approve the month's calendar in one go and let us publish. You can still change or pause any post before it goes out.",
+  },
+  {
+    question: "Will social media bring me customers?",
+    answer:
+      "Social media builds trust and keeps you in front of people until they're ready to buy. We link posts to a clear next step, such as a booking page or offer, and track enquiries so you can see what it brings in.",
+  },
+];
+
+const page = {
+  crumb: "Social media management",
+  topic: "social media management",
+  service: "social" as const,
+  reviewed: "2026-12-18",
+  schema: {
+    name: "Social Media Management",
+    serviceType: "Social media content, scheduling, community management and reporting",
+    audience: "Small and growing businesses",
+  },
+  hero: {
+    lines: ["Show up every week,", "without thinking about it."],
+    lead: "Customers check your social media before they contact you. A quiet or messy profile makes them wonder if you're still open. We plan, create, post and reply, so your business looks active and trustworthy while you get on with the work.",
+    cta: "Plan my social media",
+    secondary: { label: "See who it's for", href: "#audience-heading" },
+    ticks: ["Content made for you", "Posting and replies handled", "Monthly results report"],
+  },
+  console: {
+    heading: "Your social calendar this week",
+    rows: [
+      { label: "Monday carousel", detail: "Five tips your customers ask about", state: "done" as const },
+      { label: "Wednesday reel", detail: "Behind the scenes, captioned", state: "done" as const },
+      { label: "Comments and messages", detail: "Replies sent, two leads passed on", state: "live" as const },
+      { label: "Friday offer post", detail: "Links to your booking page", state: "next" as const },
+    ],
+  },
+  answer: {
+    question: "What is social media management?",
+    text: "Social media management is the ongoing work of running a business's social accounts: planning what to post, creating the graphics, videos and captions, publishing on schedule, replying to comments and messages, and reviewing the results each month. For a small business it replaces the guilt of an empty feed with a steady, on-brand presence that builds trust and brings enquiries.",
+    facts: [
+      { term: "Platforms", detail: "Instagram, Facebook, LinkedIn, TikTok" },
+      { term: "Includes", detail: "Plan, content, posting, replies" },
+      { term: "Reporting", detail: "Monthly, in plain language" },
+      { term: "Approval", detail: "Calendar approved by you" },
+      { term: "Delivered", detail: "Remotely, for businesses anywhere" },
+    ],
+  },
+  audience: {
+    heading: "Who needs social media management?",
+    intro: "If your last post is weeks old, customers have noticed. These are the owners who hand it over to us.",
+    items: [
+      { who: "Busy owners posting when they remember", sign: "You post in bursts, then nothing for a month, and you feel guilty every time you open the app." },
+      { who: "Local service businesses", sign: "New customers check Instagram or Facebook before booking, and your profile doesn't show your best work." },
+      { who: "B2B firms and consultants", sign: "You know LinkedIn matters, but writing posts keeps falling to the bottom of the list." },
+      { who: "Businesses with a part-time helper", sign: "A staff member or relative posts sometimes, with no plan and no way to tell if it works." },
+    ],
+  },
+  problems: {
+    heading: "Why an inactive social profile costs you customers",
+    intro: [
+      "People treat social media as proof of life. A recent, well-presented post tells them you're open, busy and good at what you do.",
+      "An empty or inconsistent feed does the opposite, and you never find out how many people quietly chose someone else.",
+    ],
+    items: [
+      { title: "Silence looks like a closed business", text: "A last post from months ago makes visitors wonder if you're still trading. They move on to a competitor who posted yesterday." },
+      { title: "Random posts don't build anything", text: "Posting whatever comes to mind, in whatever style, never builds recognition or a following. It just uses up your time." },
+      { title: "Messages go unanswered", text: "Enquiries arrive in comments and DMs at all hours. Slow or missed replies are lost sales you never see." },
+    ],
+  },
+  comparison: {
+    heading: "Doing it yourself versus having it managed",
+    columns: ["Area", "Posting when you can", "Managed by IT Support Bee"],
+    rows: [
+      ["Consistency", "Bursts, then weeks of silence", "A steady schedule every week"],
+      ["Quality", "Phone snaps and quick captions", "Designed posts and edited short videos"],
+      ["Comments and messages", "Seen late or missed", "Replied to and leads passed on"],
+      ["Knowing what works", "Guesswork", "Monthly report and adjusted plan"],
+    ],
+  },
+  capabilities: {
+    heading: "How we run your social media",
+    intro: "Strategy, content and community, with the graphics and short videos made for you.",
+    items: [
+      { icon: "lucide:calendar-days", title: "Monthly content plan", text: "A calendar built around your services, seasons and offers, mixing helpful tips, proof of your work, behind-the-scenes and clear calls to book or buy." },
+      { icon: "lucide:image", title: "Posts and short videos made for you", text: "Graphics, carousels and Reels designed to your brand so you don't have to create anything." },
+      { icon: "lucide:messages-square", title: "Community management", text: "Comments and messages answered during agreed hours in your tone of voice, with genuine sales enquiries passed straight to you." },
+      { icon: "lucide:bar-chart-3", title: "Reporting that leads to decisions", text: "A short monthly report: what people engaged with, how many enquiries came from social, and what we'll change next month." },
+    ],
+  },
+  process: {
+    heading: "How social media management starts",
+    steps: [
+      { title: "Free video call", text: "We look at your profiles together and point out quick wins, whether or not you hire us." },
+      { title: "Plan and monthly price", text: "We agree the platforms, posting rhythm, tone and a fixed monthly price." },
+      { title: "First month's calendar", text: "You review and approve a full month of posts before anything is published." },
+      { title: "Post, reply, report", text: "We publish, handle replies, and send a monthly report with next month's plan." },
+    ],
+  },
+  cta: {
+    heading: "Ready for a feed that works while you work?",
+    text: "Send links to your social profiles. We'll reply with three things we'd change first and what a monthly plan would include.",
+    button: "Plan my social media",
+    reassure: ["Free video call to start", "Fixed monthly price", "You approve every month's posts"],
+  },
+  byline: {
+    role: "founder of IT Support Bee",
+    note: "You deal with Mushfiqur directly for plans, approvals and reports.",
+  },
+};
+---
+
+<ServicePage title={title} description={description} faqs={faqs} caseStudies={[]} {...page} />

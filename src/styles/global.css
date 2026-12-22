@@ -50,6 +50,11 @@
     -webkit-backdrop-filter: blur(20px);
   }
 
+  /* Nested blur can't see past the header's own blur, so the menu is opaque. */
+  .services-menu {
+    background: #12082a;
+  }
+
   @media (forced-colors: active) {
     .site-background,
     .site-surface {

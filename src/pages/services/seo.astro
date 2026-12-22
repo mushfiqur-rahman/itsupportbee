@@ -1,0 +1,137 @@
+---
+import ServicePage from "../../components/ServicePage.astro";
+
+const title = "SEO Services for Small Business | IT Support Bee";
+const description =
+  "Get found on Google and in AI answers: technical SEO fixes, clear service pages, helpful content and enquiry tracking for small businesses, reported monthly.";
+
+const faqs = [
+  {
+    question: "How long does SEO take to work?",
+    answer:
+      "Technical fixes can show results within weeks, once Google visits the pages again. New content and competitive searches usually take three to six months or longer. You see progress each month in Google Search Console, so you're never waiting in the dark.",
+  },
+  {
+    question: "Can you guarantee the first position on Google?",
+    answer:
+      "No. Google decides rankings, and anyone who guarantees a position is guessing or misleading you. What I commit to is the work: fixing what holds your site back, writing pages that answer real searches, and reporting honestly on what changed.",
+  },
+  {
+    question: "How do I get my business into ChatGPT and AI answers?",
+    answer:
+      "Mostly by doing SEO well. AI assistants use search results and pages they can read, so your site needs to load without barriers, answer questions clearly, and show who is behind the business. Consistent details about you on other trusted sites help too. There's no separate trick that replaces this.",
+  },
+  {
+    question: "Do I need a new website for SEO?",
+    answer:
+      "Usually not. I start with the site you have and fix the pages that matter most. If the site is so slow or limited that it blocks progress, I'll show you the evidence before suggesting a rebuild.",
+  },
+  {
+    question: "What do you need from me to start?",
+    answer:
+      "Your website address, access to Google Search Console and Analytics if you have them, and a short list of the services and customers you want more of. If those tools aren't set up, I'll set them up in your name.",
+  },
+];
+
+const page = {
+  crumb: "SEO",
+  topic: "SEO",
+  service: "seo" as const,
+  reviewed: "2026-12-22",
+  schema: {
+    name: "SEO and AI Search Visibility",
+    serviceType: "Search engine optimisation and AI search visibility for small businesses",
+    audience: "Small and growing businesses",
+  },
+  hero: {
+    lines: ["Be the answer", "when customers search."],
+    lead: "People ask Google and AI assistants who to hire before they ask anyone else. I fix what keeps your site hidden, build pages that match what customers type, and show you which searches bring enquiries.",
+    cta: "Check my website",
+    secondary: { label: "See who it's for", href: "#audience-heading" },
+    ticks: ["Google and AI search", "Technical fixes included", "Reports on enquiries, not just clicks"],
+  },
+  console: {
+    heading: "SEO, month one",
+    rows: [
+      { label: "Site audit", detail: "Indexing, speed, broken links", state: "done" as const },
+      { label: "Search terms mapped", detail: "One main topic for each page", state: "done" as const },
+      { label: "Service pages rewritten", detail: "Clear answers, titles and links", state: "live" as const },
+      { label: "Enquiry report", detail: "Searches that led to contact", state: "next" as const },
+    ],
+  },
+  answer: {
+    question: "What does an SEO service do for a small business?",
+    text: "An SEO service helps a business appear when people search for what it sells. The work includes fixing technical problems so Google can read the site, matching each page to a real search, writing useful content, setting up a Google Business Profile where the business qualifies, and tracking which searches lead to enquiries. The same work helps AI assistants find and quote the business.",
+    facts: [
+      { term: "Covers", detail: "Google, Bing and AI answers" },
+      { term: "First results", detail: "Often 3 to 6 months" },
+      { term: "Measured by", detail: "Enquiries, clicks and positions" },
+      { term: "Tools", detail: "Google Search Console and GA4" },
+      { term: "Delivered", detail: "Remotely, for businesses anywhere" },
+    ],
+  },
+  audience: {
+    heading: "Who needs SEO?",
+    intro: "SEO suits businesses whose customers are already searching for what they sell.",
+    items: [
+      { who: "Businesses invisible on Google", sign: "Your site shows up for your company name, but not for the service you offer." },
+      { who: "Local and service businesses", sign: "Competitors appear in the map and the top results, and you're on page three." },
+      { who: "Sites that lost traffic", sign: "Visits dropped after a redesign, a move or a Google update, and nobody can say why." },
+      { who: "Owners paying for every lead", sign: "When the ads stop, the enquiries stop." },
+    ],
+  },
+  problems: {
+    heading: "Why good businesses don't show up in search",
+    intro: [
+      "Google can't recommend a page it can't read or doesn't understand. Many small business sites have both problems without the owner knowing.",
+      "The usual result is a competitor with a clearer website getting the call.",
+    ],
+    items: [
+      { title: "Pages Google can't use", text: "Blocked pages, broken links, missing redirects and slow loading stop good content from being indexed at all." },
+      { title: "Copy that never answers the search", text: "A page that says 'quality solutions' doesn't match someone typing 'emergency plumber near me'. Specific words win." },
+      { title: "No idea what's working", text: "Without tracking, you can't tell whether search brings customers or just visitors, so money goes to the wrong pages." },
+    ],
+  },
+  comparison: {
+    heading: "Hoping to be found versus planning for it",
+    columns: ["Area", "Without SEO", "With IT Support Bee"],
+    rows: [
+      ["Technical health", "Errors nobody has noticed", "Checked, fixed and monitored"],
+      ["Service pages", "General text about the company", "One clear page per service and search"],
+      ["AI answers", "Left to chance", "Clear, quotable answers and business details"],
+      ["Reporting", "Visitor numbers only", "Searches, clicks and enquiries each month"],
+    ],
+  },
+  capabilities: {
+    heading: "What the SEO work includes",
+    intro: "The fixes, the pages and the tracking are handled together, so advice doesn't sit in a report waiting for a developer.",
+    items: [
+      { icon: "lucide:wrench", title: "Technical SEO", text: "Indexing, redirects, speed, mobile layout, sitemap and structured data, fixed on the site itself and checked in Google Search Console." },
+      { icon: "lucide:file-text", title: "Pages and content", text: "Service pages, guides and FAQs written around what customers ask, using your real experience, prices and process wherever you can share them." },
+      { icon: "lucide:map-pin", title: "Local visibility", text: "Google Business Profile setup and clean-up for businesses that serve customers in person, with matching details across the web." },
+      { icon: "lucide:chart-line", title: "Tracking and reports", text: "Search Console and GA4 connected to your forms and calls, with a short monthly report on what moved and what comes next." },
+    ],
+  },
+  process: {
+    heading: "How SEO starts",
+    steps: [
+      { title: "Free video call", text: "We look at your site and your searches together. You leave with the main thing holding it back." },
+      { title: "Audit and plan", text: "You get a ranked list of fixes and pages, with a written price for the work." },
+      { title: "Fix and publish", text: "I fix the technical problems first, then improve or add the pages closest to bringing enquiries." },
+      { title: "Report and adjust", text: "Each month you see what changed in search, and we choose the next pages from real data." },
+    ],
+  },
+  cta: {
+    heading: "What should people find you for?",
+    text: "Send your website address and the service you want more of. I'll reply with what's holding the page back and what I'd fix first.",
+    button: "Check my website",
+    reassure: ["Free video call to start", "No ranking promises I can't keep", "Your accounts and data stay yours"],
+  },
+  byline: {
+    role: "founder of IT Support Bee",
+    note: "You work directly with me, not an account manager.",
+  },
+};
+---
+
+<ServicePage title={title} description={description} faqs={faqs} caseStudies={[]} {...page} />
