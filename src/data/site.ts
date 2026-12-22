@@ -1,11 +1,16 @@
 export const site = {
   name: "Mushfiqur Rahman",
-  role: "Microsoft 365 & Google Workspace Email Consultant",
-  bio: "I help small businesses migrate, secure, and fix their business email. I specialize in Microsoft 365 and Google Workspace migrations, SPF, DKIM and DMARC, and remote admin support through IT Support Bee.",
+  role: "Remote IT Support & Automation Consultant",
+  bio: "I help small businesses answer leads faster, cut admin and keep their IT running through IT Support Bee. My background is Microsoft 365 and Google Workspace: migrations, SPF, DKIM and DMARC, and remote admin support.",
   // One consistent entity description, reused in schema and llms.txt.
   entityDescription:
-    "IT Support Bee is the Microsoft 365 and Google Workspace email migration and deliverability consultancy of Mushfiqur Rahman, serving small businesses anywhere, fully remotely.",
+    "IT Support Bee is the remote IT support and automation consultancy of Mushfiqur Rahman, serving small businesses anywhere. It covers lead follow-up and AI automation, websites, SEO, security, and Microsoft 365 and Google Workspace email, all delivered remotely.",
   knowsAbout: [
+    "Remote IT support",
+    "Business automation",
+    "AI assistants for small business",
+    "Website development",
+    "Search engine optimization",
     "Email migration",
     "Microsoft 365",
     "Google Workspace",

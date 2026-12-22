@@ -1,0 +1,144 @@
+---
+import ServicePage from "../../components/ServicePage.astro";
+
+const title = "Small Business Security & Backup | IT Support Bee";
+const description =
+  "Protect your business accounts, email and files: MFA, safer sharing, tested backups and clean staff offboarding for Microsoft 365 and Google Workspace.";
+
+const faqs = [
+  {
+    question: "What security does a small business need first?",
+    answer:
+      "Start with sign-ins. Turn on multi-factor authentication for everyone, protect the administrator accounts, and remove access for people who have left. Then add a separate backup, email authentication and sharing rules. These steps close the gaps attackers use most often against small teams.",
+  },
+  {
+    question: "Doesn't Microsoft or Google already back up my data?",
+    answer:
+      "They keep their service running, but that isn't the same as a backup you control. Deleted files and mailboxes are only recoverable for a limited time. A separate backup lets you restore an email, a folder or a whole account after a mistake, a leaver or an attack.",
+  },
+  {
+    question: "Can you help if our email account has already been hacked?",
+    answer:
+      "Yes. The first steps are to regain control, sign out every session, remove hidden forwarding rules, reset access and check what was sent. After that I close the gap that let it happen. Contact me from a different email address, and never send passwords or recovery codes.",
+  },
+  {
+    question: "Will you make us compliant with GDPR, HIPAA or Cyber Essentials?",
+    answer:
+      "I can set up the technical side these rules ask about, such as MFA, access control, backup and offboarding. I don't give legal advice or issue certificates, so your adviser or assessor makes the final call.",
+  },
+  {
+    question: "Can you guarantee we won't be hacked?",
+    answer:
+      "No, and nobody honestly can. Good security makes an attack much less likely to work and makes recovery faster if one does.",
+  },
+];
+
+const page = {
+  crumb: "Security and backup",
+  topic: "security and backup",
+  service: "security" as const,
+  reviewed: "2026-12-22",
+  schema: {
+    name: "Small Business Security and Backup",
+    serviceType: "Account security, backup and access management for Microsoft 365 and Google Workspace",
+    audience: "Small and growing businesses",
+  },
+  hero: {
+    lines: ["One stolen password", "shouldn't stop your business."],
+    lead: "Most small businesses run on a few cloud accounts. If one is hacked, invoices, client files and email are all exposed. I check where you're open, fix the biggest gaps first, and make sure you can get your data back.",
+    cta: "Book a security check",
+    secondary: { label: "See who it's for", href: "#audience-heading" },
+    ticks: ["MFA for the whole team", "Backups tested, not assumed", "Leavers locked out the same day"],
+  },
+  console: {
+    heading: "Security check, small team",
+    rows: [
+      { label: "Admin accounts protected", detail: "Separate logins, MFA required", state: "done" as const },
+      { label: "Old accounts removed", detail: "Former staff and unused apps", state: "done" as const },
+      { label: "Backup running", detail: "Email, files and calendars", state: "live" as const },
+      { label: "Restore test", detail: "One mailbox, one folder", state: "next" as const },
+    ],
+  },
+  answer: {
+    question: "What does small business security and backup include?",
+    text: "Small business security and backup covers the cloud accounts a company depends on: multi-factor authentication, protected administrator logins, controlled file sharing, email authentication, access removal when staff leave, and a separate copy of email and files that can be restored. For a small team it starts with a check of the current settings, then fixes in order of risk.",
+    facts: [
+      { term: "Covers", detail: "Microsoft 365, Google Workspace" },
+      { term: "Starts with", detail: "A check of your current settings" },
+      { term: "You get", detail: "Fixes ranked by risk" },
+      { term: "Backup", detail: "Set up and restore-tested" },
+      { term: "Delivered", detail: "Remotely, for businesses anywhere" },
+    ],
+  },
+  audience: {
+    heading: "Who needs a security check?",
+    intro: "You don't need an IT department to be a target. These are the signs it's time.",
+    items: [
+      { who: "Teams that share passwords", sign: "Several people use the same login, and nobody knows who still has it." },
+      { who: "Businesses with staff turnover", sign: "Someone left months ago and their email or file access may still work." },
+      { who: "Firms holding client records", sign: "Legal, health or financial files sit in shared folders that anyone with the link can open." },
+      { who: "Anyone asked to prove their security", sign: "A client, insurer or partner sent a security form and you're not sure how to answer it." },
+    ],
+  },
+  problems: {
+    heading: "How small businesses lose control of their data",
+    intro: [
+      "Most incidents don't start with clever hacking. They start with a reused password, a convincing email or an old account nobody closed.",
+      "The damage comes from how long it goes unnoticed, and from finding out too late that there was no backup.",
+    ],
+    items: [
+      { title: "One password opens everything", text: "Without MFA, a leaked password gives an attacker your email, files and contacts, and lets them reset your other accounts." },
+      { title: "Fake invoices from your real address", text: "Attackers sit quietly in a mailbox, then send clients new bank details. The email looks genuine because it came from you." },
+      { title: "Backup is assumed, not checked", text: "Many owners believe the cloud keeps everything forever. They find out it doesn't on the day they need a file back." },
+    ],
+  },
+  comparison: {
+    heading: "Default settings versus a protected setup",
+    columns: ["Area", "Left on default", "After setup by IT Support Bee"],
+    rows: [
+      ["Sign-in", "Password only for some users", "MFA for everyone, admins protected"],
+      ["Staff leaving", "Access removed when remembered", "A checklist completed the same day"],
+      ["File sharing", "Open links nobody tracks", "Sharing limited and reviewed"],
+      ["Recovery", "Limited recycle bin", "Separate backup with a tested restore"],
+    ],
+  },
+  capabilities: {
+    heading: "What I protect",
+    intro: "Practical protection sized for a small team, using what you already pay for where possible.",
+    items: [
+      { icon: "lucide:key-round", title: "Sign-in and admin protection", text: "MFA rollout your team can follow, separate administrator accounts, safe recovery options and rules that block risky sign-ins where your plan supports them." },
+      { icon: "lucide:database-backup", title: "Backup and restore tests", text: "A separate backup of email, files and calendars, with a real restore carried out in front of you so you know it works." },
+      { icon: "lucide:user-minus", title: "Access and offboarding", text: "A review of who can open what, removal of old accounts and connected apps, and a same-day process for people who leave." },
+      { icon: "lucide:mail-warning", title: "Email fraud protection", text: "SPF, DKIM and DMARC to make your domain harder to fake, checks for hidden forwarding rules, and simple guidance on spotting fake invoices." },
+    ],
+  },
+  process: {
+    heading: "How a security check runs",
+    steps: [
+      { title: "Free video call", text: "Tell me what you use and what worries you. I'll ask a few questions that show where the risk is." },
+      { title: "Settings review", text: "I check accounts, sign-in, sharing, email and backup, using limited access you grant and can remove." },
+      { title: "Fix the biggest gaps first", text: "You get a short ranked list with a fixed quote. We start with what matters most." },
+      { title: "Test and maintain", text: "I test a restore, hand over the checklist, and can review settings monthly if you want." },
+    ],
+  },
+  cta: {
+    heading: "Would you know if someone was in your email?",
+    text: "Tell me how many people you have and whether you use Microsoft 365 or Google Workspace. I'll reply with the first three things I'd check. Please don't send passwords or codes.",
+    button: "Book a security check",
+    reassure: ["Free video call to start", "Written quote before any work", "Access you can remove at any time"],
+  },
+};
+---
+
+<ServicePage
+  title={title}
+  description={description}
+  faqs={faqs}
+  caseStudies={[
+    "mfa-rollout-small-business",
+    "microsoft-365-google-workspace-backup",
+    "hacked-business-email-account-what-to-do",
+    "microsoft-365-employee-offboarding-checklist",
+  ]}
+  {...page}
+/>

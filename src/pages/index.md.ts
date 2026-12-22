@@ -5,7 +5,7 @@ import { site } from "../data/site";
 export function GET() {
   const markdown =
     [
-      "# Business Email Support & Migration | IT Support Bee",
+      "# Remote IT Support & AI Automation | IT Support Bee",
       `Canonical: ${site.website}/`,
       site.bio,
       "## Services",

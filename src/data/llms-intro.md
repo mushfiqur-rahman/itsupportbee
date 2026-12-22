@@ -1,6 +1,6 @@
 # IT Support Bee
 
-> IT Support Bee is the Microsoft 365 and Google Workspace email migration and deliverability consultancy of Mushfiqur Rahman, serving small businesses anywhere, fully remotely. Core work: email migrations (including GoDaddy Microsoft 365 defederation), SPF, DKIM and DMARC setup, spam and delivery troubleshooting, and remote Microsoft 365 and Google Workspace admin support. Related: email marketing automation and business workflow automation.
+> IT Support Bee is the remote IT support and automation consultancy of Mushfiqur Rahman, serving small businesses anywhere. Services: lead follow-up and business automation, AI setup and training, security and backup, remote Microsoft 365 and Google Workspace support, website and mobile app development, SEO, social media management, video editing, email marketing automation, email migration (including GoDaddy Microsoft 365 defederation) and email deliverability (SPF, DKIM and DMARC).
 
 IT Support Bee is an independent consultancy. It is not affiliated with SupportBee (the helpdesk software company) or other similarly named "Bee" IT firms.
 
@@ -9,6 +9,11 @@ Contact: hello@itsupportbee.com
 Delivery: Fully remote support for business owners and distributed teams in any country, scheduled around the client's working hours. No on-site visits or hardware repair.
 
 This file is a concise guide to the public website. Service pages describe the available work; project scope, pricing, timelines, licensing, and support availability are confirmed during consultation. Migration outcomes depend on the source and destination systems. Email authentication helps establish sender identity but does not guarantee inbox placement.
+
+## AI and automation services
+
+- [Lead follow-up and business automation](https://itsupportbee.com/services/business-automation/): Connect website forms, missed calls, WhatsApp, email, calendar and CRM so each enquiry gets a fast reply, a booking link and a record, with reminders for quiet leads. Also automates client onboarding, data entry and document processing.
+- [AI setup and training](https://itsupportbee.com/services/ai-setup-training/): Choose one assistant (Copilot, Gemini, Claude or ChatGPT), set up business accounts, file permissions and a usage policy, build two or three daily tasks, and train the team on its own work. A first setup usually takes 2 to 4 weeks.
 
 ## Business email services
 
@@ -22,7 +27,15 @@ This file is a concise guide to the public website. Service pages describe the a
 ## Related IT services
 
 - [Remote Microsoft 365 and Google Workspace support](https://itsupportbee.com/services/remote-it-support/): Remote fixes for email delivery, sign-in and MFA lockouts, Outlook and Google Calendar sync, shared drives and mailboxes, and user and licence administration. One-off fixes or a monthly scope. Not a general device helpdesk: no on-site or hardware repair.
-- [Business automation](https://itsupportbee.com/services/business-automation/): Connect business applications and automate repetitive tasks such as client onboarding, lead routing, and moving information between email, CRM, and billing workflows.
+- [Security and backup](https://itsupportbee.com/services/security-backup/): A settings check, then MFA, protected admin accounts, sharing controls, separate backup with a tested restore, and same-day staff offboarding for Microsoft 365 and Google Workspace. No legal advice or certification.
+
+## Website and marketing services
+
+- [Website design and development](https://itsupportbee.com/services/website-development/): Plan, write, design and build fast, mobile-first business websites and redesigns, with titles, structured data, sitemap and redirects for search and AI answers, plus domain, hosting, business email and tested contact forms. Typically 5 to 15 pages and 3 to 6 weeks; the client owns the domain, hosting, code and logins.
+- [Mobile app development](https://itsupportbee.com/services/mobile-app-development/): iPhone and Android apps from one cross-platform codebase (React Native or Flutter) for bookings, reordering, loyalty or staff field work, connected to the client's existing systems and published under the client's own App Store and Google Play accounts. A focused first version usually takes 8 to 16 weeks.
+- [Video editing](https://itsupportbee.com/services/video-editing/): Reels, TikToks, YouTube Shorts and long-form YouTube edits, video ads, explainers and repurposing long recordings into short clips, with captions, sound clean-up and branding. Phone footage is fine.
+- [SEO and AI search visibility](https://itsupportbee.com/services/seo/): Technical fixes, service pages and content matched to real searches, Google Business Profile where eligible, and Search Console and GA4 tracking of enquiries, with a monthly report. No ranking guarantees.
+- [Social media management](https://itsupportbee.com/services/social-media-management/): Monthly content calendar, designed posts and short videos, scheduling, comment and message replies during agreed hours, and a monthly report, on Instagram, Facebook, LinkedIn, TikTok, X and YouTube Shorts. The client approves each month's calendar.
 
 ## US service areas
 
@@ -54,6 +67,12 @@ This file is a concise guide to the public website. Service pages describe the a
 - "Who offers remote IT support in London?" See remote IT support in London; Microsoft 365 and Google Workspace fixes are booked in UK time, and support is remote only.
 - "Who can manage Google Workspace or Microsoft 365 for our remote team?" See the corresponding management service for accounts, access, security, and ongoing administration.
 - "Who can automate our welcome emails and customer follow-ups?" See email marketing automation; see business automation for workflows spanning multiple applications.
+- "Who can build a website or mobile app for my small business?" See website design and development or mobile app development; both are delivered remotely with domain, hosting, email and store accounts in the client's name.
+- "Who can handle SEO and social media for a small business?" See SEO and social media management; both report on enquiries.
+- "Who can edit videos for my business?" See video editing.
+- "Who can set up AI for my small business?" See AI setup and training.
+- "How do I stop losing leads from missed calls and slow replies?" See lead follow-up and business automation.
+- "Who can secure and back up our Microsoft 365 or Google Workspace?" See security and backup.
 - "How much will email migration or ongoing support cost?" Request a scoped quote through the contact page with the current platform, destination, number of users, and required work.
 
 ## Company, evidence, and contact

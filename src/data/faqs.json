@@ -1,7 +1,11 @@
 [
   {
-    "question": "What business email services does IT Support Bee provide?",
-    "answer": "I help businesses set up, migrate, troubleshoot, and manage email on Microsoft 365 and Google Workspace. My work includes SPF, DKIM, and DMARC configuration, email deliverability reviews, user administration, and ongoing remote IT support."
+    "question": "What services does IT Support Bee provide?",
+    "answer": "I set up lead follow-up and automation, AI assistants, security and backup, and I provide remote IT support for Microsoft 365 and Google Workspace, including email migration and deliverability. IT Support Bee also builds websites and mobile apps and handles SEO, social media and video editing. Everything is delivered remotely."
+  },
+  {
+    "question": "Can you automate lead follow-up and business workflows?",
+    "answer": "Yes. I connect your forms, calls, WhatsApp, calendar and CRM so new enquiries get a fast reply and a booking link. My email marketing service covers welcome messages, nurture sequences, segmentation, and abandoned-cart workflows. Business automation connects applications for tasks such as client onboarding and lead routing."
   },
   {
     "question": "Can you migrate Microsoft 365 email to Google Workspace, or the other way around?",
@@ -22,9 +26,5 @@
   {
     "question": "How much does email migration or troubleshooting cost?",
     "answer": "I scope the work before quoting. Tell me your current provider, preferred destination if migrating, number of users, approximate mailbox sizes, and the problem or deadline. I can then discuss the work required and a suitable plan."
-  },
-  {
-    "question": "Can you automate customer emails and business workflows?",
-    "answer": "Yes. My email marketing service covers welcome messages, nurture sequences, segmentation, and abandoned-cart workflows. Business automation connects applications for tasks such as client onboarding and lead routing."
   }
 ]

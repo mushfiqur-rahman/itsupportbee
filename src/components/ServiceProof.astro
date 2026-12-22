@@ -11,9 +11,19 @@ interface Props {
   caseStudies?: string[];
   /** ISO date this page was last reviewed for accuracy. */
   reviewed: string;
+  /** Role shown after the name, and one line on who the client deals with. */
+  byline?: { role: string; note: string };
 }
 
-const { service, caseStudies = [], reviewed } = Astro.props;
+const {
+  service,
+  caseStudies = [],
+  reviewed,
+  byline = {
+    role: "Microsoft 365 & Google Workspace email consultant",
+    note: "You work directly with me, not a call centre.",
+  },
+} = Astro.props;
 const reviews = testimonials
   .filter((t) => t.services.includes(service))
   .slice(0, 3);
@@ -53,10 +63,10 @@ const reviewedLabel = new Date(reviewed).toLocaleDateString("en-US", {
           <a href="/about/" class="underline underline-offset-4">
             {site.name}
           </a>
-          , Microsoft 365 &amp; Google Workspace email consultant
+          , {byline.role}
         </p>
         <p class="text-sm text-slate-300">
-          You work directly with me, not a call centre. Page reviewed for
+          {byline.note} Page reviewed for
           accuracy on <time datetime={reviewed}>{reviewedLabel}</time>.
         </p>
       </div>

@@ -1,0 +1,137 @@
+---
+import ServicePage from "../../components/ServicePage.astro";
+
+const title = "Business Website Design & Development | IT Support Bee";
+const description =
+  "Fast, search-ready business websites that explain what you do and turn visitors into enquiries, with hosting, email and forms set up properly.";
+
+const faqs = [
+  {
+    question: "How long does it take to build a business website?",
+    answer:
+      "A focused small business site of five to ten pages usually takes three to six weeks from the first call to launch. Most of that time depends on how quickly content and feedback come back. You get a written timeline with the quote, before any work starts.",
+  },
+  {
+    question: "Will my new website show up on Google?",
+    answer:
+      "Every site is built with the technical basics search engines and AI assistants look for: fast pages, one clear heading per page, titles and descriptions, structured data, a sitemap and clean links. Nobody can promise a ranking position, but the site will not hold you back, and we can add ongoing SEO when you want more traffic.",
+  },
+  {
+    question: "Can you redesign my existing website instead of starting again?",
+    answer:
+      "Yes. We start by checking what already works, such as pages that bring visitors from Google, and keep those addresses or redirect them properly. Then we rebuild the design, speed and enquiry paths around them, so you do not lose the traffic you already have.",
+  },
+  {
+    question: "Who owns the website, the domain and the hosting?",
+    answer:
+      "You do. The domain, hosting, code and every login are registered to your business. If you ever move to someone else, you take the whole site with you.",
+  },
+  {
+    question: "Can I update the website myself after launch?",
+    answer:
+      "Yes. If you want to edit text, blog posts or images yourself, we set up a simple editor and show you how to use it. If you would rather not, we can handle updates on a monthly plan.",
+  },
+];
+
+const page = {
+  crumb: "Website development",
+  topic: "website development",
+  service: "web" as const,
+  reviewed: "2026-12-18",
+  schema: {
+    name: "Website Design and Development",
+    serviceType: "Business website design, development and redesign",
+    audience: "Small and growing businesses",
+  },
+  hero: {
+    lines: ["A website that wins work,", "not just one that exists."],
+    lead: "Most visitors decide in a few seconds whether to stay. We design and build fast, clear business websites that tell people what you do, show them why to trust you, and make it easy to get in touch.",
+    cta: "Plan my website",
+    secondary: { label: "See who it's for", href: "#audience-heading" },
+    ticks: ["Built for Google and AI search", "Fast on any phone", "Forms that reach your inbox"],
+  },
+  console: {
+    heading: "Your new site, before launch",
+    rows: [
+      { label: "Pages written to sell", detail: "Services, about, proof and contact", state: "done" as const },
+      { label: "Speed checked on mobile", detail: "Images compressed, no heavy plugins", state: "done" as const },
+      { label: "Search basics in place", detail: "Titles, schema, sitemap, redirects", state: "live" as const },
+      { label: "Enquiry form tested", detail: "Lands in your inbox, not spam", state: "next" as const },
+    ],
+  },
+  answer: {
+    question: "What does website development for a small business include?",
+    text: "Website development for a small business covers planning the pages, writing or shaping the copy, designing the look, building the site so it loads fast on phones, and setting up the technical basics for search: titles, structured data, a sitemap and redirects. It also includes the parts owners often forget, such as a domain, hosting, a business email address and a contact form that actually delivers.",
+    facts: [
+      { term: "Typical size", detail: "5 to 15 pages, plus a blog if needed" },
+      { term: "Timeline", detail: "Usually 3 to 6 weeks to launch" },
+      { term: "Built for", detail: "Phones first, Google and AI search" },
+      { term: "You own", detail: "Domain, hosting, code and logins" },
+      { term: "Delivered", detail: "Remotely, for businesses anywhere" },
+    ],
+  },
+  audience: {
+    heading: "Who needs a new website?",
+    intro: "If any of these sound like your business, your website is probably costing you enquiries right now.",
+    items: [
+      { who: "A new business", sign: "People ask for your website and you send them a social media page instead." },
+      { who: "An established business with an old site", sign: "It was built years ago, looks dated on a phone, and nobody remembers the login." },
+      { who: "A service business that relies on referrals", sign: "People hear about you, look you up, and you never hear from them again." },
+      { who: "A business running ads", sign: "You are paying for clicks that land on a slow page with no clear next step." },
+    ],
+  },
+  problems: {
+    heading: "Why most small business websites lose customers",
+    intro: [
+      "Your website is often the first impression, and people judge it quickly. A slow, confusing or dated site tells a visitor you might be the same, and they go back to search for the next result.",
+      "The cost is invisible. You never see the people who left, so the website feels fine while it quietly sends work to competitors.",
+    ],
+    items: [
+      { title: "It doesn't say what you do", text: "The homepage talks about passion and quality but never says plainly who you help, with what, and where. Visitors have to work it out, and most won't." },
+      { title: "It's slow and awkward on phones", text: "Most visitors arrive on a phone. Large images, page builders and pop-ups make the site crawl, and a slow page loses people before it has even loaded." },
+      { title: "It has no clear next step", text: "There is no obvious button, the form is buried, or enquiries go to an old inbox nobody checks. Interested people give up." },
+    ],
+  },
+  comparison: {
+    heading: "What changes with a properly built website",
+    columns: ["Area", "Typical small business site", "Built by IT Support Bee"],
+    rows: [
+      ["First five seconds", "A slogan and a stock photo", "A plain headline saying who you help and how"],
+      ["Speed on a phone", "Heavy builder, slow to load", "Lightweight pages that load quickly"],
+      ["Search and AI answers", "Missing titles, no structured data", "Titles, schema, sitemap and clear answers set up"],
+      ["Enquiries", "Form emails land in spam or nowhere", "Tested form, authenticated email, instant alert"],
+    ],
+  },
+  capabilities: {
+    heading: "How we build a website that brings in work",
+    intro: "Design, copy, speed, search and the email behind the form, handled together so nothing is left half done.",
+    items: [
+      { icon: "lucide:layout-template", title: "Pages planned around your customers", text: "We map the questions your customers ask before they buy, then plan one page for each service, a page that proves you're trustworthy, and a contact page that removes every reason to hesitate." },
+      { icon: "lucide:gauge", title: "Fast, mobile-first build", text: "Sites are built lean, with compressed images and no unnecessary plugins, so they load quickly on a phone signal. Speed helps visitors stay and helps search engines rank the page." },
+      { icon: "lucide:search-check", title: "Search and AI visibility from day one", text: "Every page gets a clear title, description, heading structure and structured data, plus a sitemap and redirects from any old pages. Short, direct answers help Google and AI assistants quote you." },
+      { icon: "lucide:mail-check", title: "Domain, hosting and email wired up", text: "Because IT Support Bee also runs business email, we set up the domain, SSL, a professional address and SPF, DKIM and DMARC, so form notifications and replies don't end up in spam." },
+    ],
+  },
+  process: {
+    heading: "How a website project runs",
+    steps: [
+      { title: "Free video call", text: "Tell us what you sell, who buys it and what your current site gets wrong. You leave with honest advice, even if you don't hire us." },
+      { title: "Plan and fixed quote", text: "You get a page plan, a timeline and a written price before anything starts. No surprise invoices." },
+      { title: "Design and build", text: "You review the design and copy on a private preview link and ask for changes before anything goes live." },
+      { title: "Launch and hand over", text: "We launch, test the forms, submit the sitemap to Google, and hand you every login. Ongoing care is optional." },
+    ],
+  },
+  cta: {
+    heading: "Ready for a website that earns its keep?",
+    text: "Send a link to your current site, or tell us about the business if you don't have one yet. We'll reply with what we'd change first and why.",
+    button: "Plan my website",
+    reassure: ["Free video call to start", "Written quote before any work", "You own every file and login"],
+  },
+  byline: {
+    role: "founder of IT Support Bee",
+    note: "You deal with Mushfiqur directly, from the first call to launch.",
+  },
+};
+---
+
+<ServicePage title={title} description={description} faqs={faqs} caseStudies={[]} {...page} />

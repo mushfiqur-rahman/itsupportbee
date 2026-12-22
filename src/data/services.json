@@ -1,44 +1,100 @@
 [
   {
-    "title": "Email Migration",
-    "desc": "Move between Microsoft 365, Google Workspace, and legacy email systems with a planned cutover and checks on supported mailbox data.",
-    "href": "/services/email-migration/",
-    "icon": "lucide:mail-plus"
-  },
-  {
-    "title": "Email Deliverability",
-    "desc": "Business emails going to spam? Get help with SPF, DKIM, DMARC, sender reputation, and delivery troubleshooting.",
-    "href": "/services/email-deliverability/",
-    "icon": "lucide:shield-check"
-  },
-  {
-    "title": "Google Workspace Management",
-    "desc": "Get help with Gmail, user accounts, shared files, access security, and employee onboarding and offboarding.",
-    "href": "/services/workspace-management/",
-    "icon": "lucide:layout-dashboard"
-  },
-  {
-    "title": "Microsoft 365 Management",
-    "desc": "Manage Microsoft 365 accounts, licenses, secure access, and supported devices with Intune and Entra ID.",
-    "href": "/services/microsoft-365-management/",
-    "icon": "lucide:monitor-smartphone"
-  },
-  {
-    "title": "Email Marketing Automation",
-    "desc": "Connect lead capture, audience segments, welcome emails, and follow-up sequences into a working email marketing system.",
-    "href": "/services/email-marketing/",
-    "icon": "lucide:mail"
-  },
-  {
-    "title": "Business Automation",
-    "desc": "Connect your CRM, email, and business applications to reduce repetitive data entry and streamline client onboarding.",
+    "title": "Lead Follow-Up & Business Automation",
+    "desc": "Answer every form, call and message fast, book the meeting, update your CRM, and stop retyping the same details between apps.",
     "href": "/services/business-automation/",
-    "icon": "lucide:bot"
+    "icon": "lucide:bot",
+    "group": "automate"
+  },
+  {
+    "title": "AI Setup & Training",
+    "desc": "Choose the right AI assistant, connect it to your work safely, and train your team on the daily tasks where it saves time.",
+    "href": "/services/ai-setup-training/",
+    "icon": "lucide:sparkles",
+    "group": "automate"
   },
   {
     "title": "Remote Microsoft 365 & Workspace Support",
     "desc": "Remote fixes for email, sign-in and MFA, calendars, shared files, users and licences in Microsoft 365 and Google Workspace.",
     "href": "/services/remote-it-support/",
-    "icon": "lucide:headset"
+    "icon": "lucide:headset",
+    "group": "run"
+  },
+  {
+    "title": "Security & Backup",
+    "desc": "Lock down sign-ins, back up email and files, and remove access when people leave, before a hacked account stops your business.",
+    "href": "/services/security-backup/",
+    "icon": "lucide:shield-check",
+    "group": "run"
+  },
+  {
+    "title": "Website Design & Development",
+    "desc": "A fast, search-ready business website that explains what you do and turns visitors into enquiries, with hosting, email and forms wired up properly.",
+    "href": "/services/website-development/",
+    "icon": "lucide:app-window",
+    "group": "grow"
+  },
+  {
+    "title": "SEO & AI Search Visibility",
+    "desc": "Get found on Google and in AI answers with technical fixes, clear service pages, useful content and enquiry tracking.",
+    "href": "/services/seo/",
+    "icon": "lucide:search",
+    "group": "grow"
+  },
+  {
+    "title": "Mobile App Development",
+    "desc": "iPhone and Android apps for bookings, ordering, loyalty or internal tools, built from one codebase and published to the App Store and Google Play.",
+    "href": "/services/mobile-app-development/",
+    "icon": "lucide:smartphone",
+    "group": "grow"
+  },
+  {
+    "title": "Social Media Management",
+    "desc": "A monthly content calendar, designed posts and short videos, scheduling and comment replies across Instagram, Facebook, LinkedIn and TikTok.",
+    "href": "/services/social-media-management/",
+    "icon": "lucide:messages-square",
+    "group": "grow"
+  },
+  {
+    "title": "Video Editing",
+    "desc": "Short-form reels, ads, explainers and YouTube edits with captions, cuts and sound that keep people watching to the end.",
+    "href": "/services/video-editing/",
+    "icon": "lucide:clapperboard",
+    "group": "grow"
+  },
+  {
+    "title": "Microsoft 365 Management",
+    "desc": "Manage Microsoft 365 accounts, licenses, secure access, and supported devices with Intune and Entra ID.",
+    "href": "/services/microsoft-365-management/",
+    "icon": "lucide:monitor-smartphone",
+    "group": "run"
+  },
+  {
+    "title": "Google Workspace Management",
+    "desc": "Get help with Gmail, user accounts, shared files, access security, and employee onboarding and offboarding.",
+    "href": "/services/workspace-management/",
+    "icon": "lucide:layout-dashboard",
+    "group": "run"
+  },
+  {
+    "title": "Email Marketing Automation",
+    "desc": "Connect lead capture, audience segments, welcome emails, and follow-up sequences into a working email marketing system.",
+    "href": "/services/email-marketing/",
+    "icon": "lucide:mail",
+    "group": "automate"
+  },
+  {
+    "title": "Email Migration",
+    "desc": "Move between Microsoft 365, Google Workspace, and legacy email systems with a planned cutover and checks on supported mailbox data.",
+    "href": "/services/email-migration/",
+    "icon": "lucide:mail-plus",
+    "group": "run"
+  },
+  {
+    "title": "Email Deliverability",
+    "desc": "Business emails going to spam? Get help with SPF, DKIM, DMARC, sender reputation, and delivery troubleshooting.",
+    "href": "/services/email-deliverability/",
+    "icon": "lucide:mail-check",
+    "group": "run"
   }
 ]

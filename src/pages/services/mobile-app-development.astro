@@ -1,0 +1,137 @@
+---
+import ServicePage from "../../components/ServicePage.astro";
+
+const title = "Mobile App Development for Small Businesses | IT Support Bee";
+const description =
+  "iPhone and Android apps for bookings, ordering, loyalty and staff tools, built from one codebase, published to both stores and supported after launch.";
+
+const faqs = [
+  {
+    question: "Does my small business really need a mobile app?",
+    answer:
+      "Not always. An app makes sense when customers come back often, for example to book, reorder, check in or collect rewards, or when your staff need a tool in the field. If people only visit once, a fast website usually does the job for less money. We will tell you honestly which one fits on the first call.",
+  },
+  {
+    question: "Can you build one app for both iPhone and Android?",
+    answer:
+      "Yes. We build with a cross-platform framework such as React Native or Flutter, so one codebase produces both the iPhone and Android versions. That keeps the cost and the maintenance lower than building two separate apps.",
+  },
+  {
+    question: "How long does it take to build a mobile app?",
+    answer:
+      "A focused first version with a few core features usually takes eight to sixteen weeks, including App Store and Google Play review. We recommend launching a small version first, learning from real users, and then adding features.",
+  },
+  {
+    question: "Who publishes the app and who owns it?",
+    answer:
+      "The app is published under your own Apple and Google developer accounts, so it belongs to your business. You also own the source code and the backend accounts. We handle the submission and the store listing for you.",
+  },
+  {
+    question: "What happens after the app launches?",
+    answer:
+      "Apple and Google update their systems every year, so apps need regular care. We offer a monthly plan for updates, fixes, store compliance and small improvements, or you can take the code to another team.",
+  },
+];
+
+const page = {
+  crumb: "Mobile app development",
+  topic: "mobile app development",
+  service: "app" as const,
+  reviewed: "2026-12-18",
+  schema: {
+    name: "Mobile App Development",
+    serviceType: "iOS and Android mobile app design and development",
+    audience: "Small and growing businesses",
+  },
+  hero: {
+    lines: ["Put your business", "on their home screen."],
+    lead: "A website gets visited once. An app stays on the phone, sends a reminder at the right moment, and makes booking or reordering take one tap. We design and build iPhone and Android apps that customers keep and staff actually use.",
+    cta: "Talk through my app idea",
+    secondary: { label: "See who it's for", href: "#audience-heading" },
+    ticks: ["iPhone and Android, one codebase", "Published under your accounts", "Support after launch"],
+  },
+  console: {
+    heading: "Your app, version 1",
+    rows: [
+      { label: "Core screens designed", detail: "Sign-in, booking, account", state: "done" as const },
+      { label: "Backend connected", detail: "Your bookings, orders or CRM", state: "done" as const },
+      { label: "Beta with real users", detail: "TestFlight and Play testing", state: "live" as const },
+      { label: "Store submission", detail: "App Store and Google Play", state: "next" as const },
+    ],
+  },
+  answer: {
+    question: "What is mobile app development for a small business?",
+    text: "Mobile app development for a small business means designing, building and publishing an app for iPhone and Android that does one job well for your customers or staff, such as booking appointments, reordering, collecting loyalty rewards or logging field work. It includes the screens, the backend that stores the data, push notifications, the App Store and Google Play listings, and updates after launch.",
+    facts: [
+      { term: "Platforms", detail: "iPhone (iOS) and Android" },
+      { term: "Built with", detail: "One cross-platform codebase" },
+      { term: "First version", detail: "Usually 8 to 16 weeks" },
+      { term: "You own", detail: "Code, store accounts and data" },
+      { term: "Delivered", detail: "Remotely, for businesses anywhere" },
+    ],
+  },
+  audience: {
+    heading: "Who needs a mobile app?",
+    intro: "Apps pay off when people come back again and again. These are the businesses we see get the most from one.",
+    items: [
+      { who: "Salons, clinics, gyms and studios", sign: "Clients book by phone or message, and no-shows cost you every week." },
+      { who: "Restaurants, cafés and shops", sign: "Regulars reorder the same things, and delivery platforms take a cut of every order." },
+      { who: "Field service and trade businesses", sign: "Staff send job notes and photos on WhatsApp, and things get lost." },
+      { who: "Founders with a product idea", sign: "You need a first version real users can try, without a big agency budget." },
+    ],
+  },
+  problems: {
+    heading: "Why businesses lose repeat customers without an app",
+    intro: [
+      "Your best customers are the ones who come back. Every extra step between wanting to buy again and actually buying again loses some of them to whoever is easier.",
+      "Many owners delay because they've heard apps are expensive and risky. Done badly, they are. Done in small steps, they're one of the few channels you fully own.",
+    ],
+    items: [
+      { title: "Booking and reordering take too long", text: "Calling, waiting for a reply or filling the same form again pushes people to a competitor who makes it one tap." },
+      { title: "You can't reach customers directly", text: "Social platforms decide who sees your posts and emails get buried. A push notification lands on the lock screen." },
+      { title: "Third-party apps own your customers", text: "Marketplaces and delivery apps take a commission and keep the customer data. Your own app keeps both." },
+    ],
+  },
+  comparison: {
+    heading: "Life without an app, and with one",
+    columns: ["Task", "Without your own app", "With an app from IT Support Bee"],
+    rows: [
+      ["Booking or ordering", "Calls, DMs and back-and-forth", "Done in a few taps, any time of day"],
+      ["Bringing customers back", "Hoping they remember you", "Reminders and offers by push notification"],
+      ["Customer data", "Held by marketplaces and platforms", "Stored in your own accounts"],
+      ["Staff field work", "Notes and photos lost in chat apps", "Logged in one place, synced to the office"],
+    ],
+  },
+  capabilities: {
+    heading: "How we build an app people keep",
+    intro: "A small, useful first version, built to grow, with the IT side handled by the same team.",
+    items: [
+      { icon: "lucide:pencil-ruler", title: "Product scoping and design", text: "We start with the one job the app must do brilliantly, then design simple screens around it. You see clickable designs before any code is written." },
+      { icon: "lucide:smartphone", title: "Cross-platform development", text: "One codebase builds both the iPhone and Android apps, with sign-in, payments, bookings and push notifications as needed. Fewer moving parts, lower cost to run." },
+      { icon: "lucide:server-cog", title: "Backend and integrations", text: "The app connects to the tools you already use, such as your booking system, CRM, Google Workspace or Microsoft 365, so the office sees what happens in the app." },
+      { icon: "lucide:rocket", title: "Store launch and ongoing care", text: "We prepare the App Store and Google Play listings, handle review, and keep the app working through each year's iOS and Android updates." },
+    ],
+  },
+  process: {
+    heading: "How an app project runs",
+    steps: [
+      { title: "Free video call", text: "Talk through the idea. We'll tell you honestly if a website or an automation would solve it for less." },
+      { title: "Scope and fixed quote", text: "You get a feature list for version 1, clickable designs, a timeline and a written price." },
+      { title: "Build and test", text: "You try each build on your own phone and invite a few real customers to test before launch." },
+      { title: "Launch and improve", text: "We publish to both stores, watch how people use it, and plan the next features with you." },
+    ],
+  },
+  cta: {
+    heading: "Got an app idea, or a problem an app could solve?",
+    text: "Describe what customers or staff struggle with today. We'll reply with whether an app is the right answer and what a sensible first version would include.",
+    button: "Talk through my app idea",
+    reassure: ["Free video call to start", "Written quote before any work", "You own the code and store accounts"],
+  },
+  byline: {
+    role: "founder of IT Support Bee",
+    note: "You deal with Mushfiqur directly, from the first call to launch.",
+  },
+};
+---
+
+<ServicePage title={title} description={description} faqs={faqs} caseStudies={[]} {...page} />
