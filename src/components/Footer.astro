@@ -138,7 +138,8 @@ const organization = {
     background: #0c071b;
     color: #f8f5ff;
     border-top: 1px solid var(--line);
-    padding: 32px 24px 16px;
+    /* Bottom space keeps the last row clear of the WhatsApp button. */
+    padding: 32px 24px 96px;
     font-size: 1rem;
     line-height: 1.6;
   }
@@ -319,7 +320,7 @@ const organization = {
   }
   @media (max-width: 700px) {
     .bee-footer {
-      padding: 24px 20px 16px;
+      padding: 24px 20px 84px;
     }
     .footer-grid {
       gap: 20px;
