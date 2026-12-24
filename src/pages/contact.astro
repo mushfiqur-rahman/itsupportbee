@@ -5,14 +5,14 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { Icon } from "astro-icon/components";
 import { bookingUrl } from "../data/booking";
-import { site } from "../data/site";
+import { site, whatsappUrl } from "../data/site";
 
 const email = site.email;
 
 const steps = [
   {
     title: "You describe the problem",
-    text: "By chat, email or a booked call. A short description is enough to start.",
+    text: "By WhatsApp, email or a booked call. A short description is enough to start.",
   },
   {
     title: "I reply with a plan",
@@ -58,7 +58,7 @@ const questions = [
 
 <BaseLayout
   title="Contact for Remote IT Support | IT Support Bee"
-  description="Get remote help with business email, Microsoft 365 or Google Workspace, wherever your business is. Book a call, start a live chat or email the specialist directly."
+  description="Get remote help with business email, Microsoft 365 or Google Workspace, wherever your business is. Book a call, message me on WhatsApp or email the specialist directly."
 >
   <section
     class="relative isolate overflow-hidden bg-[#071225] pt-32 pb-20 text-white sm:pt-40"
@@ -111,20 +111,21 @@ const questions = [
             />
           </a>
           <a
-            href={`mailto:${email}`}
-            data-open-chat
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             class="group flex items-center gap-4 border-t border-white/10 px-5 py-5 transition-colors hover:bg-white/[0.05] focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-[#a3ff12] sm:px-6"
           >
             <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-cyan-300/10 text-cyan-200 ring-1 ring-cyan-200/20">
-              <Icon name="lucide:message-circle" class="h-5 w-5" aria-hidden="true" />
+              <Icon name="simple-icons:whatsapp" class="h-5 w-5" aria-hidden="true" />
             </span>
             <span class="min-w-0 flex-1">
-              <span class="block text-lg font-semibold text-white">Start a live chat</span>
+              <span class="block text-lg font-semibold text-white">Message me on WhatsApp</span>
               <span class="block text-sm text-slate-400">
-                For a quick question, right here on the site
+                For a quick question, on your phone or computer
               </span>
             </span>
-            <Icon name="lucide:arrow-right" class="h-5 w-5 shrink-0 text-slate-400 group-hover:text-white" aria-hidden="true" />
+            <Icon name="lucide:arrow-up-right" class="h-5 w-5 shrink-0 text-slate-400 group-hover:text-white" aria-hidden="true" />
           </a>
           <a
             href={`mailto:${email}`}
@@ -165,7 +166,7 @@ const questions = [
               ))}
             </ul>
             <p class="mt-6 border-t border-white/10 pt-5 text-sm text-slate-400">
-              Never send passwords by chat or email. If access is needed, I’ll
+              Never send passwords by WhatsApp or email. If access is needed, I’ll
               ask for an admin role you can remove later.
             </p>
           </div>

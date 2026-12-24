@@ -26,6 +26,8 @@ export const site = {
   ],
   openToWork: true, // ক্লায়েন্টদের জন্য এভেইলেবল বোঝাতে
   email: "hello@itsupportbee.com",
+  // International format; whatsappUrl below strips it to digits for wa.me.
+  whatsapp: "+8801737760068",
   address: [
     {
       "@type": "PostalAddress",
@@ -79,3 +81,6 @@ export const site = {
     { label: "Agency", url: "https://itsupportbee.com" },
   ],
 };
+
+// Opens a WhatsApp chat with a short first message already typed.
+export const whatsappUrl = `https://wa.me/${site.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent("Hi, I found you on itsupportbee.com and I need help with ")}`;
