@@ -14,6 +14,11 @@ const { current } = Astro.props;
 
 const groups = [
   {
+    key: "run",
+    title: "Email, IT and security",
+    text: "The accounts, email and protection your team relies on every day.",
+  },
+  {
     key: "automate",
     title: "AI and automation",
     text: "Faster replies to leads and less admin for your team.",
@@ -22,11 +27,6 @@ const groups = [
     key: "grow",
     title: "Website and marketing",
     text: "The website, app, search results, posts and videos your customers see.",
-  },
-  {
-    key: "run",
-    title: "IT, email and security",
-    text: "The accounts, email and protection your team relies on every day.",
   },
 ].map((g) => ({ ...g, items: services.filter((s) => s.group === g.key) }));
 ---

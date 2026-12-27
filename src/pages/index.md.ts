@@ -5,7 +5,7 @@ import { site } from "../data/site";
 export function GET() {
   const markdown =
     [
-      "# Remote IT Support & AI Automation | IT Support Bee",
+      "# Email Migration & Remote IT Support | IT Support Bee",
       `Canonical: ${site.website}/`,
       site.bio,
       "## Services",
@@ -15,7 +15,7 @@ export function GET() {
       "## Frequently asked questions",
       ...faqs.map((f) => `### ${f.question}\n\n${f.answer}`),
       "## Contact and more information",
-      `- [Contact IT Support Bee](${site.website}/contact)\n- Email: ${site.email}\n- [About ${site.name}](${site.website}/about)\n- [Articles and case studies](${site.website}/blog)\n- [Detailed site guide](${site.website}/llms.txt)`,
+      `- [Contact IT Support Bee](${site.website}/contact)\n- Email: ${site.email}\n- [About ${site.name}](${site.website}/about)\n- [Client testimonials](${site.website}/testimonials/)\n- [Articles and case studies](${site.website}/blog)\n- [Detailed site guide](${site.website}/llms.txt)`,
     ].join("\n\n") + "\n";
   return new Response(markdown, {
     headers: { "Content-Type": "text/markdown; charset=utf-8" },

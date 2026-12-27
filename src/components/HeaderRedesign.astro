@@ -7,9 +7,9 @@ const currentPath = Astro.url.pathname;
 const services = await getDynamicServices();
 // Desktop dropdown: services grouped in three columns (order from services.json).
 const serviceGroups = [
+  { key: "run", title: "Email, IT and security" },
   { key: "automate", title: "AI and automation" },
   { key: "grow", title: "Website and marketing" },
-  { key: "run", title: "IT, email and security" },
 ].map((g) => ({
   ...g,
   items: serviceData
@@ -18,7 +18,7 @@ const serviceGroups = [
 }));
 const proofLinks = [
   { name: "Case study", path: "/case-studies/" },
-  { name: "Testimonial", path: "/testimonials/" },
+  { name: "Testimonials", path: "/testimonials/" },
 ];
 const links = [
   { name: "Home", path: "/" },
@@ -51,7 +51,7 @@ const isActive = (path: string) =>
             Support Bee
           </span>
           <span class="mt-1 block text-[10px] font-semibold uppercase tracking-[.16em] text-slate-400">
-            Remote IT and automation
+            Email and remote IT
           </span>
         </span>
       </a>

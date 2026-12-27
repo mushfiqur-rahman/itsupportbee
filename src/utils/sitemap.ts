@@ -4,11 +4,11 @@ import { sitemapLastmod } from "../../scripts/sitemap-lastmod.mjs";
 // Single source for /sitemap.xml (crawlers) and /sitemap/ (people): every
 // indexable URL, grouped by section. New .astro pages and new posts are picked
 // up automatically; pages that send `noindex` must be listed in NOINDEX.
-const NOINDEX = new Set(["/404/", "/testimonials/"]);
+const NOINDEX = new Set(["/404/"]);
 // Indexable but deliberately unlinked pages (e.g. the time tracker sales page):
 // listed in /sitemap.xml for crawlers, left off the human /sitemap/ page.
 const UNLISTED = new Set(["/employee-time-tracker/"]);
-const CORE_ORDER = ["/", "/about/", "/contact/", "/case-studies/", "/blog/"];
+const CORE_ORDER = ["/", "/about/", "/contact/", "/case-studies/", "/testimonials/", "/blog/"];
 const LEGAL = ["/privacy-policy/", "/terms/"];
 // Local landing pages (e.g. /remote-it-support-california/, /remote-it-support-london/).
 const isServiceArea = (path: string) => path.startsWith("/remote-it-support-");
@@ -17,6 +17,7 @@ const NAMES: Record<string, string> = {
   "/about/": "About Mushfiqur Rahman",
   "/contact/": "Contact",
   "/case-studies/": "Case studies",
+  "/testimonials/": "Client testimonials",
   "/blog/": "Blog",
   "/privacy-policy/": "Privacy policy",
   "/terms/": "Terms of service",

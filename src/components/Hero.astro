@@ -1,5 +1,32 @@
 ---
 import { Icon } from "astro-icon/components";
+
+const problems = [
+  {
+    icon: "lucide:mail-check",
+    title: "Moving to a new email system",
+    text: "Google Workspace, Microsoft 365 or older hosting",
+    href: "/services/email-migration/",
+  },
+  {
+    icon: "lucide:shield-alert",
+    title: "Emails bounce or land in spam",
+    text: "SPF, DKIM, DMARC and sender reputation",
+    href: "/services/email-deliverability/",
+  },
+  {
+    icon: "lucide:unlink",
+    title: "Microsoft 365 stuck with GoDaddy",
+    text: "Move to direct control of your own account",
+    href: "/blog/godaddy-microsoft-365-defederation/",
+  },
+  {
+    icon: "lucide:key-round",
+    title: "Sign-in, calendar or sharing trouble",
+    text: "Fixed over screen share or admin access",
+    href: "/services/remote-it-support/",
+  },
+];
 ---
 <!-- Modern Remote IT Hero -->
 <section class="relative isolate overflow-hidden bg-[#071225] pt-32 pb-24 text-white sm:pt-40 sm:pb-30">
@@ -19,17 +46,17 @@ import { Icon } from "astro-icon/components";
       <!-- Left Column: Value Prop -->
       <div class="lg:col-span-7">
         <h1 class="max-w-4xl text-5xl font-semibold leading-[0.98] tracking-[-0.055em] text-white sm:text-6xl xl:text-7xl">
-          Answer Every Lead. Cut the Admin.
+          Email Migration and Email Fixes,
           <br />
           <span class="bg-gradient-to-r from-cyan-200 via-white to-[#a3ff12] bg-clip-text text-transparent">
-            Keep Your IT Running.
+            Done Remotely.
           </span>
         </h1>
 
         <p class="mt-7 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">
-          IT Support Bee sets up the systems small businesses need now: fast
-          lead follow-up, AI your team will use, a website that gets found, and
-          remote IT support that keeps email, accounts and files safe.
+          I move your business email to Google Workspace or Microsoft 365, and
+          fix email that bounces or lands in spam. When that works, I can
+          automate your follow-up or build your website next.
         </p>
 
         <div class="mt-9 flex flex-wrap items-center gap-4">
@@ -37,7 +64,7 @@ import { Icon } from "astro-icon/components";
             href="/contact/"
             class="group inline-flex items-center gap-3 rounded-xl bg-[#a3ff12] px-6 py-3.5 text-sm font-bold text-[#071225] shadow-[0_10px_35px_rgba(163,255,18,.24)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_42px_rgba(163,255,18,.34)]"
           >
-            Tell me what you need{" "}
+            Tell me about your email{" "}
             <span
               aria-hidden="true"
               class="transition-transform group-hover:translate-x-1"
@@ -46,25 +73,25 @@ import { Icon } from "astro-icon/components";
             </span>
           </a>
           <a
-            href="#services"
+            href="#client-proof"
             class="inline-flex items-center gap-2 rounded-xl border border-white/18 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:border-cyan-200/60 hover:bg-white/10"
           >
-            See all services ↓
+            See real projects ↓
           </a>
         </div>
 
         <div class="mt-11 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/10 pt-6">
           <span class="flex items-center gap-2 text-sm text-slate-300">
-            <span class="text-[#a3ff12]">✓</span>AI and automation
-            set up for you
+            <span class="text-[#a3ff12]">✓</span>Google Workspace and
+            Microsoft 365
           </span>
           <span class="flex items-center gap-2 text-sm text-slate-300">
-            <span class="text-[#a3ff12]">✓</span>Website, SEO and
-            social media
+            <span class="text-[#a3ff12]">✓</span>One specialist, start to
+            finish
           </span>
           <span class="flex items-center gap-2 text-sm text-slate-300">
-            <span class="text-[#a3ff12]">✓</span>Remote IT, email and
-            security
+            <span class="text-[#a3ff12]">✓</span>Booked in your time
+            zone
           </span>
         </div>
       </div>
@@ -88,7 +115,7 @@ import { Icon } from "astro-icon/components";
                       IT Support Bee
                     </p>
                     <p class="text-xs text-slate-400">
-                      Remote IT and automation
+                      Email and remote IT
                     </p>
                   </div>
                 </div>
@@ -98,51 +125,36 @@ import { Icon } from "astro-icon/components";
                 </span>
               </div>
               <div class="px-5 pt-5">
-                <p class="text-sm font-medium text-[#c4ff69]">
-                  Your business systems
+                <p class="text-2xl font-semibold tracking-tight text-white">
+                  What do you need help with?
                 </p>
-                <p class="mt-1 text-3xl font-semibold tracking-tight text-white">
-                  Setup to support
-                </p>
-                <p class="mt-1 text-sm text-slate-300">
-                  Leads, website, email and security, handled remotely
-                  wherever your business is.
-                </p>
-                <ul class="mt-5 divide-y divide-white/10 rounded-xl border border-white/10 bg-white/[0.03]">
-                  {[
-                    ["lucide:monitor-smartphone", "Remote sessions", "Screen share or admin access you grant"],
-                    ["lucide:clock", "Your working hours", "Booked in your own time zone"],
-                    ["lucide:user-check", "One specialist", "The same person on every request"],
-                  ].map(([icon, title, text]) => (
-                    <li class="flex items-center gap-3 px-4 py-3">
-                      <Icon name={icon} class="h-5 w-5 shrink-0 text-cyan-200" aria-hidden="true" />
-                      <p class="text-sm">
-                        <span class="block font-semibold text-white">{title}</span>
-                        <span class="text-slate-400">{text}</span>
-                      </p>
+                <ul class="mt-4 divide-y divide-white/10 overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]">
+                  {problems.map(({ icon, title, text, href }) => (
+                    <li>
+                      <a
+                        href={href}
+                        class="group/row flex items-center gap-3 px-4 py-3 transition hover:bg-white/7 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#a3ff12]"
+                      >
+                        <Icon name={icon} class="h-5 w-5 shrink-0 text-cyan-200" aria-hidden="true" />
+                        <span class="grow text-sm">
+                          <span class="block font-semibold text-white">{title}</span>
+                          <span class="text-slate-400">{text}</span>
+                        </span>
+                        <Icon name="lucide:arrow-right" class="h-4 w-4 shrink-0 text-slate-400 transition group-hover/row:translate-x-0.5 group-hover/row:text-[#a3ff12]" aria-hidden="true" />
+                      </a>
                     </li>
                   ))}
                 </ul>
               </div>
-              <div class="grid grid-cols-2 gap-3 p-4">
-                <div class="rounded-xl border border-white/10 bg-white/5 p-3.5">
-                  <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">
-                    Losing leads?
-                  </p>
-                  <p class="mt-1 text-2xl font-semibold text-white">
-                    Reply{" "}
-                    <span class="text-sm text-slate-400">faster</span>
-                  </p>
-                </div>
-                <div class="rounded-xl border border-white/10 bg-white/5 p-3.5">
-                  <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">
-                    Email trouble?
-                  </p>
-                  <p class="mt-1 text-2xl font-semibold text-white">
-                    Fix <span class="text-sm text-slate-400">delivery</span>
-                  </p>
-                </div>
-              </div>
+              <figure class="p-5">
+                <blockquote class="text-sm leading-6 text-slate-200">
+                  “If you need help with Microsoft or Google migrations, look no
+                  further!”
+                </blockquote>
+                <figcaption class="mt-1.5 text-xs text-slate-400">
+                  Eric Arbuzow, CEO, moved from Microsoft 365 to Google
+                </figcaption>
+              </figure>
             </div>
           </div>
         </div>

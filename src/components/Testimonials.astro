@@ -2,6 +2,15 @@
 import TestimonialCard from "./TestimonialCard.astro";
 
 import { testimonials } from "../data/testimonials";
+
+// Email work leads the site, so migration and delivery reviews come first.
+const rank = (t: (typeof testimonials)[number]) =>
+  t.services.includes("migration")
+    ? 0
+    : t.services.includes("deliverability")
+      ? 1
+      : 2;
+const reviews = [...testimonials].sort((a, b) => rank(a) - rank(b));
 ---
 
 <section
@@ -23,8 +32,8 @@ import { testimonials } from "../data/testimonials";
         Don't just take my word for it.
       </h2>
       <p class="text-xl text-slate-700 dark:text-slate-300 font-medium">
-        Hear from CEOs, founders, and directors who have transformed their
-        infrastructure and workflow with my services.
+        Reviews from the owners and managers whose email, accounts and systems
+        I have worked on.
       </p>
     </div>
 
@@ -33,7 +42,7 @@ import { testimonials } from "../data/testimonials";
       <div class="swiper testimonial-swiper pb-16 px-4 md:px-8">
         <!-- Padding added so shadows don't get cut off -->
         <div class="swiper-wrapper items-stretch">
-          {testimonials.map((item) => (
+          {reviews.map((item) => (
             <div class="swiper-slide h-auto">
               {" "}
               <!-- Removed width classes so it takes full width -->
