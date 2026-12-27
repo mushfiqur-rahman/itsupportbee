@@ -1,17 +1,13 @@
 export const site = {
   name: "Mushfiqur Rahman",
-  role: "Remote IT Support & Automation Consultant",
-  bio: "I help small businesses answer leads faster, cut admin and keep their IT running through IT Support Bee. My background is Microsoft 365 and Google Workspace: migrations, SPF, DKIM and DMARC, and remote admin support.",
+  role: "Email Migration & Remote IT Support Consultant",
+  bio: "I move small businesses between Microsoft 365, Google Workspace and older email systems, and fix email that bounces or lands in spam. Through IT Support Bee I also provide remote IT support, business automation and websites.",
   // One consistent entity description, reused in schema and llms.txt.
   entityDescription:
-    "IT Support Bee is the remote IT support and automation consultancy of Mushfiqur Rahman, serving small businesses anywhere. It covers lead follow-up and AI automation, websites, SEO, security, and Microsoft 365 and Google Workspace email, all delivered remotely.",
+    "IT Support Bee is the email migration and remote IT support consultancy of Mushfiqur Rahman, serving small businesses anywhere. It covers Microsoft 365 and Google Workspace email, deliverability and security, plus business automation, AI setup, websites and SEO, all delivered remotely.",
   knowsAbout: [
-    "Remote IT support",
-    "Business automation",
-    "AI assistants for small business",
-    "Website development",
-    "Search engine optimization",
     "Email migration",
+    "Remote IT support",
     "Microsoft 365",
     "Google Workspace",
     "Exchange Online",
@@ -23,6 +19,10 @@ export const site = {
     "DNS",
     "Microsoft Entra ID",
     "Microsoft Intune",
+    "Business automation",
+    "AI assistants for small business",
+    "Website development",
+    "Search engine optimization",
   ],
   openToWork: true, // ক্লায়েন্টদের জন্য এভেইলেবল বোঝাতে
   email: "hello@itsupportbee.com",

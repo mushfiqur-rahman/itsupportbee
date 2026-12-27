@@ -1,13 +1,13 @@
-// Separate from the written homepage reviews. Replace each preview entry with
-// the client's name, position, portrait thumbnail, and 11-character YouTube ID.
-// Set placeholder to false when real client details are supplied.
+// Client video testimonials, shown on the home page and /testimonials/.
+// Add real clients only: name, position, portrait and YouTube link or ID.
 export interface VideoTestimonial {
   name: string;
   position: string;
   thumbnail: string;
   youtubeId?: string;
   youtubeUrl?: string;
-  placeholder?: boolean;
+  /** One or two sentences on the working relationship. */
+  note?: string;
 }
 
 // Accept a full YouTube/Shorts link or a video ID. Missing links never redirect.
@@ -34,35 +34,12 @@ export function getYoutubeId(value?: string): string | undefined {
   }
 }
 
-// Unsplash stock portraits are design previews, not actual client endorsements.
-// Sources: photo-1560250097-0b93528c311a, photo-1519085360753-af0119f7cbe7,
-// photo-1580489944761-15a19d654956, photo-1573496359142-b8d87734a5a2.
 export const videoTestimonials: VideoTestimonial[] = [
   {
     name: "Sherisse Cohen",
     youtubeId: "4VJQ3iTQ3ZU",
     position: "Sydney psychologist",
     thumbnail: "/images/Sherisse Cohen.jpeg",
-  },
-  {
-    name: "Client name",
-    position: "Position, Company",
-    thumbnail: "/images/testimonial-portrait-2.jpg",
-    placeholder: true,
-    youtubeUrl: "", // Paste this client's YouTube link here.
-  },
-  {
-    name: "Client name",
-    position: "Position, Company",
-    thumbnail: "/images/testimonial-portrait-3.jpg",
-    placeholder: true,
-    youtubeUrl: "", // Paste this client's YouTube link here.
-  },
-  {
-    name: "Client name",
-    position: "Position, Company",
-    thumbnail: "/images/testimonial-portrait-4.jpg",
-    placeholder: true,
-    youtubeUrl: "", // Paste this client's YouTube link here.
+    note: "I worked with Sherisse for around two years. She recorded a short video about it.",
   },
 ];

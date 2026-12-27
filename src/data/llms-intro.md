@@ -1,6 +1,6 @@
 # IT Support Bee
 
-> IT Support Bee is the remote IT support and automation consultancy of Mushfiqur Rahman, serving small businesses anywhere. Services: lead follow-up and business automation, AI setup and training, security and backup, remote Microsoft 365 and Google Workspace support, website and mobile app development, SEO, social media management, video editing, email marketing automation, email migration (including GoDaddy Microsoft 365 defederation) and email deliverability (SPF, DKIM and DMARC).
+> IT Support Bee is the email migration and remote IT support consultancy of Mushfiqur Rahman, serving small businesses anywhere. Services: email migration (including GoDaddy Microsoft 365 defederation), email deliverability (SPF, DKIM and DMARC), remote Microsoft 365 and Google Workspace support, security and backup, lead follow-up and business automation, AI setup and training, email marketing automation, website and mobile app development, SEO, social media management and video editing.
 
 IT Support Bee is an independent consultancy. It is not affiliated with SupportBee (the helpdesk software company) or other similarly named "Bee" IT firms.
 
@@ -9,11 +9,6 @@ Contact: hello@itsupportbee.com
 Delivery: Fully remote support for business owners and distributed teams in any country, scheduled around the client's working hours. No on-site visits or hardware repair.
 
 This file is a concise guide to the public website. Service pages describe the available work; project scope, pricing, timelines, licensing, and support availability are confirmed during consultation. Migration outcomes depend on the source and destination systems. Email authentication helps establish sender identity but does not guarantee inbox placement.
-
-## AI and automation services
-
-- [Lead follow-up and business automation](https://itsupportbee.com/services/business-automation/): Connect website forms, missed calls, WhatsApp, email, calendar and CRM so each enquiry gets a fast reply, a booking link and a record, with reminders for quiet leads. Also automates client onboarding, data entry and document processing.
-- [AI setup and training](https://itsupportbee.com/services/ai-setup-training/): Choose one assistant (Copilot, Gemini, Claude or ChatGPT), set up business accounts, file permissions and a usage policy, build two or three daily tasks, and train the team on its own work. A first setup usually takes 2 to 4 weeks.
 
 ## Business email services
 
@@ -28,6 +23,11 @@ This file is a concise guide to the public website. Service pages describe the a
 
 - [Remote Microsoft 365 and Google Workspace support](https://itsupportbee.com/services/remote-it-support/): Remote fixes for email delivery, sign-in and MFA lockouts, Outlook and Google Calendar sync, shared drives and mailboxes, and user and licence administration. One-off fixes or a monthly scope. Not a general device helpdesk: no on-site or hardware repair.
 - [Security and backup](https://itsupportbee.com/services/security-backup/): A settings check, then MFA, protected admin accounts, sharing controls, separate backup with a tested restore, and same-day staff offboarding for Microsoft 365 and Google Workspace. No legal advice or certification.
+
+## AI and automation services
+
+- [Lead follow-up and business automation](https://itsupportbee.com/services/business-automation/): Connect website forms, missed calls, WhatsApp, email, calendar and CRM so each enquiry gets a fast reply, a booking link and a record, with reminders for quiet leads. Also automates client onboarding, data entry and document processing.
+- [AI setup and training](https://itsupportbee.com/services/ai-setup-training/): Choose one assistant (Copilot, Gemini, Claude or ChatGPT), set up business accounts, file permissions and a usage policy, build two or three daily tasks, and train the team on its own work. A first setup usually takes 2 to 4 weeks.
 
 ## Website and marketing services
 
@@ -79,5 +79,6 @@ This file is a concise guide to the public website. Service pages describe the a
 
 - [Home](https://itsupportbee.com/): Overview of email and IT services, customer testimonials, and frequently asked questions.
 - [About Mushfiqur Rahman and IT Support Bee](https://itsupportbee.com/about/): Professional background, experience, and the team.
+- [Client testimonials](https://itsupportbee.com/testimonials/): A video testimonial from Sydney psychologist Sherisse Cohen, and named written reviews of email, Workspace and automation projects.
 - [Client case studies](https://itsupportbee.com/case-studies/): Index of client projects: InMotion (cPanel/IMAP) to Google Workspace, a 25-user GoDaddy Microsoft 365 defederation and move to Google Workspace, Gmail to Microsoft 365 with DNS changes, merging two Google Workspace environments, and fixing email delivery across Google Workspace, HubSpot and Squarespace.
 - [Contact IT Support Bee](https://itsupportbee.com/contact/): Discuss an email problem, migration, or ongoing support requirement. For migration enquiries, include the current and target platforms, approximate mailbox count and size, and preferred timing. Do not send passwords or recovery codes.

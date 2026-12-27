@@ -9,7 +9,7 @@ assert.match(
   /<link[^>]+rel="canonical"[^>]+href="https:\/\/itsupportbee.com\/"/,
 );
 assert.match(home, /<meta[^>]+name="description"/);
-assert.match(home, /<title>Remote IT Support &amp; AI Automation/);
+assert.match(home, /<title>Email Migration &amp; Remote IT Support/);
 const schemas = [
   ...home.matchAll(
     /<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
@@ -51,7 +51,7 @@ assert.match(robots, /^Sitemap: https:\/\/itsupportbee\.com\/sitemap\.xml$/m);
 assert.doesNotMatch(robots, /Content-Signal/);
 assert.match(read("llms.txt"), /https:\/\/itsupportbee.com\/contact/);
 const markdown = read("index.md");
-assert.match(markdown, /^# Remote IT Support & AI Automation/);
+assert.match(markdown, /^# Email Migration & Remote IT Support/);
 assert.match(markdown, /## Frequently asked questions/);
 assert(
   !readdirSync("dist").some((name) => /^sitemap-.+\.xml$/.test(name)),
@@ -88,9 +88,10 @@ for (const page of readdirSync("dist/blog", { withFileTypes: true })) {
   assert(llms.includes(url), `llms.txt is missing ${url}`);
   assert(sitemap.includes(`<loc>${url}</loc>`), `sitemap is missing ${url}`);
 }
-for (const path of ["", "about/", "contact/", "blog/", "case-studies/", "services/email-migration/"])
+for (const path of ["", "about/", "contact/", "blog/", "case-studies/", "testimonials/", "services/email-migration/"])
   assert(sitemap.includes(`<loc>https://itsupportbee.com/${path}</loc>`), `sitemap is missing /${path}`);
-assert(!sitemap.includes("/testimonials/"), "noindex pages stay out of the sitemap");
+assert(!sitemap.includes("/404/"), "noindex pages stay out of the sitemap");
+assert.doesNotMatch(read("testimonials/index.html"), /Client name|noindex/, "testimonials page shows real clients only");
 assert(existsSync("dist/sitemap/index.html"), "HTML sitemap for people");
 // Optional agent endpoints, checked only when they are part of the build.
 if (existsSync("dist/.well-known/mcp/server-card.json")) {
