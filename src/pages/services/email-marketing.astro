@@ -1,195 +1,122 @@
 ---
 import ServicePage from "../../components/ServicePage.astro";
 
-const title = "Automated Email Marketing Services | IT Support Bee";
+const title = "Email Marketing Automation Setup | IT Support Bee";
 const description =
-  "Automated email marketing that captures leads, nurtures them with welcome and follow-up sequences, and turns prospects into paying customers.";
+  "Leads go quiet after the first message? I set up welcome emails, follow-ups and cart reminders that send themselves, on a domain set up to be trusted.";
 
 const faqs = [
   {
-    question: "How will email marketing actually help my business grow?",
+    question: "What is email marketing automation?",
     answer:
-      "Most people who visit your website aren't ready to buy on day one. If you don't collect their email, they leave and forget about you. Email marketing allows you to stay in touch, build trust, and gently guide them toward making a purchase over time, without paying for expensive ads to reach them again.",
+      "It's a set of emails that send themselves when someone does something, such as joining your list, asking for a quote or leaving a basket. You write or approve them once, and each person gets them at the right time.",
   },
   {
-    question: "I already send a monthly newsletter. Isn't that enough?",
+    question: "Which tools do you work with?",
     answer:
-      "Sending a generic newsletter to everyone is often ineffective. I build 'Automated Sequences.' For example, when someone joins your list, they automatically receive a tailored series of emails over the next few weeks introducing your best services. This works in the background 24/7 to generate sales.",
+      "I start with the tool you already use, if it can do the job. If you don't have one, I compare a few against your list size, website and budget before you pay for anything.",
   },
   {
-    question:
-      "What happens if someone adds a product to their cart but doesn't buy?",
+    question: "Isn't our monthly newsletter enough?",
     answer:
-      "This is where you lose the most money. I set up 'Abandoned Cart' automations. If a customer leaves without paying, my system automatically sends them a friendly reminder email a few hours later. This simple setup can win back a share of sales that would otherwise be lost.",
+      "A newsletter sends the same message to everyone on the same day. Follow-ups go to one person because of something they did, so they arrive while that person is still interested. Many businesses use both.",
   },
   {
-    question: "Why should we hire IT Support Bee for this?",
+    question: "Will the emails go to spam?",
     answer:
-      "Because I handle both the strategy and the technical setup. I don't just write the emails; I ensure your domain is authenticated so emails don't go to spam, I set up the complex automation rules, and I segment your audience so the right person gets the right message at the right time.",
+      "Nobody can promise they won't. I set up your sending domain with SPF, DKIM and DMARC, include a clear way to unsubscribe, and send only to people who agreed to hear from you. Those steps remove the most common causes.",
   },
 ];
 
 const page = {
-  "crumb": "Email marketing automation",
-  "topic": "email marketing automation",
-  "service": "marketing",
-  "reviewed": "2026-11-20",
-  "schema": {
-    "name": "Automated Email Marketing",
-    "serviceType": "Email marketing automation and lead nurturing"
+  crumb: "Email marketing automation",
+  topic: "email marketing automation",
+  service: "marketing" as const,
+  reviewed: "2026-12-27",
+  schema: {
+    name: "Email Marketing Automation",
+    serviceType: "Email marketing automation and follow-up setup",
+    audience: "Small businesses and online stores",
   },
-  "hero": {
-    "lines": [
-      "Email Marketing Automation.",
-      "Turn Leads Into Customers."
+  hero: {
+    lines: ["Interested people go quiet.", "Follow up without the work."] as [string, string],
+    lead: "Most people aren't ready to buy the first time they find you. I set up emails that welcome them, answer common questions and remind them to come back, so you don't have to remember to do it.",
+    cta: "Plan my follow-up emails",
+    ticks: ["Welcome emails", "Quote and basket reminders", "Sending domain set up"],
+  },
+  console: {
+    heading: "What gets set up",
+    rows: [
+      { label: "Sign-up form", detail: "On your website, linked to your list", state: "done" as const },
+      { label: "Welcome emails", detail: "A short series over the first week", state: "done" as const },
+      { label: "Reminders", detail: "For open quotes or unfinished orders", state: "live" as const },
+      { label: "Sending domain", detail: "SPF, DKIM and DMARC tested", state: "next" as const },
     ],
-    "lead": "Stop letting interested prospects slip away. I build smart, automated email systems that capture website visitors, nurture them with valuable content, and consistently turn them into paying clients while you focus on running your business.",
-    "cta": "Start automating your sales",
-    "ticks": [
-      "Welcome and follow-up sequences",
-      "Abandoned cart recovery",
-      "Authenticated sending domain"
-    ]
   },
-  "console": {
-    "heading": "An automated email system",
-    "rows": [
-      {
-        "label": "Lead capture",
-        "detail": "Website forms connected to your list",
-        "state": "done"
-      },
-      {
-        "label": "Welcome sequence",
-        "detail": "A short series over the first week",
-        "state": "done"
-      },
-      {
-        "label": "Segments",
-        "detail": "Messages matched to what people asked for",
-        "state": "live"
-      },
-      {
-        "label": "Sending domain",
-        "detail": "SPF, DKIM and DMARC aligned",
-        "state": "next"
-      }
-    ]
-  },
-  "answer": {
-    "question": "What is email marketing automation?",
-    "text": "It is a set of emails that send themselves when someone does something: joins your list, leaves a cart or asks for a quote. I build the lead capture, welcome and follow-up sequences, audience segments and the technical setup behind them, so interested prospects hear from you at the right time.",
-    "facts": [
-      {
-        "term": "Builds",
-        "detail": "Lead capture, sequences, segments, cart recovery"
-      },
-      {
-        "term": "Includes",
-        "detail": "Sending-domain authentication"
-      },
-      {
-        "term": "Typical client",
-        "detail": "Small businesses and online stores"
-      },
-      {
-        "term": "Delivered",
-        "detail": "Remotely, for businesses anywhere"
-      },
-      {
-        "term": "Done by",
-        "detail": "Mushfiqur Rahman, IT Support Bee"
-      }
-    ]
-  },
-  "problems": {
-    "heading": "Why Your Current Marketing Feels Exhausting",
-    "intro": [
-      "Most business owners rely entirely on social media or expensive ads to get new clients. The problem? If you stop paying for ads, your sales stop completely. You don't actually \"own\" your social media followers; the platforms do.",
-      "Without a proper email marketing strategy, you are constantly chasing new leads while completely ignoring the people who already showed interest but just needed a little more time to make a decision."
+  answer: {
+    question: "What does the setup include?",
+    text: "I connect your website form or shop to an email tool, build the welcome and follow-up emails with you, group contacts by what they asked for, and set up your sending domain. After that the emails send themselves, and you can see who opened, clicked or replied.",
+    facts: [
+      { term: "Builds", detail: "Forms, welcome emails, follow-ups, reminders" },
+      { term: "Includes", detail: "Sending domain setup and testing" },
+      { term: "Good for", detail: "Service businesses and online stores" },
+      { term: "You own", detail: "The email account and the contact list" },
+      { term: "Done by", detail: "Mushfiqur Rahman, remotely" },
     ],
-    "items": [
-      {
-        "title": "Losing Warm Leads",
-        "text": "96% of visitors leave your website without buying anything. If you don't offer them a reason to leave their email address, you lose the ability to follow up, and they will likely end up buying from a competitor."
-      },
-      {
-        "title": "The \"One Size Fits All\" Mistake",
-        "text": "Sending the exact same promotional email to every single person on your list annoys your audience. People only buy when they receive offers that are highly relevant to their specific problems."
-      },
-      {
-        "title": "Inconsistent Sales Cycles",
-        "text": "When you do everything manually, you only make sales when you actively run a campaign. There is no system working in the background to continuously educate and convert new leads on autopilot."
-      }
-    ]
   },
-  "comparison": {
-    "heading": "A Better Way to Grow",
-    "columns": [
-      "Business Approach",
-      "Traditional Marketing",
-      "With IT Support Bee"
+  audience: {
+    heading: "Who is this for?",
+    items: [
+      { who: "Businesses that send quotes", sign: "You mean to follow up after a few days, then get busy and forget." },
+      { who: "Online stores", sign: "People fill a basket, leave, and never hear from you." },
+      { who: "Businesses with a list they don't use", sign: "You've collected addresses for years and rarely send anything." },
+      { who: "Businesses that depend on ads", sign: "When you stop paying, the enquiries stop too." },
     ],
-    "rows": [
-      [
-        "Lead Follow-up",
-        "Manual, slow, often forgotten",
-        "Automated and sent on schedule"
-      ],
-      [
-        "Customer Communication",
-        "Generic \"Blast\" Newsletters",
-        "Personalized messages based on interest"
-      ],
-      [
-        "Abandoned Carts",
-        "Lost revenue forever",
-        "Automatically recovered through reminders"
-      ],
-      [
-        "Technical Setup",
-        "Emails often land in the spam folder",
-        "Authenticated with SPF, DKIM &amp; DMARC"
-      ]
-    ]
   },
-  "capabilities": {
-    "heading": "How I Build Your Sales Machine",
-    "items": [
-      {
-        "icon": "lucide:mail-open",
-        "title": "Automated Welcome Sequences",
-        "text": "When someone gives you their email, that is when they are most interested in your business. I build a structured series of emails that automatically goes out over their first week. This introduces your brand, builds trust, and gently guides them toward making their first purchase without you lifting a finger."
-      },
-      {
-        "icon": "lucide:shopping-cart",
-        "title": "Recovering Lost Sales",
-        "text": "If a customer abandons their shopping cart or leaves a booking page halfway through, I set up systems to track that behavior. I then automatically send them a personalized reminder email (sometimes with a small discount) to bring them back. It is the easiest way to recover sales you would otherwise lose."
-      },
-      {
-        "icon": "lucide:users-round",
-        "title": "Smart Audience Segmentation",
-        "text": "I stop the generic email blasts. I organize your audience based on their behavior—what they clicked on, what they bought, or what services they looked at. This allows me to send highly specific offers to the right people, drastically increasing the chances they will buy."
-      },
-      {
-        "icon": "lucide:settings-2",
-        "title": "Technical Setup & Spam Prevention",
-        "text": "The best marketing email in the world is useless if it lands in the spam folder. As an IT specialist, I handle the complex background configurations (authenticating your domain) to ensure your emails actually reach your customers' main inbox, keeping your business highly visible."
-      }
-    ]
+  problems: {
+    heading: "Why good leads go cold",
+    intro: ["People get distracted. If nothing reminds them of you, they pick whoever they see next."],
+    items: [
+      { title: "Follow-up depends on memory", text: "On a busy week nobody chases last Tuesday's quote, and that's often the week you lose the job." },
+      { title: "Everyone gets the same email", text: "New enquiries and long-standing customers need different messages. One blast to both suits neither." },
+      { title: "The emails never arrive", text: "If the sending domain isn't set up properly, even a good message can end up in spam." },
+    ],
   },
-  "cta": {
-    "heading": "Ready to Automate Your Sales?",
-    "text": "Stop letting warm leads forget about your business. Let me build a system that turns your audience into paying clients automatically.",
-    "button": "Discuss Your Strategy"
-  }
+  comparison: {
+    heading: "By hand and automatic",
+    columns: ["What matters", "By hand", "Set up to run itself"] as [string, string, string],
+    rows: [
+      ["New enquiry", "Reply when someone has time", "Welcome email straight away"],
+      ["Open quote", "Chased if you remember", "Polite reminder after a few days"],
+      ["Unfinished order", "Usually ignored", "Reminder with a link back"],
+      ["Results", "Hard to see", "Opens, clicks and replies in one place"],
+    ] as [string, string, string][],
+  },
+  capabilities: {
+    heading: "What I set up",
+    items: [
+      { icon: "lucide:mail-plus", title: "Welcome emails", text: "A short series that introduces you, answers the usual questions and tells people what to do next." },
+      { icon: "lucide:alarm-clock", title: "Quote and basket reminders", text: "Messages for people who asked for a price or started an order and stopped. They end as soon as the person replies or buys." },
+      { icon: "lucide:users", title: "Contacts grouped by interest", text: "People are sorted by what they asked for or bought, so each message fits the person who gets it." },
+      { icon: "lucide:shield-check", title: "A trusted sending domain", text: "SPF, DKIM and DMARC set up and tested, with a working unsubscribe link in every marketing email." },
+    ],
+  },
+  process: {
+    heading: "How the setup runs",
+    steps: [
+      { title: "Free video call", text: "Tell me how people find you and where they go quiet." },
+      { title: "Plan and written quote", text: "You get the list of emails, the tool, its cost and the price." },
+      { title: "Build and approve", text: "I build the emails and you approve every one before it goes live." },
+      { title: "Test and hand over", text: "I test each trigger, then show you how to edit the emails and read the results." },
+    ],
+  },
+  cta: {
+    heading: "Where do your leads go quiet?",
+    text: "Tell me how people contact you and what happens next. I'll reply with the first follow-up I'd automate.",
+    button: "Plan my follow-up emails",
+    reassure: ["Free video call to start", "Written quote before any work", "You own the list and the account"],
+  },
 };
 ---
 
-<ServicePage
-  title={title}
-  description={description}
-  faqs={faqs}
-  caseStudies={["workspace-hubspot-squarespace-email-delivery"]}
-  {...page}
-/>
+<ServicePage title={title} description={description} faqs={faqs} caseStudies={["workspace-hubspot-squarespace-email-delivery", "spf-dkim-dmarc-setup-small-business"]} {...page} />

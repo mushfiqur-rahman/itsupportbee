@@ -102,6 +102,9 @@ if (existsSync("dist/.well-known/mcp/server-card.json")) {
   assert(existsSync("dist/agent-home.php"));
   assert.match(read(".htaccess"), /RewriteRule.*agent-home\.php/);
 }
+// Removed services stay removed: only a redirect page is left at the old address.
+for (const slug of ["seo", "mobile-app-development", "social-media-management", "video-editing"])
+  assert.match(read(`services/${slug}/index.html`), /http-equiv="refresh"/, `/services/${slug}/ should redirect`);
 const code = read("webmcp.js");
 vm.runInNewContext(code, { navigator: {} }); // Unsupported browsers must remain functional.
 let tool;

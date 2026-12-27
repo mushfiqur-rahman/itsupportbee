@@ -1,197 +1,122 @@
 ---
 import ServicePage from "../../components/ServicePage.astro";
 
-const title = "Microsoft 365, Intune & Entra ID Management | IT Support Bee";
+const title = "Microsoft 365 Management for Small Teams | IT Support Bee";
 const description =
-  "Secure your remote workforce with enterprise-grade Microsoft 365 administration, Intune device management, and Entra ID identity protection.";
+  "Someone to look after Microsoft 365 for your small team: new starters, leavers, licences, sign-in security and company laptops, managed remotely.";
 
 const faqs = [
   {
-    question: "Do we need to buy new laptops for Microsoft Intune to work?",
+    question: "What does Microsoft 365 management include?",
     answer:
-      "No. While Intune works best with new devices via Windows Autopilot (zero-touch setup), I can also enroll your existing company-owned laptops and even securely manage company data on employees' personal devices (BYOD) without invading their privacy.",
+      "Adding and removing staff, licences, shared mailboxes, file access in SharePoint and OneDrive, sign-in security and, if your plan includes it, company laptops through Microsoft Intune. We agree the list and the monthly scope in advance.",
   },
   {
-    question: "What happens if an employee loses their company laptop?",
+    question: "Do we need new laptops to use Microsoft Intune?",
     answer:
-      "Because I manage your devices via Microsoft Intune and Entra ID, I can instantly lock the device, force a password reset, or remotely wipe all company data the moment it is reported lost or stolen. This greatly reduces the risk of company data being exposed.",
+      "No. Most company laptops running a supported business edition of Windows can be enrolled. Company data on personal phones can also be protected without managing the whole phone. Your Microsoft plan needs to include Intune.",
   },
   {
-    question:
-      "Can you stop employees from logging in from unapproved locations?",
+    question: "What happens if a laptop is lost or stolen?",
     answer:
-      "Yes. Using Entra ID Conditional Access, I can block login attempts from specific countries, require multi-factor authentication (MFA) if the login looks suspicious, or only allow access from approved company devices.",
+      "If it's enrolled in Intune, I can send a command to lock or wipe it, which runs when the laptop next goes online. I can also sign the person out and reset their password straight away. That's why encryption is set up first.",
   },
   {
-    question: "How do you handle employee onboarding and offboarding?",
+    question: "Can you block sign-ins from other countries?",
     answer:
-      "I automate it. When a new employee starts, they instantly get the right licenses, group access, and software. When someone leaves, a documented offboarding step revokes their access across Microsoft 365 services.",
+      "Yes, if your plan includes Conditional Access. I can limit sign-ins by country, require extra checks for risky ones, or allow only company devices. I test the rules first so your own staff aren't locked out.",
   },
 ];
 
 const page = {
-  "crumb": "Microsoft 365 management",
-  "topic": "Microsoft 365 management",
-  "service": "m365",
-  "reviewed": "2026-11-20",
-  "schema": {
-    "name": "Microsoft 365, Intune & Entra ID Management",
-    "serviceType": "Microsoft 365, Intune and Entra ID administration"
+  crumb: "Microsoft 365 management",
+  topic: "Microsoft 365 management",
+  service: "m365" as const,
+  reviewed: "2026-12-27",
+  schema: {
+    name: "Microsoft 365 Management",
+    serviceType: "Microsoft 365, Intune and Entra ID administration",
+    audience: "Small teams using Microsoft 365",
   },
-  "hero": {
-    "lines": [
-      "Microsoft 365 Management.",
-      "Secure Your Cloud."
+  hero: {
+    lines: ["Nobody looking after", "your Microsoft 365? I can."] as [string, string],
+    lead: "Accounts, licences and security settings pile up when they're nobody's job. I look after Microsoft 365 for small teams, so new staff can start work, leavers lose access, and you stop paying for accounts nobody uses.",
+    cta: "Get help with Microsoft 365",
+    ticks: ["New starters and leavers", "Licences and shared mailboxes", "Sign-in and laptop security"],
+  },
+  console: {
+    heading: "A first review of your account",
+    rows: [
+      { label: "Who has admin access", detail: "Old staff and suppliers removed", state: "done" as const },
+      { label: "MFA for everyone", detail: "Rolled out without lockouts", state: "done" as const },
+      { label: "Licences you pay for", detail: "Matched to people who use them", state: "live" as const },
+      { label: "Company laptops", detail: "Encrypted and ready to wipe if lost", state: "next" as const },
     ],
-    "lead": "Managing a remote workforce is dangerous without proper controls. I implement Microsoft Intune and Entra ID to lock down your company data, manage laptops remotely, and eliminate security breaches.",
-    "cta": "Secure your tenant",
-    "ticks": [
-      "Microsoft Intune",
-      "Entra ID Conditional Access",
-      "Licences and admin roles"
-    ]
   },
-  "console": {
-    "heading": "A Microsoft 365 tenant review",
-    "rows": [
-      {
-        "label": "MFA and Conditional Access",
-        "detail": "Sign-ins limited to trusted conditions",
-        "state": "done"
-      },
-      {
-        "label": "Intune enrolment",
-        "detail": "Company laptops encrypted with BitLocker",
-        "state": "live"
-      },
-      {
-        "label": "Remote wipe ready",
-        "detail": "Lost devices can be cleared",
-        "state": "next"
-      },
-      {
-        "label": "Licences and admin roles",
-        "detail": "No spare seats, no shared admin",
-        "state": "next"
-      }
-    ]
-  },
-  "answer": {
-    "question": "What does Microsoft 365 management cover?",
-    "text": "It covers running your Microsoft 365 tenant securely: Intune to enrol, encrypt and remotely wipe company devices, Entra ID Conditional Access and MFA to protect sign-ins, data loss prevention policies, and licence and admin-role housekeeping so you only pay for what you use.",
-    "facts": [
-      {
-        "term": "Tools",
-        "detail": "Microsoft Intune, Entra ID, DLP policies"
-      },
-      {
-        "term": "Covers",
-        "detail": "Devices, identity, licences, data protection"
-      },
-      {
-        "term": "Typical client",
-        "detail": "Small and remote teams on Microsoft 365"
-      },
-      {
-        "term": "Delivered",
-        "detail": "Remotely, for businesses anywhere"
-      },
-      {
-        "term": "Done by",
-        "detail": "Mushfiqur Rahman, IT Support Bee"
-      }
-    ]
-  },
-  "problems": {
-    "heading": "Why Standard M365 Setup Isn't Enough",
-    "intro": [
-      "Simply buying Microsoft 365 licenses and handing out email addresses leaves your business incredibly vulnerable. Without advanced administration, you have zero control over what happens to your company data once it hits an employee's device."
+  answer: {
+    question: "What does Microsoft 365 management cover?",
+    text: "It covers the regular admin that keeps Microsoft 365 working and safe: adding and removing staff, licences, shared mailboxes, file access and sign-in security. If your plan includes Intune, it can also cover encrypting company laptops and wiping lost ones.",
+    facts: [
+      { term: "Covers", detail: "Users, licences, email, files, sign-in, laptops" },
+      { term: "Good for", detail: "Small teams with no IT person" },
+      { term: "How you pay", detail: "One-off job or an agreed monthly scope" },
+      { term: "Access", detail: "An admin role you grant and can remove" },
+      { term: "Done by", detail: "Mushfiqur Rahman, remotely" },
     ],
-    "items": [
-      {
-        "title": "Risk 1: The Remote Device Nightmare",
-        "text": "If a staff member loses their unmanaged laptop, whoever finds it can access your SharePoint files, client data, and emails. You have no way to wipe it remotely."
-      },
-      {
-        "title": "Risk 2: Weak Identity Security",
-        "text": "Without Entra ID Conditional Access, hackers who steal an employee's password can log in from anywhere in the world and download your intellectual property."
-      },
-      {
-        "title": "Risk 3: Manual IT Bottlenecks",
-        "text": "Setting up a new laptop for a hire takes your team hours of manual software installation. When they leave, removing their access across dozens of apps is chaotic and often forgotten."
-      }
-    ]
   },
-  "comparison": {
-    "heading": "The Power of Managed Microsoft Cloud",
-    "columns": [
-      "Security Feature",
-      "Basic Microsoft 365",
-      "With Intune & Entra ID"
+  audience: {
+    heading: "Is this you?",
+    items: [
+      { who: "The owner is the IT department", sign: "You set up new staff yourself, usually late, and hope the settings are right." },
+      { who: "People have left", sign: "You're not sure whether they can still open company email or files." },
+      { who: "The bill keeps growing", sign: "You pay for more licences than you have people." },
+      { who: "Staff work from anywhere", sign: "Company files sit on laptops you couldn't wipe if they were stolen." },
     ],
-    "rows": [
-      [
-        "Device Setup",
-        "Manual installation by an IT guy",
-        "Zero-touch setup over Wi-Fi (Autopilot)"
-      ],
-      [
-        "Lost Laptops",
-        "Data is compromised permanently",
-        "Remote wipe and instant device lockout"
-      ],
-      [
-        "Access Control",
-        "Anyone with a password can log in",
-        "Blocked by location, device, and strict MFA"
-      ],
-      [
-        "Data Leakage (BYOD)",
-        "Employees can download files to personal PCs",
-        "Company data is encrypted and isolated"
-      ]
-    ]
   },
-  "capabilities": {
-    "heading": "My Core Administration Pillars",
-    "items": [
-      {
-        "icon": "lucide:laptop",
-        "title": "Microsoft Intune (MDM & MAM)",
-        "text": "I manage your fleet of devices from the cloud. Ship a sealed laptop directly from the store to a remote employee. The moment they connect to Wi-Fi, Microsoft Intune automatically installs your company apps, enforces BitLocker encryption, and applies security policies, with far less manual IT work."
-      },
-      {
-        "icon": "lucide:fingerprint",
-        "title": "Entra ID (Identity Protection)",
-        "text": "Passwords are no longer enough. I configure Entra ID (formerly Azure AD) with strict Conditional Access policies. I ensure users can only access company data if they are on a compliant device, using phishing-resistant MFA, and connecting from an approved geographical location."
-      },
-      {
-        "icon": "lucide:key-round",
-        "title": "M365 Administration & Licensing",
-        "text": "Stop overpaying for orphaned licenses. I handle the daily operations: creating shared mailboxes, structuring SharePoint permissions, and establishing flawless onboarding/offboarding workflows so departing employees lose access instantly without deleting historical data."
-      },
-      {
-        "icon": "lucide:file-lock",
-        "title": "Data Loss Prevention (DLP)",
-        "text": "I build fences around your sensitive data. My DLP configurations prevent employees from accidentally (or maliciously) forwarding confidential client lists, credit card numbers, or intellectual property to personal email addresses or unauthorized external domains."
-      }
-    ]
+  problems: {
+    heading: "What happens when nobody owns it",
+    intro: ["Microsoft 365 works on day one. The trouble builds slowly, as people join, leave and share things."],
+    items: [
+      { title: "Leavers keep their access", text: "An account that was never closed can still open email, files and customer details months later." },
+      { title: "One password is enough", text: "Without MFA, anyone with a stolen password can sign in as that person and email your customers." },
+      { title: "A lost laptop becomes a data leak", text: "If the laptop isn't encrypted or managed, you can't be sure what someone can open on it." },
+    ],
   },
-  "cta": {
-    "heading": "Is Your Company Data Safe?",
-    "text": "Stop relying on default settings. Let me configure Intune and Entra ID to lock down your Microsoft 365 environment against modern threats.",
-    "button": "Book a Security Audit"
-  }
+  comparison: {
+    heading: "Unmanaged and looked after",
+    columns: ["What matters", "Nobody in charge", "With IT Support Bee"] as [string, string, string],
+    rows: [
+      ["New starters", "Set up on the day, if someone remembers", "Email, files and apps ready beforehand"],
+      ["Leavers", "Access removed eventually", "A checklist done the day they leave"],
+      ["Licences", "Paid for and forgotten", "Reviewed and removed when unused"],
+      ["Lost laptop", "Hope for the best", "Signed out, with a wipe command sent"],
+    ] as [string, string, string][],
+  },
+  capabilities: {
+    heading: "What I look after",
+    items: [
+      { icon: "lucide:users", title: "People joining and leaving", text: "Accounts, mailboxes, groups and files set up before someone starts, and closed properly when they go, with their mail and files kept." },
+      { icon: "lucide:receipt", title: "Licences", text: "A regular check of who needs which plan, so former staff and unused extras come off the bill." },
+      { icon: "lucide:key-round", title: "Sign-in security", text: "MFA for everyone, fewer administrators, and rules that block risky sign-ins where your plan supports them." },
+      { icon: "lucide:laptop", title: "Company laptops and phones", text: "Encryption, updates and company apps managed through Microsoft Intune, with remote wipe for lost devices." },
+    ],
+  },
+  process: {
+    heading: "How we start",
+    steps: [
+      { title: "Free video call", text: "Tell me how many people you have and what's annoying you." },
+      { title: "Account review", text: "I look at users, licences, sharing and security with access you grant." },
+      { title: "Fix list and quote", text: "You get the problems in order of importance, with a price." },
+      { title: "One-off or monthly", text: "I fix the list. If you want ongoing help, we agree a monthly scope." },
+    ],
+  },
+  cta: {
+    heading: "What's not working in Microsoft 365?",
+    text: "Tell me how many people you have and the problem that's costing you the most time. I'll reply with where I'd start.",
+    button: "Get help with Microsoft 365",
+    reassure: ["Free video call to start", "Written quote before any work", "Access you can remove at any time"],
+  },
 };
 ---
 
-<ServicePage
-  title={title}
-  description={description}
-  faqs={faqs}
-  caseStudies={[
-      "google-to-microsoft-365-client-migration",
-      "microsoft-365-employee-offboarding-checklist",
-    ]}
-  {...page}
-/>
+<ServicePage title={title} description={description} faqs={faqs} caseStudies={["google-to-microsoft-365-client-migration", "microsoft-365-employee-offboarding-checklist", "mfa-rollout-small-business"]} {...page} />

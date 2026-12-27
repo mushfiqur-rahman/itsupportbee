@@ -8,10 +8,6 @@ export type ServiceKey =
   | "automation"
   | "remote"
   | "web"
-  | "app"
-  | "video"
-  | "social"
-  | "seo"
   | "ai"
   | "security";
 

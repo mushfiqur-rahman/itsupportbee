@@ -1,7 +1,7 @@
 [
   {
-    "question": "What services does IT Support Bee provide?",
-    "answer": "I move business email between Microsoft 365, Google Workspace and older systems, fix delivery and spam problems, and provide remote IT support, security and backup. I also set up lead follow-up, automation and AI assistants. IT Support Bee builds websites and mobile apps and handles SEO, social media and video editing too. Everything is delivered remotely."
+    "question": "What problems does IT Support Bee solve?",
+    "answer": "I fix the IT problems that cost small businesses time and customers: email that has to move, bounces or lands in spam, people locked out of accounts, messy or unsafe Microsoft 365 and Google Workspace setups, slow replies to leads, and websites that don't bring in enquiries. I do all of the work remotely."
   },
   {
     "question": "Can you migrate Microsoft 365 email to Google Workspace, or the other way around?",
@@ -25,6 +25,6 @@
   },
   {
     "question": "Can you automate lead follow-up and business workflows?",
-    "answer": "Yes. I connect your forms, calls, WhatsApp, calendar and CRM so new enquiries get a fast reply and a booking link. My email marketing service covers welcome messages, nurture sequences, segmentation, and abandoned-cart workflows. Business automation connects applications for tasks such as client onboarding and lead routing."
+    "answer": "Yes. I connect your forms, calls, WhatsApp, calendar and CRM so new enquiries get a fast reply and a booking link. I can also set up welcome emails, quote reminders and client onboarding, using the apps you already have where possible."
   }
 ]

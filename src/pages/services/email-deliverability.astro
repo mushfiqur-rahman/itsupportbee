@@ -1,197 +1,127 @@
 ---
 import ServicePage from "../../components/ServicePage.astro";
 
-const title = "Email Deliverability & DMARC Setup Services | IT Support Bee";
+const title = "Fix Business Emails Going to Spam | IT Support Bee";
 const description =
-  "Business emails going to spam? SPF, DKIM and DMARC setup, blocklist delisting, and sender-reputation fixes for Microsoft 365 and Google Workspace.";
+  "Customers not getting your quotes and invoices? I find why your business email goes to spam or bounces, then fix SPF, DKIM, DMARC and sending settings.";
 
 const faqs = [
   {
-    question: "Why do my legitimate business emails keep going to spam?",
+    question: "Why do my business emails go to spam?",
     answer:
-      "Emails usually land in spam due to missing or misconfigured DNS authentication records (SPF, DKIM, DMARC), poor domain reputation, or being listed on email blacklists. Google and Yahoo recently updated their algorithms to strictly penalize senders without properly aligned authentication records.",
+      "Common causes are missing or wrong SPF, DKIM and DMARC records, a poor sending reputation, a blocklist listing, or messages people ignore or mark as spam. I check the evidence in real messages before I change anything.",
   },
   {
-    question: "What exactly are SPF, DKIM, and DMARC?",
+    question: "What are SPF, DKIM and DMARC?",
     answer:
-      "These are DNS-based email authentication protocols. SPF lists which servers are allowed to send on your behalf. DKIM signs your emails cryptographically to prevent tampering. DMARC tells receiving servers what to do (e.g., reject or quarantine) if an email fails SPF or DKIM checks, effectively preventing hackers from spoofing your domain.",
+      "They are settings on your domain that help prove an email is really from you. SPF lists the services allowed to send for you. DKIM adds a signature to each message. DMARC tells other mail systems what to do when a message fails those checks.",
   },
   {
-    question: "How do you set up infrastructure for cold email outreach?",
+    question: "Can you guarantee our email reaches the inbox?",
     answer:
-      "Cold email requires a completely different architecture than your primary business email. I set up secondary domains (e.g., getyourcompany.com instead of yourcompany.com), configure custom tracking domains so your links aren't blacklisted, establish strict DMARC policies, and guide you through the IP/domain warm-up process.",
+      "No, and nobody honestly can. Gmail, Outlook and other providers make the final decision. I can fix the technical causes and show you test results before and after.",
   },
   {
-    question: "Can you help remove my domain from a blacklist?",
+    question: "Can you remove our domain from a blocklist?",
     answer:
-      "Yes. I check which blocklists (like Spamhaus, SORBS, or Barracuda) have flagged your domain or IP address. I then resolve the underlying security or volume issues that caused the listing and submit formal delisting and mitigation requests on your behalf.",
+      "I find which lists you're on and fix what caused the listing, then send the removal request where the list accepts one. The list owner decides, so I can't promise a date.",
+  },
+  {
+    question: "Do you set up domains for sales outreach?",
+    answer:
+      "Yes. I can set up a separate domain with its own authentication, so outreach doesn't put your main business email at risk. You remain responsible for following the email marketing laws where your contacts live.",
   },
 ];
 
 const page = {
-  "crumb": "Email deliverability",
-  "topic": "email deliverability",
-  "service": "deliverability",
-  "reviewed": "2026-11-20",
-  "schema": {
-    "name": "Email Deliverability & Authentication",
-    "serviceType": "Email deliverability, SPF, DKIM and DMARC setup"
+  crumb: "Email deliverability",
+  topic: "email deliverability",
+  service: "deliverability" as const,
+  reviewed: "2026-12-27",
+  schema: {
+    name: "Email Deliverability & Authentication",
+    serviceType: "Email deliverability, SPF, DKIM and DMARC setup",
+    audience: "Businesses whose email bounces or goes to spam",
   },
-  "hero": {
-    "lines": [
-      "Email Deliverability & DMARC Setup.",
-      "Get Back to the Inbox."
+  hero: {
+    lines: ["Customers not getting", "your emails? I find out why."] as [string, string],
+    lead: "When quotes, invoices and replies land in spam, you lose work without knowing it. I trace what happens to your messages, fix the settings behind it and show you the test results before and after.",
+    cta: "Check my email",
+    ticks: ["Emails going to spam", "Bounced messages", "Missing form and CRM emails"],
+  },
+  console: {
+    heading: "What I check on your domain",
+    rows: [
+      { label: "Who sends as you", detail: "Email, CRM, website, invoices, newsletters", state: "done" as const },
+      { label: "SPF and DKIM", detail: "Set up for each of those senders", state: "done" as const },
+      { label: "DMARC", detail: "Tightened in steps, not all at once", state: "live" as const },
+      { label: "Blocklists and reputation", detail: "Listings, bounces and spam reports", state: "next" as const },
     ],
-    "lead": "Sending emails into the void costs you leads, clients, and revenue. I audit your DNS records, implement strict SPF, DKIM, and DMARC alignment, investigate damaged sender reputation, and set up separate sending domains for outreach. Authentication builds trust with mailbox providers, but nobody can honestly guarantee inbox placement, so I show you the evidence before and after each fix.",
-    "cta": "Get a free domain audit",
-    "ticks": [
-      "SPF, DKIM & DMARC",
-      "Blocklist and reputation checks",
-      "Google and Yahoo sender rules"
-    ]
   },
-  "console": {
-    "heading": "What I check on your domain",
-    "rows": [
-      {
-        "label": "SPF record",
-        "detail": "Under the 10-lookup limit, one record only",
-        "state": "done"
-      },
-      {
-        "label": "DKIM signing",
-        "detail": "2048-bit keys for each sending service",
-        "state": "done"
-      },
-      {
-        "label": "DMARC policy",
-        "detail": "Moving from p=none towards p=reject",
-        "state": "live"
-      },
-      {
-        "label": "Blocklists and reputation",
-        "detail": "Postmaster data, bounce and spam rates",
-        "state": "next"
-      }
-    ]
-  },
-  "answer": {
-    "question": "Why are my business emails going to spam?",
-    "text": "Most often because the domain cannot prove the mail is genuine. Missing or broken SPF, DKIM or DMARC records, a damaged sender reputation, or a blocklist listing will push mail to spam. I audit the DNS records, fix authentication and reputation problems, and show you the evidence before and after each change.",
-    "facts": [
-      {
-        "term": "Fixes",
-        "detail": "SPF, DKIM, DMARC, blocklists, sender reputation"
-      },
-      {
-        "term": "Works with",
-        "detail": "Microsoft 365, Google Workspace, marketing tools"
-      },
-      {
-        "term": "Rules covered",
-        "detail": "Google and Yahoo bulk-sender requirements"
-      },
-      {
-        "term": "Delivered",
-        "detail": "Remotely, for businesses anywhere"
-      },
-      {
-        "term": "Done by",
-        "detail": "Mushfiqur Rahman, IT Support Bee"
-      }
-    ]
-  },
-  "problems": {
-    "heading": "The Hidden Cost of Poor Deliverability",
-    "intro": [
-      "In 2024, Google and Yahoo fundamentally changed how email works. They implemented strict authentication requirements for all bulk senders. If your technical infrastructure isn't perfectly configured, your emails won't even make it to the spam folder—they will be rejected outright at the server level.",
-      "Many businesses unknowingly destroy their primary domain's reputation by sending cold outreach or automated marketing emails without the proper technical safeguards in place."
+  answer: {
+    question: "Why are my business emails going to spam?",
+    text: "Often because other mail systems can't confirm the message is really from you. Missing or broken SPF, DKIM or DMARC settings, a poor sending reputation or a blocklist listing can all push mail to spam. I read the evidence in real messages, fix the cause and test again.",
+    facts: [
+      { term: "Fixes", detail: "Spam placement, bounces, missing mail, spoofing" },
+      { term: "Works with", detail: "Microsoft 365, Google Workspace, CRMs, website forms" },
+      { term: "You get", detail: "Test results before and after" },
+      { term: "Not promised", detail: "Guaranteed inbox placement" },
+      { term: "Done by", detail: "Mushfiqur Rahman, remotely" },
     ],
-    "items": [
-      {
-        "title": "Domain Spoofing & Phishing",
-        "text": "Without DMARC enforcement, hackers can send emails that look exactly like they came from your CEO. This destroys client trust and severely damages your domain's sending reputation, causing your legitimate emails to be flagged as dangerous."
-      },
-      {
-        "title": "Blacklist Placements",
-        "text": "A sudden spike in sending volume or a high bounce rate can quickly land your IP or domain on major blacklists like Spamhaus. Once listed, Microsoft 365 and Google Workspace servers will automatically block your emails from reaching their users."
-      },
-      {
-        "title": "Ruining the Primary Domain",
-        "text": "Sending cold sales emails directly from your primary business domain (e.g., yourcompany.com) is the fastest way to get your entire company's internal and external communications routed to the junk folder."
-      }
-    ]
   },
-  "comparison": {
-    "heading": "Why Proper Setup Matters",
-    "columns": [
-      "Infrastructure",
-      "Default / DIY Setup",
-      "With IT Support Bee"
+  audience: {
+    heading: "Does this sound familiar?",
+    items: [
+      { who: "You send quotes and invoices", sign: "Customers say they never got them, then find them in junk." },
+      { who: "You get leads from your website", sign: "The form says \"sent\", but nothing reaches your inbox." },
+      { who: "You use a CRM or newsletter tool", sign: "Open rates dropped, or messages started to bounce." },
+      { who: "Someone is pretending to be you", sign: "Clients received a fake email that appears to come from your address." },
     ],
-    "rows": [
-      [
-        "Authentication",
-        "Missing or syntax errors",
-        "Verified SPF, DKIM &amp; DMARC alignment"
-      ],
-      [
-        "Cold Email Setup",
-        "Sent from primary domain",
-        "Isolated secondary domains & IPs"
-      ],
-      [
-        "Click Tracking",
-        "Shared provider domains (Spam risk)",
-        "Custom branded tracking domains"
-      ],
-      [
-        "Google / Yahoo Rules",
-        "Often non-compliant",
-        "Checked against Google and Yahoo sender rules"
-      ]
-    ]
   },
-  "capabilities": {
-    "heading": "Core Deliverability Solutions",
-    "items": [
-      {
-        "icon": "lucide:shield-check",
-        "title": "DMARC & Authentication",
-        "text": "I conduct a forensic analysis of your DNS records. I ensure your SPF record doesn't exceed the 10-lookup limit, generate strict 2048-bit DKIM keys, and implement a DMARC policy (moving from p=none to p=reject). This lets receiving servers verify that your mail is genuinely yours, which removes one of the most common reasons legitimate mail is filtered."
-      },
-      {
-        "icon": "lucide:send",
-        "title": "Cold Outreach Infrastructure",
-        "text": "To protect your main business domain, I architect isolated secondary domains specifically for marketing and sales outreach. I set up Google Workspace or Microsoft 365 tenants for these domains, configure custom tracking subdomains to mask third-party analytics links, and establish automated IP warm-up schedules."
-      },
-      {
-        "icon": "lucide:list-x",
-        "title": "Blacklist & Reputation Repair",
-        "text": "If your domain or IP has been listed, I check the major public blocklists to see where you are flagged. I analyze your bounce logs to find the root cause, fix the infrastructure vulnerability, and handle the manual delisting appeals with providers like Spamhaus, Barracuda, and SORBS."
-      },
-      {
-        "icon": "lucide:chart-line",
-        "title": "Google Postmaster Monitoring",
-        "text": "Decisions are based on data, not guesswork. I verify your domains with Google Postmaster Tools and Microsoft SNDS to monitor your IP and domain reputation in real-time. I analyze spam complaint rates, delivery errors, and authentication pass rates, then report what changed after each fix."
-      }
-    ]
+  problems: {
+    heading: "What bad email delivery costs you",
+    intro: ["You rarely get an error when an email lands in spam. You just don't get a reply."],
+    items: [
+      { title: "Quotes nobody answers", text: "The customer thinks you didn't reply. You think they weren't interested. The work goes to someone else." },
+      { title: "Invoices paid late", text: "An invoice in the junk folder doesn't get paid until you chase it." },
+      { title: "Fake emails in your name", text: "Without DMARC protection it's easier for a scammer to send a message that looks like it came from you." },
+    ],
   },
-  "cta": {
-    "heading": "Get Back in the Inbox.",
-    "text": "Don't let technical errors cost you clients. Let me audit your DNS and sending setup and give you a clear, prioritised fix list.",
-    "button": "Book a Deliverability Audit"
-  }
+  comparison: {
+    heading: "Before and after a proper setup",
+    columns: ["What matters", "Left as it is", "After the work"] as [string, string, string],
+    rows: [
+      ["Your domain's records", "Missing, duplicated or out of date", "Correct for every service that sends"],
+      ["Website and CRM email", "Sent without proof it's from you", "Signed and tested"],
+      ["Fake emails in your name", "Often delivered", "Failing messages can be blocked"],
+      ["Knowing what's wrong", "Guesswork", "Test results and reports you can read"],
+    ] as [string, string, string][],
+  },
+  capabilities: {
+    heading: "What I fix",
+    items: [
+      { icon: "lucide:shield-check", title: "SPF, DKIM and DMARC", text: "I list every service that sends as your domain, correct the records, then tighten DMARC in steps so genuine mail isn't blocked." },
+      { icon: "lucide:search-check", title: "Missing and bounced messages", text: "I follow a message from your form, CRM or mailbox to the person who should get it, and find where it stops." },
+      { icon: "lucide:list-x", title: "Blocklists and reputation", text: "I find where you're listed and fix the cause before asking for removal, so you don't end up back on the list." },
+      { icon: "lucide:split", title: "Separate sending domains", text: "Newsletters and sales outreach can use their own domain, which keeps everyday business email safer." },
+    ],
+  },
+  process: {
+    heading: "How the fix runs",
+    steps: [
+      { title: "Send me an example", text: "One message that bounced or went to spam is often enough to start." },
+      { title: "Diagnosis and quote", text: "I tell you the likely cause, what needs to change and the price." },
+      { title: "Fix and test", text: "I update the settings and test every service that sends for you." },
+      { title: "Watch the reports", text: "I check the DMARC reports before tightening the rules." },
+    ],
+  },
+  cta: {
+    heading: "Who isn't getting your email?",
+    text: "Tell me your domain and who isn't receiving your messages. I'll look at the public records and reply with what I'd check first.",
+    button: "Check my email",
+    reassure: ["Free video call to start", "Written quote before any work", "No inbox guarantees, just evidence"],
+  },
 };
 ---
 
-<ServicePage
-  title={title}
-  description={description}
-  faqs={faqs}
-  caseStudies={[
-      "workspace-hubspot-squarespace-email-delivery",
-      "business-emails-going-to-spam",
-    ]}
-  {...page}
-/>
+<ServicePage title={title} description={description} faqs={faqs} caseStudies={["workspace-hubspot-squarespace-email-delivery", "business-emails-going-to-spam", "spf-dkim-dmarc-setup-small-business"]} {...page} />

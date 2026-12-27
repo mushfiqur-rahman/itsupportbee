@@ -1,198 +1,122 @@
 ---
 import ServicePage from "../../components/ServicePage.astro";
 
-const title = "Google Workspace Management Services | IT Support Bee";
+const title = "Google Workspace Management for Teams | IT Support Bee";
 const description =
-  "Comprehensive Google Workspace management, security audits, and optimization for growing businesses. Stop data leaks and streamline your IT infrastructure.";
+  "Someone to look after Google Workspace for your small team: Gmail, shared files, new starters, leavers, licences and security, managed remotely.";
 
 const faqs = [
   {
-    question: "What exactly does a Google Workspace Manager do?",
+    question: "What does Google Workspace management include?",
     answer:
-      "A Google Workspace Manager takes full control of your Google environment. This includes provisioning new user accounts, configuring DNS (SPF, DKIM, DMARC), managing Google Drive hierarchies, setting up Data Loss Prevention (DLP) rules, handling mobile device management (MDM), and providing day-to-day helpdesk support for your employees.",
+      "Adding and removing staff, Gmail settings, groups and shared addresses, Shared Drives, file sharing, licences and security such as 2-Step Verification. Your team can also ask for help with everyday problems. We agree the scope in advance.",
   },
   {
-    question: "How do you handle employee onboarding and offboarding?",
+    question: "What happens to files when someone leaves?",
     answer:
-      "I follow a strict, documented protocol. For onboarding, I create the account, assign the correct license, add them to relevant Google Groups, set up their email signature, and grant specific Drive permissions. For offboarding, I immediately suspend access, wipe company data from their mobile devices, archive their emails using Google Vault, and transfer their Drive files to a manager before deleting the account to save license costs.",
+      "Files in a person's My Drive belong to their account. If the account is deleted without moving them, the company can lose them. I transfer the files and email first, block access, and only then remove the account.",
   },
   {
-    question: "Why can't I just manage Google Workspace myself?",
+    question: "Can we stop paying for former employees?",
     answer:
-      "While the basic setup is simple, scaling is complex. Without professional management, businesses often face data leaks from incorrect Drive sharing, spoofed emails due to missing DNS records, and wasted money on unused licenses. I ensure enterprise-grade security and compliance so you can focus on your business.",
+      "Usually. Once their mail and files have been moved, their address can often become an alias or a group so messages still arrive. I check what you need to keep before removing any licence.",
   },
   {
-    question:
-      "How do you secure our Google Drive data from internal and external threats?",
+    question: "Can you see who has access to our files?",
     answer:
-      "I transition your team from 'My Drive' to 'Shared Drives' to ensure the company owns all data. I remove broad 'anyone with the link' sharing options, enforce 2-Step Verification (2SV) company-wide, and set up DLP (Data Loss Prevention) rules to block the sharing of sensitive information like credit card numbers or PII.",
+      "I can review sharing settings and Shared Drive members, and find files shared outside the company where your Workspace edition reports it. Then we close the links that shouldn't be open.",
   },
 ];
 
 const page = {
-  "crumb": "Google Workspace management",
-  "topic": "Google Workspace management",
-  "service": "workspace",
-  "reviewed": "2026-11-20",
-  "schema": {
-    "name": "Google Workspace Management",
-    "serviceType": "Google Workspace administration and security management"
+  crumb: "Google Workspace management",
+  topic: "Google Workspace management",
+  service: "workspace" as const,
+  reviewed: "2026-12-27",
+  schema: {
+    name: "Google Workspace Management",
+    serviceType: "Google Workspace administration and security management",
+    audience: "Small teams using Google Workspace",
   },
-  "hero": {
-    "lines": [
-      "Enterprise-Grade",
-      "Google Workspace Management."
+  hero: {
+    lines: ["Your Google Workspace,", "organised and looked after."] as [string, string],
+    lead: "Files in personal drives, shared links nobody tracks, and accounts for people who left. I sort out Google Workspace for small teams, then look after it so you don't have to.",
+    cta: "Get help with Workspace",
+    ticks: ["Gmail and shared addresses", "Files the company owns", "New starters and leavers"],
+  },
+  console: {
+    heading: "A first review of your Workspace",
+    rows: [
+      { label: "2-Step Verification", detail: "Turned on for every person", state: "done" as const },
+      { label: "Company files", detail: "Moved into Shared Drives", state: "done" as const },
+      { label: "Open sharing links", detail: "Found and closed", state: "live" as const },
+      { label: "Unused accounts", detail: "Mail kept, licence removed", state: "next" as const },
     ],
-    "lead": "Most businesses use less than 20% of Google Workspace's actual capabilities while leaving their data highly vulnerable. I take full ownership of your Workspace infrastructure—from advanced security compliance and Drive architecture to automated employee onboarding and day-to-day IT helpdesk support.",
-    "cta": "Get a free Workspace audit",
-    "ticks": [
-      "2-Step Verification and DLP",
-      "Shared Drives set up properly",
-      "Onboarding and offboarding"
-    ]
   },
-  "console": {
-    "heading": "A Workspace security review",
-    "rows": [
-      {
-        "label": "2-Step Verification",
-        "detail": "Enforced for every user",
-        "state": "done"
-      },
-      {
-        "label": "Shared Drives",
-        "detail": "Company files owned by the company",
-        "state": "done"
-      },
-      {
-        "label": "External sharing",
-        "detail": "Links open to anyone, found and closed",
-        "state": "live"
-      },
-      {
-        "label": "Licences",
-        "detail": "Unused seats and the right edition",
-        "state": "next"
-      }
-    ]
-  },
-  "answer": {
-    "question": "What does Google Workspace management include?",
-    "text": "It covers the admin work that keeps Workspace secure and tidy: enforcing 2-Step Verification, data loss prevention rules, Shared Drive structure so files stay with the company, onboarding and offboarding users, licence reviews and day-to-day helpdesk support for your team.",
-    "facts": [
-      {
-        "term": "Covers",
-        "detail": "Security, Drive, users, licences, helpdesk"
-      },
-      {
-        "term": "Platform",
-        "detail": "Google Workspace, all business editions"
-      },
-      {
-        "term": "Typical client",
-        "detail": "Growing teams without in-house IT"
-      },
-      {
-        "term": "Delivered",
-        "detail": "Remotely, for businesses anywhere"
-      },
-      {
-        "term": "Done by",
-        "detail": "Mushfiqur Rahman, IT Support Bee"
-      }
-    ]
-  },
-  "problems": {
-    "heading": "The Hidden Risks of an Unmanaged Workspace",
-    "intro": [
-      "Setting up Google Workspace (formerly G Suite) is incredibly easy. You buy a domain, add a few users, and you have email. But as your business grows, this \"DIY\" setup becomes a massive security and operational liability.",
-      "Without a dedicated administrator, companies inevitably run into a specific set of critical problems that disrupt workflows and expose sensitive company data to the public internet."
+  answer: {
+    question: "What does Google Workspace management include?",
+    text: "It covers the admin that keeps Google Workspace tidy and safe: Gmail and shared addresses, Shared Drives so files stay with the company, adding and removing staff, licences, sharing settings and sign-in security. Your team also gets one person to ask when something stops working.",
+    facts: [
+      { term: "Covers", detail: "Gmail, Drive, users, licences, security" },
+      { term: "Good for", detail: "Small teams with no IT person" },
+      { term: "How you pay", detail: "One-off job or an agreed monthly scope" },
+      { term: "Access", detail: "An admin role you grant and can remove" },
+      { term: "Done by", detail: "Mushfiqur Rahman, remotely" },
     ],
-    "items": [
-      {
-        "title": "Data Leaks Through \"My Drive\"",
-        "text": "When employees use \"My Drive\" instead of \"Shared Drives\", they personally own the files they create. If that employee leaves or is terminated, deleting their account deletes all the company documents they created. Furthermore, files shared with \"Anyone with the link\" remain indexed on Google, exposing confidential data."
-      },
-      {
-        "title": "Wasted License Spending",
-        "text": "Businesses frequently pay for Google Workspace licenses they don't actually need. Keeping a former employee's account active just to forward their emails is a common, expensive mistake. I convert these to free aliases or Cloud Identity licenses, saving you hundreds of dollars annually."
-      },
-      {
-        "title": "Authentication & Deliverability Failures",
-        "text": "If your Google Workspace isn't properly configured with strict SPF, DKIM, and DMARC policies in your DNS settings, your legitimate business emails will land in your clients' spam folders, and malicious actors can easily spoof your domain."
-      }
-    ]
   },
-  "comparison": {
-    "heading": "The Smart Choice for Growing Teams",
-    "columns": [
-      "Features",
-      "DIY / Unmanaged",
-      "With IT Support Bee"
+  audience: {
+    heading: "Is this you?",
+    items: [
+      { who: "Nobody can find anything", sign: "Files live in different people's drives, and you ask in chat for the link." },
+      { who: "Someone left with the files", sign: "Important documents belong to an account that's closed or about to be." },
+      { who: "You pay for old accounts", sign: "Former staff still have a licence because you're afraid to lose their email." },
+      { who: "You run several brands", sign: "Each one has its own domain or Workspace, and nothing lines up." },
     ],
-    "rows": [
-      [
-        "Security & 2FA",
-        "Optional (Users often disable it)",
-        "Strictly Enforced Company-wide"
-      ],
-      [
-        "Onboarding Time",
-        "Hours of manual setup",
-        "Automated within 15 minutes"
-      ],
-      [
-        "Data Ownership",
-        "Scattered across personal drives",
-        "Centralized in Shared Drives"
-      ],
-      [
-        "License Costs",
-        "Paying for unused/ex-employees",
-        "Optimized & frequently audited"
-      ]
-    ]
   },
-  "capabilities": {
-    "heading": "Comprehensive Workspace Administration",
-    "items": [
-      {
-        "icon": "lucide:lock-keyhole",
-        "title": "Advanced Security & DLP",
-        "text": "I implement zero-trust security policies across your organization. This includes enforcing 2-Step Verification, configuring context-aware access (blocking logins from outside specific countries), and establishing Data Loss Prevention (DLP) rules. If an employee tries to email a credit card number or download massive amounts of data, the system automatically blocks the action and alerts me."
-      },
-      {
-        "icon": "lucide:user-round-check",
-        "title": "Flawless User Lifecycle",
-        "text": "Onboarding should be magic, not a headache. I handle the entire IT side of HR. When a new hire starts, their email, groups, calendar access, and Drive permissions are ready on day one. When someone leaves, my strict offboarding protocol immediately revokes access, secures their emails, and archives their data without paying for an active Google Workspace license."
-      },
-      {
-        "icon": "lucide:folder-tree",
-        "title": "Drive & Storage Architecture",
-        "text": "I migrate your team away from messy personal drives into a structured Shared Drive hierarchy. I implement strict, folder-level permissions ensuring the marketing team can't access HR files, and external contractors can only view specific documents without the ability to download or print them."
-      },
-      {
-        "icon": "lucide:life-buoy",
-        "title": "Daily IT Helpdesk Support",
-        "text": "Consider me your in-house IT department, operating remotely. Your employees can reach out directly for daily technical issues—from resetting passwords and recovering deleted files to troubleshooting Google Meet audio issues and configuring third-party marketplace apps."
-      }
-    ]
+  problems: {
+    heading: "How a simple setup gets messy",
+    intro: ["Google Workspace is easy to start. It gets harder as people join, leave and share files their own way."],
+    items: [
+      { title: "Files belong to people, not the company", text: "Anything created in My Drive belongs to that person's account. When they leave, the files can go with it." },
+      { title: "Links are open to anyone", text: "\"Anyone with the link\" is quick, but the link still works after the project ends and can be passed on." },
+      { title: "Email lands in spam", text: "If your domain settings were never finished, customers may not see your messages." },
+    ],
   },
-  "cta": {
-    "heading": "Ready to Secure Your Cloud?",
-    "text": "Stop managing IT yourself. Let me optimize your Google Workspace so your team can work securely and efficiently.",
-    "button": "Book a Discovery Call"
-  }
+  comparison: {
+    heading: "Unmanaged and looked after",
+    columns: ["What matters", "Nobody in charge", "With IT Support Bee"] as [string, string, string],
+    rows: [
+      ["Company files", "Spread across personal drives", "In Shared Drives the company owns"],
+      ["Sharing", "Open links nobody tracks", "Reviewed and limited"],
+      ["Leavers", "Account left open, licence still paid", "Files moved, access closed, licence removed"],
+      ["Sign-in", "Password only for some people", "2-Step Verification for everyone"],
+    ] as [string, string, string][],
+  },
+  capabilities: {
+    heading: "What I look after",
+    items: [
+      { icon: "lucide:folder-tree", title: "Files and Shared Drives", text: "A clear folder structure the company owns, with access by role, so people find what they need and don't see what they shouldn't." },
+      { icon: "lucide:users", title: "People joining and leaving", text: "Email, groups, calendars and files ready before someone starts. Mail and files handed over before an account is closed." },
+      { icon: "lucide:mail", title: "Gmail and shared addresses", text: "Addresses such as info@ and sales@ that reach the right people, plus signatures, aliases and several domains in one place." },
+      { icon: "lucide:shield-check", title: "Security and sharing", text: "2-Step Verification, safer sharing defaults and a check of connected apps. Data loss rules where your edition includes them." },
+    ],
+  },
+  process: {
+    heading: "How we start",
+    steps: [
+      { title: "Free video call", text: "Show me what's messy and what your team needs." },
+      { title: "Workspace review", text: "I check users, files, sharing and security with access you grant." },
+      { title: "Fix list and quote", text: "You get the problems in order of importance, with a price." },
+      { title: "One-off or monthly", text: "I fix the list. If you want ongoing help, we agree a monthly scope." },
+    ],
+  },
+  cta: {
+    heading: "What's messy in your Workspace?",
+    text: "Tell me how many people you have and what's causing trouble. I'll reply with where I'd start.",
+    button: "Get help with Workspace",
+    reassure: ["Free video call to start", "Written quote before any work", "Access you can remove at any time"],
+  },
 };
 ---
 
-<ServicePage
-  title={title}
-  description={description}
-  faqs={faqs}
-  caseStudies={[
-      "restructure-and-setup-google-workspace",
-      "dns-porkbun-hostinger-google-workspace-migration",
-    ]}
-  {...page}
-/>
+<ServicePage title={title} description={description} faqs={faqs} caseStudies={["restructure-and-setup-google-workspace", "dns-porkbun-hostinger-google-workspace-migration", "google-workspace-offboarding-checklist"]} {...page} />

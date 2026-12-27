@@ -3,196 +3,125 @@ import ServicePage from "../../components/ServicePage.astro";
 
 const title = "Email Migration: Microsoft 365 & Workspace | IT Support Bee";
 const description =
-  "Planned email migrations between Microsoft 365, Google Workspace, GoDaddy and cPanel, with dual delivery during cutover and checks on every mailbox.";
+  "Move business email between Microsoft 365, Google Workspace, GoDaddy and cPanel. Mail is copied first, the switch is planned, and mailboxes are checked.";
 
 const faqs = [
   {
     question: "Will we lose email during the migration?",
     answer:
-      "The goal is that your team keeps sending and receiving throughout. I use a staged approach: the bulk of the data is copied in the background first, dual delivery covers the DNS propagation window, and the live MX change happens in a quiet period you choose, often a weekend. Some interruption is still possible, such as signing in again on phones, so I agree the cutover plan and a rollback step with you before anything changes.",
+      "The plan is built to prevent it. Your existing mail is copied first, both systems can receive during the switch, and a final sync collects late messages. Some interruption is still possible, such as signing in again on phones, so we agree the switch time and a way back before anything changes.",
   },
   {
-    question: "How do you handle GoDaddy Microsoft 365 Defederation?",
+    question: "How long does an email migration take?",
     answer:
-      "Microsoft 365 bought through GoDaddy is federated to GoDaddy, which limits what you can manage in the Microsoft admin centre. Defederation removes that link using Microsoft's own PowerShell and Graph tools, so you hold the global admin role directly with Microsoft, usually without moving mailboxes. I first check licensing, domains and sign-in settings, because each tenant is different.",
+      "It depends on the number of mailboxes, how much mail they hold and the systems involved. In one 25-user project the first full copy took 23 hours, with planning and checks on either side. You get a timeline with your quote.",
   },
   {
-    question: "Can you migrate our folders, labels, and calendar events?",
+    question: "Can you move us away from GoDaddy Microsoft 365?",
     answer:
-      "Yes. Whether moving from Exchange Online to Workspace or consolidating multiple Google tenants, I map your entire folder hierarchy, calendar events, contacts, and custom labels and then check a sample of mailboxes with you before the old system is retired.",
+      "Yes. Microsoft 365 bought through GoDaddy is tied to GoDaddy, which limits what you can manage. I can often remove that link with Microsoft's own tools, called defederation, without moving any mailboxes. I check licences, domains and sign-in settings first, because each account is different.",
   },
   {
-    question: "What happens to emails sent to us during the DNS transition?",
+    question: "Will our folders, contacts and calendars move too?",
     answer:
-      "Before the MX records change, I set up dual delivery and routing so mail arriving during DNS propagation (typically up to 24 to 48 hours) reaches a mailbox your team can read. After cutover, a final sync picks up anything that still landed in the old system.",
+      "Usually, yes. What moves depends on the old and new systems. Google labels and Microsoft folders work differently, for example, and older hosting may hold only email. I tell you what can't move before you commit.",
+  },
+  {
+    question: "How much does an email migration cost?",
+    answer:
+      "The quote depends on the number of mailboxes, the amount of data and the systems involved. Send me those details and you get a written price before any work starts.",
   },
 ];
 
 const page = {
-  "crumb": "Email migration",
-  "topic": "email migration",
-  "service": "migration",
-  "reviewed": "2026-11-20",
-  "schema": {
-    "name": "Enterprise Email Migration",
-    "serviceType": "Email migration between Microsoft 365, Google Workspace, GoDaddy and cPanel"
+  crumb: "Email migration",
+  topic: "email migration",
+  service: "migration" as const,
+  reviewed: "2026-12-27",
+  schema: {
+    name: "Business Email Migration",
+    serviceType: "Email migration between Microsoft 365, Google Workspace, GoDaddy and cPanel",
+    audience: "Small businesses changing email provider",
   },
-  "hero": {
-    "lines": [
-      "Email Migrations,",
-      "Planned Around Your Cutover."
+  hero: {
+    lines: ["Change your email system", "without losing your email."] as [string, string],
+    lead: "I move business email to Google Workspace or Microsoft 365 from GoDaddy, cPanel, other hosting or each other. Your mail is copied before the switch, the switch happens at a time you choose, and mailboxes are checked afterwards.",
+    cta: "Plan my migration",
+    ticks: ["Google Workspace and Microsoft 365", "Leaving GoDaddy", "Evening and weekend switches"],
+  },
+  console: {
+    heading: "A planned switch, step by step",
+    rows: [
+      { label: "Existing mail copied", detail: "Your team keeps working as normal", state: "done" as const },
+      { label: "Both systems receiving", detail: "Covers the hours while DNS updates", state: "done" as const },
+      { label: "Email switched over", detail: "In a quiet window you choose", state: "live" as const },
+      { label: "Late mail and mailboxes checked", detail: "Before the old system is closed", state: "next" as const },
     ],
-    "lead": "Email is the lifeblood of your business. I plan and run migrations between Microsoft 365, Google Workspace, GoDaddy and cPanel email, from GoDaddy defederations to Exchange-to-Workspace moves. The data is copied before the switch, the cutover happens at a time you choose, and every mailbox is checked afterwards.",
-    "cta": "Plan your migration",
-    "ticks": [
-      "Microsoft 365 & Google Workspace",
-      "GoDaddy defederation",
-      "Dual delivery during cutover"
-    ]
   },
-  "console": {
-    "heading": "A planned cutover, step by step",
-    "rows": [
-      {
-        "label": "Mailboxes pre-copied",
-        "detail": "Mail, folders, calendars and contacts",
-        "state": "done"
-      },
-      {
-        "label": "Dual delivery set up",
-        "detail": "Covers the 24 to 48 hour DNS window",
-        "state": "done"
-      },
-      {
-        "label": "MX record change",
-        "detail": "In a quiet window you choose",
-        "state": "next"
-      },
-      {
-        "label": "Final sync and mailbox checks",
-        "detail": "Every mailbox, with a rollback step",
-        "state": "next"
-      }
-    ]
-  },
-  "answer": {
-    "question": "How does a business email migration work?",
-    "text": "I copy your existing mail, folders, calendars and contacts to the new platform in the background first. Dual delivery then covers the DNS change, the MX records switch in a quiet window you choose, and a final sync picks up late messages. Every mailbox is checked before the old system is retired.",
-    "facts": [
-      {
-        "term": "Moves between",
-        "detail": "Microsoft 365, Google Workspace, GoDaddy, cPanel"
-      },
-      {
-        "term": "Data moved",
-        "detail": "Email, folders, calendars, contacts"
-      },
-      {
-        "term": "Cutover",
-        "detail": "At a time you choose, often a weekend"
-      },
-      {
-        "term": "Delivered",
-        "detail": "Remotely, for businesses anywhere"
-      },
-      {
-        "term": "Done by",
-        "detail": "Mushfiqur Rahman, IT Support Bee"
-      }
-    ]
-  },
-  "problems": {
-    "heading": "The Risks of a Bad Migration",
-    "intro": [
-      "Migrating enterprise email is not as simple as copying files from one hard drive to another. It requires a deep understanding of DNS propagation, mail routing architecture, and backend API limitations.",
-      "When businesses attempt DIY migrations or hire inexperienced IT admins, they inevitably trigger catastrophic operational failures that cost time, money, and client trust."
+  answer: {
+    question: "How does a business email migration work?",
+    text: "I copy your existing mail, folders, calendars and contacts to the new system in the background. Then I change your domain's mail settings in a quiet window, with both systems able to receive while the change spreads. A final sync collects late messages, and I check mailboxes with you before the old system is closed.",
+    facts: [
+      { term: "Moves between", detail: "Microsoft 365, Google Workspace, GoDaddy, cPanel" },
+      { term: "What moves", detail: "Email, folders, calendars and contacts, where supported" },
+      { term: "Switch time", detail: "You choose, often an evening or weekend" },
+      { term: "Price", detail: "Written quote based on mailboxes and data" },
+      { term: "Done by", detail: "Mushfiqur Rahman, remotely" },
     ],
-    "items": [
-      {
-        "title": "Lost Emails & Silent Bounces",
-        "text": "If MX records are changed prematurely or without a dual-delivery routing setup, incoming client emails will silently bounce during the 24-48 hour DNS propagation window. You will never know what important messages you missed."
-      },
-      {
-        "title": "The GoDaddy Vendor Lock-in",
-        "text": "If you bought Microsoft 365 through GoDaddy, you don't have true admin access. Moving away without a plan can mean an unnecessary mailbox migration. In many cases the tenant can be defederated with Microsoft's own tools instead."
-      },
-      {
-        "title": "Broken Folder Structures",
-        "text": "Standard IMAP migrations pull the emails but destroy the folder hierarchy and calendar data. Employees log in to find a massive, unorganized inbox, completely halting their productivity for days."
-      }
-    ]
   },
-  "comparison": {
-    "heading": "Why Clients Trust My Process",
-    "columns": [
-      "Migration Metric",
-      "Standard IT Agency",
-      "With IT Support Bee"
+  audience: {
+    heading: "When is it time to move?",
+    items: [
+      { who: "A business on GoDaddy email", sign: "You pay for Microsoft 365 but can't change the settings you need." },
+      { who: "A business on old web hosting", sign: "Mailboxes fill up, mail goes missing, or phones and laptops show different messages." },
+      { who: "Two companies becoming one", sign: "Staff work across two email systems and can't see each other's calendars." },
+      { who: "A team changing platform", sign: "You've decided on Google or Microsoft and don't want to lose years of mail." },
     ],
-    "rows": [
-      [
-        "Business Downtime",
-        "12 to 48 hours",
-        "Planned off-hours cutover with dual delivery"
-      ],
-      [
-        "Data Fidelity",
-        "Emails only (IMAP)",
-        "Emails, Folders, Calendars, Contacts"
-      ],
-      [
-        "GoDaddy Support",
-        "Requires manual mailbox export",
-        "Native backend defederation"
-      ],
-      [
-        "Email Deliverability",
-        "Basic MX update",
-        "Full SPF, DKIM & DMARC alignment"
-      ]
-    ]
   },
-  "capabilities": {
-    "heading": "Core Migration Capabilities",
-    "items": [
-      {
-        "icon": "lucide:arrow-left-right",
-        "title": "Cross-Platform Transitions",
-        "text": "Whether you are moving from Microsoft Exchange Online to Google Workspace, or migrating from a legacy cPanel/Webmail server to Microsoft 365, I handle the entire API-level data transfer. Labels, nested folders and calendars are mapped where the destination supports them, and I flag anything that cannot move, such as some Gmail-only features, before you commit."
-      },
-      {
-        "icon": "lucide:zap",
-        "title": "GoDaddy Defederation",
-        "text": "GoDaddy limits your administrative control over Microsoft 365. Using Microsoft's PowerShell and Graph tools, I defederate the tenant so you manage it directly with Microsoft, usually without moving or downloading any mailboxes."
-      },
-      {
-        "icon": "lucide:layers",
-        "title": "Tenant Consolidation",
-        "text": "Did you acquire a new company? I merge multiple Google Workspace or Microsoft 365 environments into a single, unified corporate tenant. I manage the complex domain verifications, establish primary and secondary domains, and consolidate user identities without disrupting cross-department communication."
-      },
-      {
-        "icon": "lucide:shield-check",
-        "title": "Custom Routing & Vaults",
-        "text": "For complex enterprise setups, a simple cutover isn't enough. I build advanced content compliance rules, setup quarantine vaults, and configure dual-delivery routing for secondary domain aliases. This ensures strict data security and compliance policies remain intact during and after the transition."
-      }
-    ]
+  problems: {
+    heading: "What goes wrong when a move is rushed",
+    intro: ["Most email migrations fail in the planning. These are the three problems I plan around."],
+    items: [
+      { title: "Customer emails bounce or disappear", text: "If the domain is pointed at the new system before it's ready, new messages can bounce or land in a mailbox nobody checks." },
+      { title: "Forms and invoices stop sending", text: "Your website, CRM, scanner and accounting software may send through the old system. If nobody lists them first, they stop on switch day." },
+      { title: "Old mail arrives in a mess", text: "Some basic copy methods move only email, so calendars and contacts are left behind and folders need rebuilding by hand." },
+    ],
   },
-  "cta": {
-    "heading": "Ready for a Smooth Move?",
-    "text": "Don't risk your company's data with a DIY migration. Let me plan a migration with a clear cutover window, a rollback step and a mailbox-by-mailbox check.",
-    "button": "Book a Migration Audit"
-  }
+  comparison: {
+    heading: "A rushed move and a planned one",
+    columns: ["What matters", "Rushed move", "With IT Support Bee"] as [string, string, string],
+    rows: [
+      ["Old mail", "Copied after the switch", "Copied before the switch"],
+      ["New mail on switch day", "May bounce or go missing", "Both systems able to receive"],
+      ["Website and app emails", "Found when they fail", "Listed and tested"],
+      ["If something goes wrong", "Fixed under pressure", "A way back agreed in advance"],
+    ] as [string, string, string][],
+  },
+  capabilities: {
+    heading: "What I can move for you",
+    items: [
+      { icon: "lucide:arrow-left-right", title: "Microsoft 365 and Google Workspace", text: "Moves in either direction, including mail, calendars and contacts. I tell you early which features work differently on the other side." },
+      { icon: "lucide:unlink", title: "Out of GoDaddy", text: "Take direct control of your Microsoft 365 account, usually without moving mailboxes, or leave Microsoft for Google Workspace." },
+      { icon: "lucide:server", title: "Old hosting to a modern system", text: "Email from cPanel and other web hosting moved to Google Workspace or Microsoft 365, with your domain settings updated." },
+      { icon: "lucide:merge", title: "Two accounts into one", text: "Separate Google Workspace or Microsoft 365 accounts merged after a purchase or rebrand, with each domain's addresses kept." },
+    ],
+  },
+  process: {
+    heading: "How a migration runs",
+    steps: [
+      { title: "Free video call", text: "Tell me what you use now, where you want to go and how many mailboxes you have." },
+      { title: "Plan and written quote", text: "You get what will move, what won't, the switch time and the price." },
+      { title: "Copy, switch and check", text: "I copy the mail first, switch in the agreed window, then test sending and receiving." },
+      { title: "Help after the move", text: "I help your team sign in again and fix anything left before the old system is closed." },
+    ],
+  },
+  cta: {
+    heading: "Which system are you moving from?",
+    text: "Tell me your current provider, where you want to go and how many mailboxes you have. I'll reply with what the move involves.",
+    button: "Plan my migration",
+    reassure: ["Free video call to start", "Written quote before any work", "You choose the switch time"],
+  },
 };
 ---
 
-<ServicePage
-  title={title}
-  description={description}
-  faqs={faqs}
-  caseStudies={[
-      "exchange-to-workspace",
-      "google-to-microsoft-365-client-migration",
-      "business-email-migration-checklist",
-    ]}
-  {...page}
-/>
+<ServicePage title={title} description={description} faqs={faqs} caseStudies={["exchange-to-workspace", "google-to-microsoft-365-client-migration", "business-email-migration-checklist"]} {...page} />
