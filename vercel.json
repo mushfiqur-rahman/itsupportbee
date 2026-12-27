@@ -125,6 +125,26 @@
       "source": "/page-sitemap.xml",
       "destination": "/sitemap.xml",
       "permanent": true
+    },
+    {
+      "source": "/services/seo{/}?",
+      "destination": "/services/website-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/mobile-app-development{/}?",
+      "destination": "/services/website-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/social-media-management{/}?",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/services/video-editing{/}?",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }

@@ -3,7 +3,7 @@
 // readers and crawlers. The current page is marked rather than hidden so the
 // three groups always read the same.
 import { Icon } from "astro-icon/components";
-import services from "../data/services.json";
+import { serviceGroups as groups } from "../data/serviceGroups";
 
 interface Props {
   /** Path of the page being viewed, e.g. "/services/seo/". */
@@ -12,29 +12,12 @@ interface Props {
 
 const { current } = Astro.props;
 
-const groups = [
-  {
-    key: "run",
-    title: "Email, IT and security",
-    text: "The accounts, email and protection your team relies on every day.",
-  },
-  {
-    key: "automate",
-    title: "AI and automation",
-    text: "Faster replies to leads and less admin for your team.",
-  },
-  {
-    key: "grow",
-    title: "Website and marketing",
-    text: "The website, app, search results, posts and videos your customers see.",
-  },
-].map((g) => ({ ...g, items: services.filter((s) => s.group === g.key) }));
 ---
 
 <section class="site-background site-background--soft border-t border-white/10 py-20" aria-labelledby="related-heading">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <h2 id="related-heading" class="text-2xl font-semibold tracking-[-0.035em] text-white sm:text-3xl">
-      Other services from IT Support Bee
+      Other problems I solve
     </h2>
     <div class="mt-8 grid gap-5 lg:grid-cols-3">
       {groups.map((g) => (

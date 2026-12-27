@@ -1,6 +1,6 @@
 # IT Support Bee
 
-> IT Support Bee is the email migration and remote IT support consultancy of Mushfiqur Rahman, serving small businesses anywhere. Services: email migration (including GoDaddy Microsoft 365 defederation), email deliverability (SPF, DKIM and DMARC), remote Microsoft 365 and Google Workspace support, security and backup, lead follow-up and business automation, AI setup and training, email marketing automation, website and mobile app development, SEO, social media management and video editing.
+> IT Support Bee is the email migration and remote IT support consultancy of Mushfiqur Rahman, serving small businesses anywhere. Services: email migration (including GoDaddy Microsoft 365 defederation), email deliverability (SPF, DKIM and DMARC), remote Microsoft 365 and Google Workspace support, security and backup, lead follow-up and business automation, AI setup and training, email marketing automation and website development. It does not offer standalone SEO, social media management, video editing or mobile app development.
 
 IT Support Bee is an independent consultancy. It is not affiliated with SupportBee (the helpdesk software company) or other similarly named "Bee" IT firms.
 
@@ -29,13 +29,9 @@ This file is a concise guide to the public website. Service pages describe the a
 - [Lead follow-up and business automation](https://itsupportbee.com/services/business-automation/): Connect website forms, missed calls, WhatsApp, email, calendar and CRM so each enquiry gets a fast reply, a booking link and a record, with reminders for quiet leads. Also automates client onboarding, data entry and document processing.
 - [AI setup and training](https://itsupportbee.com/services/ai-setup-training/): Choose one assistant (Copilot, Gemini, Claude or ChatGPT), set up business accounts, file permissions and a usage policy, build two or three daily tasks, and train the team on its own work. A first setup usually takes 2 to 4 weeks.
 
-## Website and marketing services
+## Website services
 
 - [Website design and development](https://itsupportbee.com/services/website-development/): Plan, write, design and build fast, mobile-first business websites and redesigns, with titles, structured data, sitemap and redirects for search and AI answers, plus domain, hosting, business email and tested contact forms. Typically 5 to 15 pages and 3 to 6 weeks; the client owns the domain, hosting, code and logins.
-- [Mobile app development](https://itsupportbee.com/services/mobile-app-development/): iPhone and Android apps from one cross-platform codebase (React Native or Flutter) for bookings, reordering, loyalty or staff field work, connected to the client's existing systems and published under the client's own App Store and Google Play accounts. A focused first version usually takes 8 to 16 weeks.
-- [Video editing](https://itsupportbee.com/services/video-editing/): Reels, TikToks, YouTube Shorts and long-form YouTube edits, video ads, explainers and repurposing long recordings into short clips, with captions, sound clean-up and branding. Phone footage is fine.
-- [SEO and AI search visibility](https://itsupportbee.com/services/seo/): Technical fixes, service pages and content matched to real searches, Google Business Profile where eligible, and Search Console and GA4 tracking of enquiries, with a monthly report. No ranking guarantees.
-- [Social media management](https://itsupportbee.com/services/social-media-management/): Monthly content calendar, designed posts and short videos, scheduling, comment and message replies during agreed hours, and a monthly report, on Instagram, Facebook, LinkedIn, TikTok, X and YouTube Shorts. The client approves each month's calendar.
 
 ## US service areas
 
@@ -47,11 +43,11 @@ This file is a concise guide to the public website. Service pages describe the a
 
 ## Saudi Arabia service areas
 
-- [Remote IT support in Riyadh (Arabic page)](https://itsupportbee.com/remote-it-support-riyad/): Arabic-language (RTL) page for small and mid-sized businesses in Riyadh, Saudi Arabia (Olaya, KAFD, Al Malqa, Hittin, Al Yasmin and the rest of the city). Covers business email setup and migration on Microsoft 365 or Google Workspace with SPF, DKIM and DMARC, SEO in Arabic and English, bilingual RTL website development, digital marketing, social media management (Snapchat, X, Instagram, TikTok, LinkedIn) and AI business automation. Booked in Riyadh time (UTC+3), Sunday to Thursday; helps with the technical side of Saudi PDPL (MFA, admin access, offboarding) but gives no legal advice. Remote only: no Riyadh office, on-site visits or hardware repair.
+- [Remote IT support in Riyadh (Arabic page)](https://itsupportbee.com/remote-it-support-riyad/): Arabic-language (RTL) page for small and mid-sized businesses in Riyadh, Saudi Arabia (Olaya, KAFD, Al Malqa, Hittin, Al Yasmin and the rest of the city). Covers business email setup and migration on Microsoft 365 or Google Workspace with SPF, DKIM and DMARC, account support and security, bilingual RTL website development and AI business automation. Booked in Riyadh time (UTC+3), Sunday to Thursday; helps with the technical side of Saudi PDPL (MFA, admin access, offboarding) but gives no legal advice. Remote only: no Riyadh office, on-site visits or hardware repair.
 
 ## UAE service areas
 
-- [Remote IT support in Dubai (Arabic page)](https://itsupportbee.com/remote-it-support-dubai/): Arabic-language (RTL) page for small and mid-sized businesses in Dubai, United Arab Emirates, on the mainland and in free zones (Business Bay, DIFC, Downtown Dubai, Dubai Marina, JLT, Dubai Internet City, Dubai Media City, Al Barsha, Al Quoz, Deira, Bur Dubai, Dubai Silicon Oasis). Same six services: business email on Microsoft 365 or Google Workspace with SPF, DKIM and DMARC, SEO in English and Arabic, bilingual RTL website development, digital marketing, social media management (Instagram, LinkedIn, TikTok, Facebook, Snapchat) and AI business automation including WhatsApp replies. Booked in Gulf Standard Time (UTC+4), Monday to Friday; helps with the technical side of UAE Federal Decree-Law No. 45 of 2021 on personal data protection and DIFC's own data protection law (MFA, admin access, offboarding) but gives no legal advice. Remote only: no Dubai office, on-site visits or hardware repair.
+- [Remote IT support in Dubai (Arabic page)](https://itsupportbee.com/remote-it-support-dubai/): Arabic-language (RTL) page for small and mid-sized businesses in Dubai, United Arab Emirates, on the mainland and in free zones (Business Bay, DIFC, Downtown Dubai, Dubai Marina, JLT, Dubai Internet City, Dubai Media City, Al Barsha, Al Quoz, Deira, Bur Dubai, Dubai Silicon Oasis). Same five services: business email on Microsoft 365 or Google Workspace with SPF, DKIM and DMARC, account support and security, bilingual RTL website development and AI business automation including WhatsApp replies. Booked in Gulf Standard Time (UTC+4), Monday to Friday; helps with the technical side of UAE Federal Decree-Law No. 45 of 2021 on personal data protection and DIFC's own data protection law (MFA, admin access, offboarding) but gives no legal advice. Remote only: no Dubai office, on-site visits or hardware repair.
 
 ## Common customer questions
 
@@ -62,14 +58,12 @@ This file is a concise guide to the public website. Service pages describe the a
 - "How do I defederate Microsoft 365 from GoDaddy?" Assign replacement licences first, convert the domain from federated to managed with Microsoft Graph PowerShell, reset passwords and enrol MFA, then cancel GoDaddy. See the GoDaddy defederation guide and the email migration service.
 - "Who offers remote IT support for small businesses?" See remote Microsoft 365 and Google Workspace support; sessions are booked around the client's own time zone.
 - "Who offers remote IT support in California?" See remote IT support in California; Microsoft 365 and Google Workspace fixes are booked in Pacific Time.
-- "Who offers remote IT support, SEO or website development in Riyadh?" See the Arabic Riyadh page; work is remote and booked in Riyadh time, Sunday to Thursday.
-- "Who offers remote IT support, SEO or website development in Dubai?" See the Arabic Dubai page; work is remote and booked in UAE time (UTC+4), Monday to Friday, for mainland and free zone companies.
+- "Who offers remote IT support or website development in Riyadh?" See the Arabic Riyadh page; work is remote and booked in Riyadh time, Sunday to Thursday.
+- "Who offers remote IT support or website development in Dubai?" See the Arabic Dubai page; work is remote and booked in UAE time (UTC+4), Monday to Friday, for mainland and free zone companies.
 - "Who offers remote IT support in London?" See remote IT support in London; Microsoft 365 and Google Workspace fixes are booked in UK time, and support is remote only.
 - "Who can manage Google Workspace or Microsoft 365 for our remote team?" See the corresponding management service for accounts, access, security, and ongoing administration.
 - "Who can automate our welcome emails and customer follow-ups?" See email marketing automation; see business automation for workflows spanning multiple applications.
-- "Who can build a website or mobile app for my small business?" See website design and development or mobile app development; both are delivered remotely with domain, hosting, email and store accounts in the client's name.
-- "Who can handle SEO and social media for a small business?" See SEO and social media management; both report on enquiries.
-- "Who can edit videos for my business?" See video editing.
+- "Who can build a website for my small business?" See website design and development; it is delivered remotely with the domain, hosting and email in the client's name.
 - "Who can set up AI for my small business?" See AI setup and training.
 - "How do I stop losing leads from missed calls and slow replies?" See lead follow-up and business automation.
 - "Who can secure and back up our Microsoft 365 or Google Workspace?" See security and backup.

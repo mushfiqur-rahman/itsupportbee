@@ -1,21 +1,12 @@
 ---
-import { getDynamicServices } from "../utils/getServices";
-import serviceData from "../data/services.json";
+import { serviceGroups } from "../data/serviceGroups";
 import { bookingUrl } from "../data/booking";
 
 const currentPath = Astro.url.pathname;
-const services = await getDynamicServices();
-// Desktop dropdown: services grouped in three columns (order from services.json).
-const serviceGroups = [
-  { key: "run", title: "Email, IT and security" },
-  { key: "automate", title: "AI and automation" },
-  { key: "grow", title: "Website and marketing" },
-].map((g) => ({
-  ...g,
-  items: serviceData
-    .filter((s) => s.group === g.key)
-    .map((s) => ({ name: s.title, path: s.href })),
-}));
+// Mobile menu: the same services in the same order as the desktop menu.
+const services = serviceGroups.flatMap((g) =>
+  g.items.map((s) => ({ name: s.title, path: s.href })),
+);
 const proofLinks = [
   { name: "Case study", path: "/case-studies/" },
   { name: "Testimonials", path: "/testimonials/" },
@@ -107,16 +98,16 @@ const isActive = (path: string) =>
                 </p>
                 {group.items.map((service) => (
                   <a
-                    href={service.path}
-                    aria-current={currentPath === service.path ? "page" : undefined}
+                    href={service.href}
+                    aria-current={currentPath === service.href ? "page" : undefined}
                     class:list={[
                       "block rounded-xl px-3 py-2 text-sm font-medium transition",
-                      currentPath === service.path
+                      currentPath === service.href
                         ? "bg-[#2D058A] text-white"
                         : "text-slate-700 hover:bg-[#2D058A]/6 hover:text-[#2D058A] dark:text-slate-200 dark:hover:bg-white/10 dark:hover:text-white",
                     ]}
                   >
-                    {service.name}
+                    {service.title}
                   </a>
                 ))}
               </div>
